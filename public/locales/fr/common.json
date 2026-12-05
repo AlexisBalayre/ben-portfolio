@@ -2,7 +2,7 @@
   "header": {
     "about_me": "À propos",
     "photo_video": "Photo & vidéo",
-    "associative_career": "Parcours Associatif",
+    "associative_career": "Parcours associatif",
     "contact_details": "Contact",
     "role": "Consultant Strategy & Transformation",
     "download_resume": "Télécharger mon CV",
@@ -51,7 +51,7 @@
     "quick_prestation": "Prestations photo & vidéo"
   },
   "associative": {
-    "title": "Parcours Associatif",
+    "title": "Parcours associatif",
     "hero_desc": "L'engagement associatif a été un pilier de ma formation. Retrouvez ici le détail de mes implications et des projets que j'ai pu piloter durant mes études.",
     "iseplive": {
       "title": "ISEP Live",

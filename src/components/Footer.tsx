@@ -62,8 +62,7 @@ export const Footer = () => {
                     {/* Identité */}
                     <div className="lg:col-span-2 lg:pr-8">
                         <p className="text-lg font-semibold text-white">Benjamin Balayre</p>
-                        <p className="mt-1 text-sm text-white/70">{t('header.role')}</p>
-                        <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
+                        <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
                             {t('footer.tagline')}
                         </p>
                         <a

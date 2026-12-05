@@ -62,11 +62,10 @@ const Prestation: NextPage = () => {
       </Section>
 
       {/* ── Le site de prestations ─────────────────────────── */}
-      <Section id="devis" tone="ink" size="lg">
+      <Section id="devis" tone="mist" size="lg">
         <SectionHeading
           title={t('prestation.cta_title')}
           lead={t('prestation.cta_lead')}
-          tone="ink"
         />
 
         <div className="mt-10 flex flex-wrap gap-3">
@@ -74,7 +73,7 @@ const Prestation: NextPage = () => {
             href={PRESTA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={actionClasses('solid', 'dark')}
+            className={actionClasses('solid')}
           >
             {t('prestation.cta')}
             <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
