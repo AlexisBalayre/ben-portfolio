@@ -326,10 +326,10 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                 style={{ left: `${left(bar.start)}%`, width: `${left(bar.end) - left(bar.start)}%` }}
             >
                 <span className="flex min-w-0 flex-col items-start leading-tight">
-                    <span className="max-w-full truncate text-[8px] font-bold uppercase tracking-wider opacity-60">
+                    <span className="max-w-full truncate text-xs opacity-80">
                         {bar.role ? t(`${bar.prefix}.${bar.id}.short`) : t(`journey.nature.${bar.nature}`)}
                     </span>
-                    <span className="max-w-full truncate text-[10px] font-semibold">
+                    <span className="max-w-full truncate text-xs font-semibold">
                         {bar.role ? t(`associative.roles.${bar.role}`) : t(`${bar.prefix}.${bar.id}.short`)}
                     </span>
                 </span>
@@ -340,7 +340,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-r from-transparent to-base-100"
                         />
-                        <span className="relative z-[1] ml-auto shrink-0 text-[11px] opacity-70" aria-hidden="true">
+                        <span className="relative z-[1] ml-auto shrink-0 text-xs opacity-80" aria-hidden="true">
                             →
                         </span>
                     </>
@@ -376,7 +376,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
             </div>
 
             {overflows && (
-                <p className="mb-3 text-xs text-base-content/50">{t('journey.scroll_hint')}</p>
+                <p className="mb-3 text-xs text-base-content/70">{t('journey.scroll_hint')}</p>
             )}
 
             <div ref={scrollerRef} className="overflow-x-auto overflow-y-hidden overscroll-x-contain pb-3 pt-1">
@@ -407,7 +407,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                         {ticks.map((year) => (
                             <span
                                 key={year}
-                                className="absolute -translate-x-1/2 text-[11px] font-semibold text-base-content/50"
+                                className="absolute -translate-x-1/2 text-xs font-semibold text-base-content/70"
                                 style={{ left: `${left(year * 12)}%` }}
                             >
                                 {year}
@@ -415,7 +415,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                         ))}
                         {showToday && (
                             <span
-                                className="absolute -top-0.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+                                className="absolute -top-0.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-white"
                                 style={{ left: `${todayLeft}%` }}
                             >
                                 {t('journey.today')}
@@ -430,7 +430,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                             <div key={track.key}>
                                 {/* Collé au bord gauche : sur mobile, la voie reste nommée
                                     quand on fait glisser la frise vers la droite. */}
-                                <p className="sticky left-0 z-30 mb-1.5 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-[11px] font-bold uppercase tracking-wider text-base-content/50 backdrop-blur-sm">
+                                <p className="sticky left-0 z-30 mb-1.5 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-xs font-semibold text-base-content/75 backdrop-blur-sm">
                                     {t(track.label)}
                                 </p>
                                 {track.groups
@@ -438,13 +438,13 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                                     .map((group) => (
                                         <div key={group.key}>
                                             {group.label && (
-                                                <p className="sticky left-0 z-30 mb-1.5 mt-3 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-[10px] font-semibold uppercase tracking-wider text-amber-800/70 backdrop-blur-sm">
+                                                <p className="sticky left-0 z-30 mb-1.5 mt-3 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-xs font-medium text-amber-900 backdrop-blur-sm">
                                                     ↳ {t(group.label)}
                                                 </p>
                                             )}
                                             <div className="space-y-2">
                                                 {group.lanes.map((lane, index) => (
-                                                    <div key={index} className="relative h-10">
+                                                    <div key={index} className="relative h-11">
                                                         {lane.map(renderBar)}
                                                         {group.overlays
                                                             .filter((overlay) =>
@@ -474,7 +474,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                             transition={{ duration: 0.25, ease: 'easeOut' }}
                             className="mt-2 rounded-2xl border border-base-300 bg-base-100 p-4 shadow-sm"
                         >
-                            <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-base-content/40">
+                            <p className="mb-1 text-xs text-base-content/70">
                                 {t(`journey.nature.${selected.nature}`)}
                             </p>
                             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
@@ -503,7 +503,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                             </p>
                         </motion.div>
                     ) : (
-                        <p className="mt-2 text-xs text-base-content/50">{t('journey.hint')}</p>
+                        <p className="mt-2 text-xs text-base-content/70">{t('journey.hint')}</p>
                     )}
                 </AnimatePresence>
             </div>

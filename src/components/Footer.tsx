@@ -153,7 +153,12 @@ export const Footer = () => {
 
                 {/* Bas de page */}
                 <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
-                    <p className="text-sm text-white/65">© {year} Benjamin Balayre</p>
+                    <p className="flex flex-wrap items-center gap-x-4 text-sm text-white/65">
+                        <span>© {year} Benjamin Balayre</span>
+                        <Link href="/mentions-legales" className="inline-flex min-h-[44px] items-center underline decoration-white/30 underline-offset-4 transition-colors duration-200 hover:text-white">
+                            {t('legal.link')}
+                        </Link>
+                    </p>
                     <button
                         type="button"
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

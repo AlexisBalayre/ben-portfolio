@@ -20,17 +20,10 @@ interface JourneyDetailProps {
  */
 const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
   const { t } = useTranslation('common');
-  const [track, setTrack] = useState<TrackId>('education');
+  const [track, setTrack] = useState<TrackId>('experience');
 
+  // L'expérience d'abord : c'est ce qu'un recruteur ou un client vient lire.
   const tracks = [
-    {
-      id: 'education' as const,
-      label: t('home.education_title'),
-      lead: t('home.education_desc'),
-      icon: <AcademicCapIcon className="h-4 w-4" aria-hidden="true" />,
-      items: education,
-      prefix: 'formation',
-    },
     {
       id: 'experience' as const,
       label: t('home.experience_title'),
@@ -38,6 +31,14 @@ const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
       icon: <BriefcaseIcon className="h-4 w-4" aria-hidden="true" />,
       items: experiences,
       prefix: 'experiences',
+    },
+    {
+      id: 'education' as const,
+      label: t('home.education_title'),
+      lead: t('home.education_desc'),
+      icon: <AcademicCapIcon className="h-4 w-4" aria-hidden="true" />,
+      items: education,
+      prefix: 'formation',
     },
   ];
 

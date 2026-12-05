@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import LanguageSwitcher from './LanguageSwitcher';
 import {
-  AcademicCapIcon,
   ArrowDownTrayIcon,
   Bars3Icon,
   EnvelopeIcon,
@@ -25,7 +24,6 @@ interface HeaderMenuLink {
 export const menuLinks: HeaderMenuLink[] = [
   { label: "header.about_me",          section: "",                icon: <UserIcon className="h-4 w-4" /> },
   { label: "header.photo_video",        section: "prestation",      icon: <CameraIcon className="h-4 w-4" /> },
-  { label: "header.associative_career", section: "associativeCareer", icon: <AcademicCapIcon className="h-4 w-4" /> },
   { label: "header.contact_details",    section: "contact",         icon: <EnvelopeIcon className="h-4 w-4" /> },
 ];
 
@@ -44,10 +42,10 @@ const MENU_SHAPE: Record<
   { button: string; indicator: string; active: string; idle: string; showIcon: boolean }
 > = {
   bar: {
-    button: 'h-9 px-3',
+    button: 'h-11 px-3',
     indicator: 'absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-accent',
     active: 'font-semibold text-base-content',
-    idle: 'text-base-content/55 hover:text-base-content',
+    idle: 'text-base-content/70 hover:text-base-content',
     showIcon: false,
   },
   drawer: {
@@ -68,56 +66,55 @@ export const HeaderMenuLinks = ({
 }) => {
   const { t } = useTranslation('common');
   const router = useRouter();
-  const [activeSection, setActiveSection] = useState('aboutMe');
-
-  const handleActive = (section: string) => {
-    if (section === "contact") {
-      const footer = document.getElementById('contact');
-      if (footer) {
-        footer.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        router.push('/#contact', undefined, { scroll: false });
-      }
-      onSelect?.();
-      return;
-    }
-    setActiveSection(section || 'aboutMe');
-    router.push(`/${section}`, undefined, { scroll: false });
-    onSelect?.();
-  };
-
-  useEffect(() => {
-    const currentSection = router.pathname.split("/")[1];
-    setActiveSection(currentSection || 'aboutMe');
-  }, [router.pathname]);
+  const current = router.pathname.split('/')[1] || 'aboutMe';
 
   return (
     <>
       {menuLinks.map(({ label, section, icon }) => {
         const key = section || 'aboutMe';
-        const isActive = activeSection === key;
+        const isActive = current === key;
         const shape = MENU_SHAPE[variant];
         const classes = `relative z-10 flex items-center gap-2 text-sm transition-colors duration-200 ${
           shape.button
         } ${isActive ? shape.active : shape.idle}`;
+        const body = (
+          <>
+            {isActive && (
+              <motion.span
+                layoutId={`nav-indicator-${variant}`}
+                className={shape.indicator}
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                style={{ zIndex: -1 }}
+              />
+            )}
+            {shape.showIcon && (
+              <span className="relative z-10" aria-hidden="true">
+                {icon}
+              </span>
+            )}
+            <span className="relative z-10">{t(label)}</span>
+          </>
+        );
         return (
-          <li key={section} className="relative">
-            <button onClick={() => handleActive(section)} className={classes}>
-              {isActive && (
-                <motion.span
-                  layoutId={`nav-indicator-${variant}`}
-                  className={shape.indicator}
-                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  style={{ zIndex: -1 }}
-                />
-              )}
-              {shape.showIcon && (
-                <span className="relative z-10" aria-hidden="true">
-                  {icon}
-                </span>
-              )}
-              <span className="relative z-10">{t(label)}</span>
-            </button>
+          <li key={key} className="relative">
+            {/* De vrais liens : la page s'ouvre dans un nouvel onglet, son
+                adresse se copie, et la page courante est annoncée. « Contact »
+                vise le pied de page, présent sur toutes les pages. */}
+            {section === 'contact' ? (
+              <a href="#contact" onClick={onSelect} className={classes}>
+                {body}
+              </a>
+            ) : (
+              <Link
+                href={`/${section}`}
+                scroll={false}
+                onClick={onSelect}
+                aria-current={isActive ? 'page' : undefined}
+                className={classes}
+              >
+                {body}
+              </Link>
+            )}
           </li>
         );
       })}
