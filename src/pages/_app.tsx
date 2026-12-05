@@ -41,7 +41,10 @@ const PortfolioWebApp = ({ Component, pageProps }: AppProps) => {
         <Header />
         <ErrorBoundary>
           <main className="relative flex flex-col flex-1 overflow-x-clip">
-            <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+            {/* initial={false} : pas de fondu au premier chargement. Sans lui,
+                la page était servie à opacité 0 et restait blanche jusqu'à la
+                fin du JavaScript. Les transitions entre pages restent. */}
+            <AnimatePresence initial={false} mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
               <motion.div
                 key={router.route}
                 variants={pageVariants}
