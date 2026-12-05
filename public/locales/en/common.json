@@ -1,7 +1,7 @@
 {
   "header": {
     "about_me": "About Me",
-    "photo_video": "Photo & video",
+    "photo_video": "Benevolence Studio",
     "associative_career": "Associative Experience",
     "contact_details": "Contact Details",
     "role": "Strategy & Transformation Consultant",
@@ -18,7 +18,7 @@
     "phone_aria": "Benjamin Balayre's phone number",
     "email_aria": "Benjamin Balayre's email address",
     "social_aria": "Social media links",
-    "tagline": "Strategy & Transformation Consultant at Capgemini Invent, working on data, business intelligence and AI. Freelance photographer and videographer on the side.",
+    "tagline": "Strategy & Transformation Consultant at Capgemini Invent, working on data, business intelligence and AI. On the side, I shoot photos and films under the Benevolence Studio name.",
     "nav_title": "Navigation",
     "contact_title": "Get in touch",
     "elsewhere_title": "Elsewhere",
@@ -28,9 +28,9 @@
   "home": {
     "name": "Benjamin Balayre",
     "role": "Strategy & Transformation Consultant at Capgemini Invent",
-    "welcome": "I help companies with data, business intelligence and AI. On the side, I shoot photos and films, and I build my own web products.",
+    "welcome": "I help companies with data, business intelligence and AI. On the side, I shoot photos and films with Benevolence Studio, and I build my own web products.",
     "download_resume": "Download Resume",
-    "quick_benevolence": "View my print shop",
+    "quick_benevolence": "Benevolence Gallery, art prints",
     "education_title": "Education",
     "education_desc": "Always passionate about innovation and new technologies, I chose to pursue a degree in digital engineering at ISEP.",
     "experience_title": "Experiences",
@@ -47,8 +47,8 @@
       "projects": "My projects"
     },
     "projects_title": "What I build on the side",
-    "projects_lead": "My engineering path has a counterpart: a freelance business I have run since 2024. I designed websites and web products, and I turn the results into a limited edition print shop. Photo and video have a page of their own.",
-    "quick_prestation": "Photo & video services"
+    "projects_lead": "My engineering path has a counterpart: an independent business I have run since 2024. I designed websites and web products there, and a limited edition print shop. Photo and video are a trade of their own: they have their page, Benevolence Studio.",
+    "quick_prestation": "Benevolence Studio, photo and video"
   },
   "associative": {
     "title": "Associative Experience",
@@ -150,12 +150,12 @@
       "short": "Web dev & apps"
     },
     "freelance": {
-      "title": "Freelancer, photographer & videographer",
-      "description": "Production of photo and video content for events and professional projects. Complete management of customer relations, shooting, editing, and artistic direction.",
+      "title": "Benevolence Studio, photographer and videographer",
+      "description": "My photo and video studio, in the Paris region and across France. Two trades: wedding photography, and photo and video for businesses and institutions (parties, conferences, aftermovies, interviews, brand films). Client relations, shooting, editing and art direction.",
       "period": "Since 2024",
-      "short": "Photo & video",
-      "kind": "Freelance work",
-      "card": "Photo and video work for events and professional projects: aftermovies, brand films, reportage. I take projects end to end, from scoping the brief to the final cut."
+      "short": "Benevolence Studio",
+      "kind": "Photo and video studio",
+      "card": "My photo and video studio: wedding photography, and photo and video for businesses and institutions. I take every project end to end, from the quote to the delivery."
     },
     "microsoft": {
       "title": "Observation internship at Microsoft",
@@ -224,15 +224,15 @@
   "meta": {
     "home": {
       "title": "Benjamin Balayre · Strategy & Transformation Consultant",
-      "description": "Strategy & Transformation Consultant at Capgemini Invent, working on data, BI and AI. Freelance photographer and videographer: background, projects and portfolio."
+      "description": "Strategy & Transformation Consultant at Capgemini Invent, working on data, BI and AI. Photographer and videographer with Benevolence Studio: background, projects and portfolio."
     },
     "associativeCareer": {
       "title": "Associative experience · Benjamin Balayre",
       "description": "ISEP Live, Vizion BDE, ISEP Drone: discover Benjamin Balayre's student associative involvement at ISEP."
     },
     "prestation": {
-      "title": "Photo & video · Benjamin Balayre",
-      "description": "Freelance photographer and videographer: events, brand films, portraits. Short introduction and link to the services site."
+      "title": "Benevolence Studio · Benjamin Balayre",
+      "description": "Benevolence Studio, Benjamin Balayre's photo and video studio: wedding photography, corporate photo and video, in the Paris region and across France."
     }
   },
   "journey": {
@@ -265,30 +265,30 @@
     "year_range": "{{from}} to {{to}}"
   },
   "prestation": {
-    "eyebrow": "Photo & video",
-    "title": "Photo & video",
-    "lead": "Alongside consulting, I create photo and video content for events, brands and professional projects.",
+    "title": "Benevolence Studio",
+    "lead": "My photo and video studio. I photograph weddings, and I photograph and film the life of businesses and institutions, in the Paris region and across France.",
     "scroll": "Scroll",
-    "cta": "See my services",
-    "offers_eyebrow": "What I do",
-    "offers_title": "What I shoot and film",
-    "offers_lead": "I handle the project end to end: framing the need, shooting, editing and art direction.",
-    "offers": {
-      "event": {
-        "title": "Events",
-        "desc": "Parties, festivals, conferences: photo coverage and an aftermovie that carry the energy of the day."
+    "cta": "Visit the studio",
+    "metiers_title": "Weddings and businesses",
+    "metiers_lead": "I have practised photo and video since 2019. In 2024 I turned it into a business of its own: today it is Benevolence Studio, with two trades.",
+    "metiers": {
+      "mariage": {
+        "title": "Weddings",
+        "desc": "Coverage that tells the whole day, from the preparations to the party, alone or as a pair. Every photo is retouched and delivered in a private gallery."
       },
-      "brand": {
-        "title": "Brand film",
-        "desc": "Introducing a team, a product or a place, from the script to the final cut."
-      },
-      "portrait": {
-        "title": "Portrait & creation",
-        "desc": "Professional portraits, personal series and fine art prints."
+      "entreprises": {
+        "title": "Businesses and institutions",
+        "desc": "Parties and galas, conferences, aftermovies, interviews and brand films, in photo as well as video. Clients include the French National Assembly, Campus Cyber, ISEP and NAP."
       }
     },
-    "cta_eyebrow": "Going further",
-    "cta_title": "The details live on the services site",
-    "cta_lead": "Offers, work and quote requests are all gathered on studio.benevolence.fr. This site stays my resume."
+    "famille_title": "One family of projects",
+    "famille_lead": "The studio shares its name with my print shop, and its couples find their photos in ReLive, the app I designed. Three projects, one way of working.",
+    "famille": {
+      "studio": "Wedding photography, corporate photo and video.",
+      "gallery": "Limited edition art prints, taken from my travel photography.",
+      "relive": "The gallery where every guest finds their photos with a selfie."
+    },
+    "cta_title": "All the details are on the studio site",
+    "cta_lead": "Offers, work and quote requests are on studio.benevolence.fr. This site stays my resume."
   }
 }

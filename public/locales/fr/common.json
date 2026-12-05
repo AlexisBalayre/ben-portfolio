@@ -1,7 +1,7 @@
 {
   "header": {
     "about_me": "À propos",
-    "photo_video": "Photo & vidéo",
+    "photo_video": "Benevolence Studio",
     "associative_career": "Parcours associatif",
     "contact_details": "Contact",
     "role": "Consultant Strategy & Transformation",
@@ -18,7 +18,7 @@
     "phone_aria": "Téléphone de Benjamin Balayre",
     "email_aria": "Email de Benjamin Balayre",
     "social_aria": "Réseaux sociaux",
-    "tagline": "Consultant Strategy & Transformation chez Capgemini Invent, sur les sujets data, business intelligence et IA. Photographe et vidéaste freelance à côté.",
+    "tagline": "Consultant Strategy & Transformation chez Capgemini Invent, sur les sujets data, business intelligence et IA. À côté, je photographie et je filme sous la marque Benevolence Studio.",
     "nav_title": "Navigation",
     "contact_title": "Me contacter",
     "elsewhere_title": "Ailleurs",
@@ -28,9 +28,9 @@
   "home": {
     "name": "Benjamin Balayre",
     "role": "Consultant Strategy & Transformation chez Capgemini Invent",
-    "welcome": "J'accompagne des entreprises sur la data, la business intelligence et l'IA. À côté, je photographie, je filme et je construis mes propres produits web.",
+    "welcome": "J'accompagne des entreprises sur la data, la business intelligence et l'IA. À côté, je photographie et je filme avec Benevolence Studio, et je construis mes propres produits web.",
     "download_resume": "Télécharger mon CV",
-    "quick_benevolence": "Voir ma boutique de tirages",
+    "quick_benevolence": "Benevolence Gallery, tirages d’art",
     "education_title": "Formation",
     "education_desc": "Passionné d'innovation et de nouvelles technologies depuis toujours, j'ai choisi de poursuivre un cursus en ingénierie du numérique à l'ISEP.",
     "experience_title": "Expériences",
@@ -47,8 +47,8 @@
       "projects": "Mes projets"
     },
     "projects_title": "Ce que je construis à côté",
-    "projects_lead": "Mon parcours d’ingénieur a un pendant : une activité indépendante que je mène depuis 2024. J’y ai conçu des sites et des produits web, et j’en tire une boutique de tirages en édition limitée. La photo et la vidéo ont leur propre page.",
-    "quick_prestation": "Prestations photo & vidéo"
+    "projects_lead": "Mon parcours d’ingénieur a un pendant : une activité indépendante que je mène depuis 2024. J’y ai conçu des sites et des produits web, et une boutique de tirages en édition limitée. La photo et la vidéo, elles, sont un métier : elles ont leur page, Benevolence Studio.",
+    "quick_prestation": "Benevolence Studio, photo et vidéo"
   },
   "associative": {
     "title": "Parcours associatif",
@@ -132,12 +132,12 @@
       "short": "Dev web & apps"
     },
     "freelance": {
-      "title": "Auto-entrepreneur, photographe & vidéaste",
-      "description": "Réalisation de contenus photo et vidéo pour événements et projets professionnels. Gestion complète de la relation client, captation, montage et direction artistique.",
+      "title": "Benevolence Studio, photographe et vidéaste",
+      "description": "Mon studio de photo et de vidéo, en Île-de-France et partout en France. Deux métiers : le reportage de mariage, et la photo et la vidéo pour les entreprises et les institutions (soirées, conférences, aftermovies, interviews, films de marque). Relation client, prise de vue, montage et direction artistique.",
       "period": "Depuis 2024",
-      "short": "Photo & vidéo",
-      "kind": "Prestations freelance",
-      "card": "Captation photo et vidéo pour des événements et des projets professionnels : aftermovies, films de marque, reportages. Je prends le projet en charge de bout en bout, du cadrage du besoin au montage final."
+      "short": "Benevolence Studio",
+      "kind": "Studio photo et vidéo",
+      "card": "Mon studio de photo et de vidéo : des reportages de mariage, et la photo et la vidéo des entreprises et des institutions. Je prends chaque projet de bout en bout, du devis à la livraison."
     },
     "microsoft": {
       "title": "Stage d’observation chez Microsoft",
@@ -206,15 +206,15 @@
   "meta": {
     "home": {
       "title": "Benjamin Balayre · Consultant Strategy & Transformation",
-      "description": "Consultant Strategy & Transformation chez Capgemini Invent sur les sujets data, BI et IA. Photographe et vidéaste freelance : parcours, projets et portfolio."
+      "description": "Consultant Strategy & Transformation chez Capgemini Invent sur les sujets data, BI et IA. Photographe et vidéaste avec Benevolence Studio : parcours, projets et portfolio."
     },
     "associativeCareer": {
       "title": "Parcours associatif · Benjamin Balayre",
       "description": "ISEP Live, Vizion BDE, ISEP Drone : découvrez l'engagement associatif de Benjamin Balayre durant ses études à l'ISEP."
     },
     "prestation": {
-      "title": "Photo & vidéo · Benjamin Balayre",
-      "description": "Photographe et vidéaste indépendant : événementiel, film de marque, portrait. Présentation courte et accès au site de prestations."
+      "title": "Benevolence Studio · Benjamin Balayre",
+      "description": "Benevolence Studio, le studio photo et vidéo de Benjamin Balayre : reportage de mariage, photo et vidéo d’entreprise, en Île-de-France et partout en France."
     }
   },
   "journey": {
@@ -234,7 +234,7 @@
       "cursus": "Cursus",
       "exchange": "Échange",
       "internship": "Stage",
-      "freelance": "Freelance",
+      "freelance": "Indépendant",
       "permanent": "CDI",
       "project": "Projet",
       "association": "Association"
@@ -247,30 +247,30 @@
     "year_range": "{{from}} à {{to}}"
   },
   "prestation": {
-    "eyebrow": "Photo & vidéo",
-    "title": "Photo & vidéo",
-    "lead": "À côté du conseil, je réalise des contenus photo et vidéo pour des événements, des marques et des projets professionnels.",
+    "title": "Benevolence Studio",
+    "lead": "Mon studio de photo et de vidéo. Je photographie des mariages, et je photographie et filme la vie des entreprises et des institutions, en Île-de-France et partout en France.",
     "scroll": "Défiler",
-    "cta": "Voir mes prestations",
-    "offers_eyebrow": "Ce que je fais",
-    "offers_title": "Ce que je photographie et filme",
-    "offers_lead": "Je prends le projet en charge de bout en bout : cadrage du besoin, captation, montage et direction artistique.",
-    "offers": {
-      "event": {
-        "title": "Événementiel",
-        "desc": "Soirées, festivals, conférences : reportage photo et aftermovie qui restituent l'énergie de la journée."
+    "cta": "Visiter le studio",
+    "metiers_title": "Le mariage et l’entreprise",
+    "metiers_lead": "Je pratique la photo et la vidéo depuis 2019. En 2024, j’en ai fait une activité à part entière : c’est aujourd’hui Benevolence Studio, avec deux métiers.",
+    "metiers": {
+      "mariage": {
+        "title": "Le mariage",
+        "desc": "Un reportage qui raconte la journée en entier, des préparatifs à la soirée, seul ou à deux. Chaque photo est retouchée et livrée dans une galerie privée."
       },
-      "brand": {
-        "title": "Film de marque",
-        "desc": "Présentation d'une équipe, d'un produit ou d'un lieu, de l'écriture au montage final."
-      },
-      "portrait": {
-        "title": "Portrait & création",
-        "desc": "Portraits professionnels, séries personnelles et tirages fine art."
+      "entreprises": {
+        "title": "Les entreprises et les institutions",
+        "desc": "Soirées et galas, conférences, aftermovies, interviews et films de marque, en photo comme en vidéo. J’ai travaillé notamment pour l’Assemblée nationale, Campus Cyber, l’ISEP et NAP."
       }
     },
-    "cta_eyebrow": "Aller plus loin",
-    "cta_title": "Le détail vit sur le site de prestations",
-    "cta_lead": "Offres, réalisations et demande de devis sont regroupés sur studio.benevolence.fr. Ce site-ci reste mon CV."
+    "famille_title": "Une même famille de projets",
+    "famille_lead": "Le studio partage son nom avec ma boutique de tirages, et ses mariés retrouvent leurs photos dans ReLive, l’application que j’ai conçue. Trois projets, une même façon de faire.",
+    "famille": {
+      "studio": "Le reportage de mariage, la photo et la vidéo d’entreprise.",
+      "gallery": "Des tirages d’art en édition limitée, tirés de mes photos de voyage.",
+      "relive": "La galerie où chaque invité retrouve ses photos grâce à un selfie."
+    },
+    "cta_title": "Tout le détail est sur le site du studio",
+    "cta_lead": "Les offres, les réalisations et la demande de devis sont sur studio.benevolence.fr. Ce site-ci reste mon CV."
   }
 }
