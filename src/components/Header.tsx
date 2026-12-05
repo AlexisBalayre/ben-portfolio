@@ -6,6 +6,7 @@ import {
   Bars3Icon,
   EnvelopeIcon,
   CameraIcon,
+  Squares2X2Icon,
   UserIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
@@ -23,7 +24,8 @@ interface HeaderMenuLink {
 
 export const menuLinks: HeaderMenuLink[] = [
   { label: "header.about_me",          section: "",                icon: <UserIcon className="h-4 w-4" /> },
-  { label: "header.photo_video",        section: "prestation",      icon: <CameraIcon className="h-4 w-4" /> },
+  { label: "header.projects",           section: "projets",         icon: <Squares2X2Icon className="h-4 w-4" /> },
+  { label: "header.benevolence",        section: "benevolence",     icon: <CameraIcon className="h-4 w-4" /> },
   { label: "header.contact_details",    section: "contact",         icon: <EnvelopeIcon className="h-4 w-4" /> },
 ];
 

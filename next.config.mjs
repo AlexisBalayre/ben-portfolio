@@ -65,6 +65,10 @@ const nextConfig = {
         return [
             { source: '/portfolio', destination: 'https://studio.benevolence.fr', permanent: true },
             { source: '/en/portfolio', destination: 'https://studio.benevolence.fr', permanent: true },
+            // /prestation est devenue /benevolence le 05/12/2026, quand la page
+            // est passee du seul studio a la marque entiere. Next prefixe la
+            // source par chaque locale : /en/prestation suit aussi.
+            { source: '/prestation', destination: '/benevolence', permanent: true },
         ];
     },
     async headers() {

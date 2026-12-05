@@ -39,7 +39,14 @@
     "period": "Juin 2026 à août 2026",
     "nature": "project",
     "track": "projects",
-    "url": "https://seed4soft.com"
+    "url": "https://seed4soft.com",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "next-intl",
+      "Vercel"
+    ]
   },
   {
     "id": "relive",
@@ -49,7 +56,19 @@
     "track": "projects",
     "start": "2026-03",
     "ongoing": true,
-    "url": "https://app.relive.gallery/"
+    "url": "https://app.relive.gallery/",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "InsightFace",
+      "FAISS",
+      "Next.js",
+      "Tailwind CSS",
+      "Docker",
+      "Cloudflare R2"
+    ]
   },
   {
     "id": "benevolence",
@@ -59,7 +78,11 @@
     "track": "projects",
     "start": "2026-01",
     "ongoing": true,
-    "url": "https://benevolence.fr"
+    "url": "https://benevolence.fr",
+    "stack": [
+      "Shopify",
+      "Liquid"
+    ]
   },
   {
     "id": "freelance",

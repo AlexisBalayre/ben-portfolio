@@ -24,7 +24,8 @@ const socials = [
 
 const pages = [
     { href: '/', label: 'header.about_me' },
-    { href: '/prestation', label: 'header.photo_video' },
+    { href: '/projets', label: 'header.projects' },
+    { href: '/benevolence', label: 'header.benevolence' },
     { href: '/associativeCareer', label: 'header.associative_career' },
 ];
 

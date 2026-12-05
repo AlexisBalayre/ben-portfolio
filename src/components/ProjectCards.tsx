@@ -11,7 +11,7 @@ import type { JourneyItem } from '~~/src/data/journey';
  * parce qu'elles varient d'un logo à l'autre : la carte cale la hauteur et
  * laisse la largeur suivre, sans déformer aucune marque.
  */
-const LOGOS: Record<string, { src: string; width: number; height: number }> = {
+export const PROJECT_LOGOS: Record<string, { src: string; width: number; height: number }> = {
   seed4soft: { src: '/assets/images/projects/seed4soft.png', width: 487, height: 96 },
   relive: { src: '/assets/images/projects/relive.png', width: 96, height: 96 },
   benevolence: { src: '/assets/images/projects/benevolence.png', width: 124, height: 96 },
@@ -33,7 +33,7 @@ const ProjectCards = ({ projects }: { projects: JourneyItem[] }) => {
   return (
     <ul className="border-t border-base-300">
       {projects.map((project) => {
-        const logo = LOGOS[project.id];
+        const logo = PROJECT_LOGOS[project.id];
         return (
           <li
             key={project.id}

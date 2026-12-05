@@ -3,7 +3,7 @@ import Head from "next/head";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 
-export type PageKey = "home" | "associativeCareer" | "prestation" | "mentions-legales" | "404";
+export type PageKey = "home" | "associativeCareer" | "projets" | "benevolence" | "mentions-legales" | "404";
 
 interface MetaHeaderProps {
   page?: PageKey;
@@ -29,7 +29,8 @@ const urlOf = (page: PageKey, locale: Locale) => {
 /** Libellé court de chaque page dans le fil d'Ariane : le titre meta y serait
  *  trop long, il porte déjà le nom du site. */
 const CRUMB_LABEL: Record<Exclude<PageKey, "home" | "404">, string> = {
-  prestation: "header.photo_video",
+  projets: "header.projects",
+  benevolence: "header.benevolence",
   associativeCareer: "header.associative_career",
   "mentions-legales": "legal.title",
 };

@@ -1,10 +1,11 @@
 import React from 'react';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
+import Link from 'next/link';
 import { NextPage } from 'next/types';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
-import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 
 import portrait from '~~/public/assets/images/pp.jpg';
 import AssociativePreview from '~~/src/components/AssociativePreview';
@@ -103,6 +104,11 @@ const Home: NextPage = () => {
           <div className="mt-12">
             <ProjectCards projects={sideProjects} />
           </div>
+
+          <Link href="/projets" className={`mt-10 ${actionClasses('outline')}`}>
+            {t('home.projects_more')}
+            <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+          </Link>
       </Section>
 
       {/* ── Vie associative ──────────────────────────────── */}

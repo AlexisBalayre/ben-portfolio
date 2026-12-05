@@ -22,6 +22,9 @@ export interface JourneyItem {
   /** Stage mené à l'intérieur d'un cursus : il rejoint la voie Formation. */
   integratedIn?: string;
   url?: string;
+  /** Pile technique d'un projet, affichée sur la page Projets. Les noms
+   *  d'outils ne se traduisent pas : ils vivent ici, pas dans les locales. */
+  stack?: string[];
   /** Engagements associatifs : un segment par année scolaire, coupé en septembre. */
   roles?: { role: string; start: string; end: string }[];
   exchanges?: {

@@ -1,7 +1,8 @@
 {
   "header": {
     "about_me": "À propos",
-    "photo_video": "Benevolence Studio",
+    "projects": "Projets",
+    "benevolence": "Benevolence",
     "associative_career": "Parcours associatif",
     "contact_details": "Contact",
     "role": "Consultant Strategy & Transformation",
@@ -47,7 +48,8 @@
       "projects": "Mes projets"
     },
     "projects_title": "Ce que je construis à côté",
-    "projects_lead": "Mon parcours d’ingénieur a un pendant : une activité indépendante que je mène depuis 2024. J’y ai conçu des sites et des produits web, et une boutique de tirages en édition limitée. La photo et la vidéo, elles, sont un métier : elles ont leur page, Benevolence Studio.",
+    "projects_lead": "Mon parcours d’ingénieur a un pendant : une activité indépendante que je mène depuis 2024. J’y ai conçu des sites et des produits web, et une boutique de tirages en édition limitée. La photo et la vidéo, elles, sont un métier : elles ont leur page, Benevolence.",
+    "projects_more": "Voir les projets en détail",
     "quick_prestation": "Benevolence Studio, photo et vidéo"
   },
   "associative": {
@@ -212,9 +214,13 @@
       "title": "Parcours associatif · Benjamin Balayre",
       "description": "ISEP Live, Vizion BDE, ISEP Drone : découvrez l'engagement associatif de Benjamin Balayre durant ses études à l'ISEP."
     },
-    "prestation": {
-      "title": "Benevolence Studio · Benjamin Balayre",
-      "description": "Benevolence Studio, le studio photo et vidéo de Benjamin Balayre : reportage de mariage, photo et vidéo d’entreprise, en Île-de-France et partout en France."
+    "benevolence": {
+      "title": "Benevolence · Benjamin Balayre, photographe",
+      "description": "Benevolence est le nom de photographe de Benjamin Balayre : Benevolence Studio pour le mariage et l’entreprise, Benevolence Gallery pour les tirages d’art de ses voyages."
+    },
+    "projets": {
+      "title": "Projets · Benjamin Balayre",
+      "description": "Les projets menés en indépendant par Benjamin Balayre : ReLive, recherche par selfie dans les galeries photo ; la boutique Benevolence Gallery ; la refonte du site de Seed4Soft."
     },
     "mentions-legales": {
       "title": "Mentions légales · Benjamin Balayre",
@@ -254,13 +260,13 @@
     "legend_association": "Engagement associatif",
     "year_range": "{{from}} à {{to}}"
   },
-  "prestation": {
-    "title": "Benevolence Studio",
-    "lead": "Mon studio de photo et de vidéo. Je photographie des mariages, et je photographie et filme la vie des entreprises et des institutions, en Île-de-France et partout en France.",
-    "scroll": "Défiler",
-    "cta": "Visiter le studio",
-    "metiers_title": "Le mariage et l’entreprise",
-    "metiers_lead": "Je pratique la photo et la vidéo depuis 2019. En 2024, j’en ai fait une activité à part entière : c’est aujourd’hui Benevolence Studio, avec deux métiers.",
+  "benevolence": {
+    "title": "Benevolence",
+    "lead": "C’est mon nom de photographe. Il porte deux activités : Benevolence Studio, où je photographie et filme mariages et entreprises, et Benevolence Gallery, où je vends les tirages d’art de mes voyages.",
+    "cta_studio": "Visiter le studio",
+    "cta_gallery": "Voir la galerie",
+    "studio_title": "Benevolence Studio",
+    "studio_lead": "Je pratique la photo et la vidéo depuis 2019. En 2024, j’en ai fait une activité à part entière, avec deux métiers, en Île-de-France et partout en France.",
     "metiers": {
       "mariage": {
         "title": "Le mariage",
@@ -271,15 +277,34 @@
         "desc": "Soirées et galas, conférences, aftermovies, interviews et films de marque, en photo comme en vidéo. J’ai travaillé notamment pour l’Assemblée nationale, Campus Cyber, l’ISEP et NAP."
       }
     },
-    "famille_title": "Une même famille de projets",
-    "famille_lead": "Le studio partage son nom avec ma boutique de tirages, et ses mariés retrouvent leurs photos dans ReLive, l’application que j’ai conçue. Trois projets, une même façon de faire.",
-    "famille": {
-      "studio": "Le reportage de mariage, la photo et la vidéo d’entreprise.",
-      "gallery": "Des tirages d’art en édition limitée, tirés de mes photos de voyage.",
-      "relive": "La galerie où chaque invité retrouve ses photos grâce à un selfie."
+    "relive_note": "Après un mariage, les invités retrouvent leurs photos dans ReLive, l’application de recherche par selfie que j’ai conçue.",
+    "relive_link": "Voir le projet",
+    "gallery_title": "Benevolence Gallery",
+    "gallery_lead": "Les images que je rapporte de mes voyages, en Islande, en Norvège, au Japon ou aux États-Unis, éditées en série limitée.",
+    "voyages": {
+      "iceland": {
+        "place": "Islande",
+        "alt": "Un macareux moine dans l’herbe d’une falaise islandaise"
+      },
+      "norway": {
+        "place": "Norvège",
+        "alt": "Une aurore boréale verte et rose au-dessus de montagnes norvégiennes"
+      },
+      "japan": {
+        "place": "Japon",
+        "alt": "Le sommet d’une grande roue japonaise sur un ciel vert d’eau"
+      }
     },
-    "cta_title": "Tout le détail est sur le site du studio",
-    "cta_lead": "Les offres, les réalisations et la demande de devis sont sur studio.benevolence.fr. Ce site-ci reste mon CV."
+    "gallery_detail": "Chaque tirage est imprimé par un laboratoire professionnel, sur toile, aluminium, acrylique ou papier. La boutique, son identité et ses fiches sont faites maison.",
+    "cta_title": "Un projet, ou une image à accrocher ?",
+    "cta_lead": "Les offres, les réalisations et la demande de devis sont sur le site du studio. Les tirages se commandent sur la galerie. Ce site-ci reste mon CV."
+  },
+  "projets": {
+    "title": "Projets",
+    "lead": "Ce que je conçois et construis à côté de mon poste de consultant : un produit web, une boutique et un site pour d’autres. Chacun est en ligne, et je l’ai mené du cadrage à la mise en production.",
+    "stack": "Fait avec",
+    "photo_note": "La photo et la vidéo ne sont pas des projets mais un métier :",
+    "photo_link": "elles ont leur page, Benevolence."
   },
   "notfound": {
     "title": "Cette page n’existe pas",

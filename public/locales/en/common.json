@@ -1,7 +1,8 @@
 {
   "header": {
     "about_me": "About Me",
-    "photo_video": "Benevolence Studio",
+    "projects": "Projects",
+    "benevolence": "Benevolence",
     "associative_career": "Associative Experience",
     "contact_details": "Contact Details",
     "role": "Strategy & Transformation Consultant",
@@ -47,7 +48,8 @@
       "projects": "My projects"
     },
     "projects_title": "What I build on the side",
-    "projects_lead": "My engineering path has a counterpart: an independent business I have run since 2024. I designed websites and web products there, and a limited edition print shop. Photo and video are a trade of their own: they have their page, Benevolence Studio.",
+    "projects_lead": "My engineering path has a counterpart: an independent business I have run since 2024. I designed websites and web products there, and a limited edition print shop. Photo and video are a trade of their own: they have their page, Benevolence.",
+    "projects_more": "See the projects in detail",
     "quick_prestation": "Benevolence Studio, photo and video"
   },
   "associative": {
@@ -230,9 +232,13 @@
       "title": "Associative experience · Benjamin Balayre",
       "description": "ISEP Live, Vizion BDE, ISEP Drone: discover Benjamin Balayre's student associative involvement at ISEP."
     },
-    "prestation": {
-      "title": "Benevolence Studio · Benjamin Balayre",
-      "description": "Benevolence Studio, Benjamin Balayre's photo and video studio: wedding photography, corporate photo and video, in the Paris region and across France."
+    "benevolence": {
+      "title": "Benevolence · Benjamin Balayre, photographer",
+      "description": "Benevolence is Benjamin Balayre’s name as a photographer: Benevolence Studio for weddings and businesses, Benevolence Gallery for fine art prints from his travels."
+    },
+    "projets": {
+      "title": "Projects · Benjamin Balayre",
+      "description": "Independent projects by Benjamin Balayre: ReLive, selfie search for photo galleries; the Benevolence Gallery print shop; the Seed4Soft website rebuild."
     },
     "mentions-legales": {
       "title": "Legal notice · Benjamin Balayre",
@@ -272,13 +278,13 @@
     "legend_association": "Student association",
     "year_range": "{{from}} to {{to}}"
   },
-  "prestation": {
-    "title": "Benevolence Studio",
-    "lead": "My photo and video studio. I photograph weddings, and I photograph and film the life of businesses and institutions, in the Paris region and across France.",
-    "scroll": "Scroll",
-    "cta": "Visit the studio",
-    "metiers_title": "Weddings and businesses",
-    "metiers_lead": "I have practised photo and video since 2019. In 2024 I turned it into a business of its own: today it is Benevolence Studio, with two trades.",
+  "benevolence": {
+    "title": "Benevolence",
+    "lead": "My name as a photographer. It covers two businesses: Benevolence Studio, where I photograph and film weddings and businesses, and Benevolence Gallery, where I sell fine art prints from my travels.",
+    "cta_studio": "Visit the studio",
+    "cta_gallery": "See the gallery",
+    "studio_title": "Benevolence Studio",
+    "studio_lead": "I have practised photo and video since 2019. In 2024 I turned it into a business of its own, with two trades, in the Paris region and across France.",
     "metiers": {
       "mariage": {
         "title": "Weddings",
@@ -289,15 +295,34 @@
         "desc": "Parties and galas, conferences, aftermovies, interviews and brand films, in photo as well as video. Clients include the French National Assembly, Campus Cyber, ISEP and NAP."
       }
     },
-    "famille_title": "One family of projects",
-    "famille_lead": "The studio shares its name with my print shop, and its couples find their photos in ReLive, the app I designed. Three projects, one way of working.",
-    "famille": {
-      "studio": "Wedding photography, corporate photo and video.",
-      "gallery": "Limited edition art prints, taken from my travel photography.",
-      "relive": "The gallery where every guest finds their photos with a selfie."
+    "relive_note": "After a wedding, guests find their photos in ReLive, the selfie search app I designed.",
+    "relive_link": "See the project",
+    "gallery_title": "Benevolence Gallery",
+    "gallery_lead": "The images I bring back from my travels, in Iceland, Norway, Japan or the United States, released in limited editions.",
+    "voyages": {
+      "iceland": {
+        "place": "Iceland",
+        "alt": "A puffin in the grass of an Icelandic cliff"
+      },
+      "norway": {
+        "place": "Norway",
+        "alt": "A green and pink aurora over Norwegian mountains"
+      },
+      "japan": {
+        "place": "Japan",
+        "alt": "The top of a Japanese Ferris wheel against a pale green sky"
+      }
     },
-    "cta_title": "All the details are on the studio site",
-    "cta_lead": "Offers, work and quote requests are on studio.benevolence.fr. This site stays my resume."
+    "gallery_detail": "Every print is made by a professional lab, on canvas, aluminium, acrylic or paper. The shop, its identity and its product pages are made in-house.",
+    "cta_title": "A project, or an image for your wall?",
+    "cta_lead": "Offers, work and quote requests are on the studio site. Prints are ordered from the gallery. This site stays my resume."
+  },
+  "projets": {
+    "title": "Projects",
+    "lead": "What I design and build alongside my consulting job: a web product, a shop and a website for others. Each one is live, and I took each from scoping to production.",
+    "stack": "Built with",
+    "photo_note": "Photo and video are not projects but a trade:",
+    "photo_link": "they have their own page, Benevolence."
   },
   "notfound": {
     "title": "This page does not exist",
