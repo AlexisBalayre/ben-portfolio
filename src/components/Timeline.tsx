@@ -98,7 +98,7 @@ const TimelineItem = ({ item, translationPrefix }: TimelineItemProps) => {
                                                     )}
                                                     {t(`${translationPrefix}.${exchange.id}.title`)}
                                                 </p>
-                                                <span className="text-[11px] font-semibold text-primary sm:whitespace-nowrap">
+                                                <span className="text-xs font-semibold text-primary sm:whitespace-nowrap">
                                                     {t(`${translationPrefix}.${exchange.id}.period`)}
                                                 </span>
                                             </div>

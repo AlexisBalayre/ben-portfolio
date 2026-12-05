@@ -233,6 +233,14 @@
     "prestation": {
       "title": "Benevolence Studio · Benjamin Balayre",
       "description": "Benevolence Studio, Benjamin Balayre's photo and video studio: wedding photography, corporate photo and video, in the Paris region and across France."
+    },
+    "mentions-legales": {
+      "title": "Legal notice · Benjamin Balayre",
+      "description": "Publisher, host and personal data of Benjamin Balayre's website."
+    },
+    "404": {
+      "title": "Page not found · Benjamin Balayre",
+      "description": ""
     }
   },
   "journey": {
@@ -290,5 +298,22 @@
     },
     "cta_title": "All the details are on the studio site",
     "cta_lead": "Offers, work and quote requests are on studio.benevolence.fr. This site stays my resume."
+  },
+  "notfound": {
+    "title": "This page does not exist",
+    "lead": "The address may have changed, or the link is incomplete. The rest of the site is still here.",
+    "home": "Back to the home page"
+  },
+  "legal": {
+    "title": "Legal notice",
+    "editor_title": "Publisher",
+    "editor": "This website is published by Benjamin Balayre, in a personal capacity. Contact: benjamin@balayre.com.",
+    "host_title": "Host",
+    "host": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States.",
+    "data_title": "Personal data",
+    "data": "This website sets no cookies, does not measure its audience and has no form. For the security of the service, the host keeps technical connection logs (IP address, page requested) for a limited time.",
+    "studio_title": "Benevolence Studio and Benevolence Gallery",
+    "studio": "The studio and the shop have their own websites and their own legal notices, on studio.benevolence.fr and benevolence.fr.",
+    "link": "Legal notice"
   }
 }

@@ -264,7 +264,7 @@ Chaque page suit la même partition : héros → chapitres numérotés → foote
 | `/prestation` | héros → **01** Ce que je fais → **02** Le site de prestations | `#prestations`, `#devis` |
 | `/associativeCareer` | héros → sommaire → **01** ISEP Live → **02** Vizion BDE → **03** ISEP Drone | `#engagements`, `#iseplive`, `#vizion`, `#isepdrone` |
 
-Le chapitre **01 Parcours** de l'accueil enchaîne la frise (vue d'ensemble) puis `JourneyDetail`, deux onglets qui posent Formation et Expérience au même endroit. Les ancres historiques `#education` et `#experience` restent valides : elles sélectionnent l'onglet correspondant.
+Le chapitre **Parcours** de l'accueil enchaîne la frise (vue d'ensemble) puis `JourneyDetail`, deux onglets qui posent Expérience et Formation au même endroit. **L'onglet Expérience s'ouvre par défaut** : c'est ce qu'un recruteur ou un client vient lire (audit UX du 05/12/2026). Les ancres historiques `#education` et `#experience` restent valides : elles sélectionnent l'onglet correspondant.
 
 Le chapitre **02 Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque rangée porte son propre lien sortant, le chapitre n'a donc pas de porte de sortie supplémentaire. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/prestation`.
 
@@ -280,7 +280,11 @@ Dans la frise, la voie **Associatif** ne dessine pas une barre continue par asso
 
 Les mandats listés sur `/associativeCareer` lisent **le même `associations.json`** via le helper `rolesOf()` de la page. Ne jamais les recopier en dur : c'est ce qui avait fait diverger la frise et la page.
 
-La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (tableau exporté). « Contact » scrolle vers le footer.
+La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (tableau exporté) : trois entrées, À propos, Benevolence Studio, Contact. Ce sont de **vrais liens** (`Link`, `aria-current="page"` sur la page courante) ; « Contact » est une ancre vers le pied de page, présent partout. Le parcours associatif **n'est plus dans le menu** : c'est un engagement étudiant, il garde sa page, son aperçu en bas de l'accueil et son lien dans le pied de page.
+
+**Lisibilité** : aucun texte sous 12 px (`text-xs`), et aucun gris sous `/65` sur le papier ou la brume, frise comprise. Le sélecteur de langue garde son dessin mais sa zone de toucher fait 44 px (pseudo-élément `before:`).
+
+**Pages techniques** : `404.tsx` bilingue, non indexée, qui ramène à l'accueil ou au CV ; `mentions-legales.tsx` (non indexée), liée depuis le bas du pied de page. Ses phrases sur les cookies, l'audience et les formulaires sont vraies aujourd'hui : si l'un d'eux arrive, le texte change dans le même commit.
 
 ---
 

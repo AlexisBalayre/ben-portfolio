@@ -3,7 +3,7 @@ import Head from "next/head";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 
-export type PageKey = "home" | "associativeCareer" | "prestation";
+export type PageKey = "home" | "associativeCareer" | "prestation" | "mentions-legales" | "404";
 
 interface MetaHeaderProps {
   page?: PageKey;
@@ -28,9 +28,10 @@ const urlOf = (page: PageKey, locale: Locale) => {
 
 /** Libellé court de chaque page dans le fil d'Ariane : le titre meta y serait
  *  trop long, il porte déjà le nom du site. */
-const CRUMB_LABEL: Record<Exclude<PageKey, "home">, string> = {
+const CRUMB_LABEL: Record<Exclude<PageKey, "home" | "404">, string> = {
   prestation: "header.photo_video",
   associativeCareer: "header.associative_career",
+  "mentions-legales": "legal.title",
 };
 
 /** Toutes mes présences en ligne, ce qui relie ce site à une seule identité. */
@@ -46,6 +47,18 @@ const SAME_AS = [
 export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
+
+  // Une page d'erreur n'a ni adresse canonique ni fiche à déclarer : un titre,
+  // et la consigne de ne pas l'indexer.
+  if (page === "404") {
+    return (
+      <Head>
+        <title>{t("meta.404.title")}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+      </Head>
+    );
+  }
 
   const current: Locale = locale === "en" ? "en" : "fr";
   const title = t(`meta.${page}.title`);
@@ -125,7 +138,14 @@ export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="description" content={description} />
       <meta name="author" content="Benjamin Balayre" />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <meta
+        name="robots"
+        content={
+          page === "mentions-legales"
+            ? "noindex, follow"
+            : "index, follow, max-image-preview:large, max-snippet:-1"
+        }
+      />
 
       {/* Le canonical suit la locale : sans ça, chaque page anglaise se
           déclarait duplicata de sa version française et ne pouvait pas se

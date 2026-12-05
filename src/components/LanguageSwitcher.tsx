@@ -40,8 +40,8 @@ const LanguageSwitcher = () => {
               hrefLang={code}
               aria-label={t(`header.language.${code}`)}
               aria-current={isActive ? 'true' : undefined}
-              className={`relative grid h-7 w-9 place-items-center rounded-full text-[11px] font-bold tracking-eyebrow transition-colors duration-200 ${
-                isActive ? 'text-primary' : 'text-base-content/45 hover:text-base-content/75'
+              className={`relative grid h-7 w-9 place-items-center rounded-full text-xs font-bold tracking-wider transition-colors duration-200 before:absolute before:-inset-x-0.5 before:-inset-y-2 before:content-[''] ${
+                isActive ? 'text-primary' : 'text-base-content/70 hover:text-base-content'
               }`}
             >
               {isActive && (

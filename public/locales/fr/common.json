@@ -215,6 +215,14 @@
     "prestation": {
       "title": "Benevolence Studio · Benjamin Balayre",
       "description": "Benevolence Studio, le studio photo et vidéo de Benjamin Balayre : reportage de mariage, photo et vidéo d’entreprise, en Île-de-France et partout en France."
+    },
+    "mentions-legales": {
+      "title": "Mentions légales · Benjamin Balayre",
+      "description": "Éditeur, hébergeur et données personnelles du site de Benjamin Balayre."
+    },
+    "404": {
+      "title": "Page introuvable · Benjamin Balayre",
+      "description": ""
     }
   },
   "journey": {
@@ -272,5 +280,22 @@
     },
     "cta_title": "Tout le détail est sur le site du studio",
     "cta_lead": "Les offres, les réalisations et la demande de devis sont sur studio.benevolence.fr. Ce site-ci reste mon CV."
+  },
+  "notfound": {
+    "title": "Cette page n’existe pas",
+    "lead": "L’adresse a peut-être changé, ou le lien est incomplet. Le reste du site est toujours là.",
+    "home": "Revenir à l’accueil"
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "editor_title": "Éditeur",
+    "editor": "Ce site est édité par Benjamin Balayre, à titre personnel. Contact : benjamin@balayre.com.",
+    "host_title": "Hébergeur",
+    "host": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.",
+    "data_title": "Données personnelles",
+    "data": "Ce site ne dépose aucun cookie, ne mesure pas son audience et ne contient aucun formulaire. L’hébergeur conserve, pour la sécurité du service, des journaux techniques de connexion (adresse IP, page demandée) pendant une durée limitée.",
+    "studio_title": "Benevolence Studio et Benevolence Gallery",
+    "studio": "Le studio et la boutique ont leurs propres sites et leurs propres mentions légales, sur studio.benevolence.fr et benevolence.fr.",
+    "link": "Mentions légales"
   }
 }
