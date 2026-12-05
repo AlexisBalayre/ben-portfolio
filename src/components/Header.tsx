@@ -133,6 +133,20 @@ export const Header = () => {
   const burgerMenuRef = useRef<HTMLDivElement>(null!);
   useOutsideClick(burgerMenuRef, useCallback(() => setIsDrawerOpen(false), []));
 
+  // Échap referme le menu et rend le focus au bouton qui l'a ouvert : au
+  // clavier seul, sans cela, on ne sort du menu qu'en le traversant en entier.
+  const burgerButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsDrawerOpen(false);
+      burgerButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isDrawerOpen]);
+
   // Tant que la page est en haut, le header ne pose aucun filet : il se
   // confond avec le héros. Le filet et l'ombre n'apparaissent qu'au décollage,
   // quand il faut séparer la barre du contenu qui passe dessous.
@@ -154,6 +168,14 @@ export const Header = () => {
           l'identité se cale à gauche, la nav au centre, langue et CV à droite.
           Les deux groupes latéraux partagent `flex-1`, ce qui centre la nav sur
           l'écran et non sur la place qui reste. */}
+      {/* Lien d'évitement : le premier arrêt du clavier, invisible tant qu'il
+          n'a pas le focus. Il saute l'en-tête et le menu pour aller au contenu. */}
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-md focus:bg-base-100 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary focus:shadow-lg"
+      >
+        {t('header.skip_to_content')}
+      </a>
       <div className="flex h-[var(--header-h)] w-full items-center gap-4 px-4 sm:px-6 lg:gap-8 lg:px-10">
 
         {/* Gauche : burger et identité. `min-w-0` rend le groupe compressible :
@@ -165,6 +187,7 @@ export const Header = () => {
               économisée revient au nom, qui n'a plus à être tronqué. */}
           <div className="relative -ml-2 shrink-0 lg:hidden" ref={burgerMenuRef}>
             <button
+              ref={burgerButtonRef}
               aria-label={isDrawerOpen ? t('header.close_menu') : t('header.open_menu')}
               aria-expanded={isDrawerOpen}
               onClick={() => setIsDrawerOpen(v => !v)}

@@ -9,6 +9,7 @@
     "download_resume": "Télécharger mon CV",
     "open_menu": "Ouvrir le menu",
     "close_menu": "Fermer le menu",
+    "skip_to_content": "Aller au contenu",
     "switch_language": "Langue du site",
     "language": {
       "fr": "Français",
@@ -318,7 +319,7 @@
     "host_title": "Hébergeur",
     "host": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.",
     "data_title": "Données personnelles",
-    "data": "Ce site ne dépose aucun cookie, ne mesure pas son audience et ne contient aucun formulaire. L’hébergeur conserve, pour la sécurité du service, des journaux techniques de connexion (adresse IP, page demandée) pendant une durée limitée.",
+    "data": "Ce site ne dépose aucun cookie, ne mesure pas son audience et ne contient aucun formulaire. L’hébergeur, et Cloudflare qui achemine le trafic jusqu’à lui, conservent pour la sécurité du service des journaux techniques de connexion (adresse IP, page demandée) pendant une durée limitée.",
     "studio_title": "Benevolence Studio et Benevolence Gallery",
     "studio": "Le studio et la boutique ont leurs propres sites et leurs propres mentions légales, sur studio.benevolence.fr et benevolence.fr.",
     "link": "Mentions légales"

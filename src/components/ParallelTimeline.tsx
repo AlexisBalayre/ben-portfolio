@@ -352,7 +352,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
     return (
         <div>
             {/* Légende */}
-            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-base-content/60">
+            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-base-content/70">
                 <span className="flex items-center gap-2">
                     <span className="h-3 w-6 rounded border border-primary/30 bg-primary/[0.08]" aria-hidden="true" />
                     {t('journey.legend_formation')}
