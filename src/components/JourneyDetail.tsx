@@ -61,7 +61,7 @@ const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
       <div
         role="tablist"
         aria-label={t('journey.tabs_aria')}
-        className="inline-flex rounded-full border border-base-300 bg-base-100 p-1 shadow-sm"
+        className="inline-flex rounded-full border border-base-300 bg-base-100 p-1"
       >
         {tracks.map(({ id, label, icon }) => {
           const isActive = id === track;

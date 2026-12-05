@@ -36,11 +36,11 @@ const elsewhere = [
 const BUILD_YEAR = new Date().getFullYear();
 
 const ColumnTitle = ({ children }: { children: React.ReactNode }) => (
-    <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">{children}</p>
+    <p className="mb-3 text-sm font-semibold text-white">{children}</p>
 );
 
 const linkClass =
-    'inline-flex min-h-[44px] items-center text-sm text-white/60 transition-colors duration-200 hover:text-white';
+    'inline-flex min-h-[44px] items-center text-sm text-white/75 transition-colors duration-200 hover:text-white';
 
 export const Footer = () => {
     const { t } = useTranslation('common');
@@ -54,17 +54,16 @@ export const Footer = () => {
     const cvFile = locale === 'en' ? 'CV_Benjamin_Balayre_EN.pdf' : 'CV_Benjamin_Balayre_FR.pdf';
 
     return (
-        <footer className="bg-secondary text-white/60" id="contact">
-            <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+        <footer className="bg-secondary text-white/75" id="contact">
 
             <div className="py-12 sm:py-16">
               <Container>
                 <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                     {/* Identité */}
                     <div className="lg:col-span-2 lg:pr-8">
-                        <p className="text-lg font-bold tracking-wide text-white">Benjamin Balayre</p>
-                        <p className="mt-1 text-sm font-medium text-accent">{t('header.role')}</p>
-                        <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/50">
+                        <p className="text-lg font-semibold text-white">Benjamin Balayre</p>
+                        <p className="mt-1 text-sm text-white/70">{t('header.role')}</p>
+                        <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
                             {t('footer.tagline')}
                         </p>
                         <a
@@ -79,7 +78,7 @@ export const Footer = () => {
 
                     {/* Navigation */}
                     <nav aria-labelledby="footer-nav">
-                        <p id="footer-nav" className="mb-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">
+                        <p id="footer-nav" className="mb-3 text-sm font-semibold text-white">
                             {t('footer.nav_title')}
                         </p>
                         <ul className="flex flex-col">
@@ -126,14 +125,14 @@ export const Footer = () => {
                                 <PhoneIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 07 82 34 76 44
                             </a>
-                            <p className="inline-flex min-h-[44px] items-center gap-2 text-sm text-white/50">
+                            <p className="inline-flex min-h-[44px] items-center gap-2 text-sm text-white/75">
                                 <MapPinIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 {t('footer.location')}
                             </p>
                         </address>
 
                         <nav aria-label={t('footer.social_aria')} className="mt-5">
-                            <ul className="flex flex-wrap items-center gap-2">
+                            <ul className="-ml-3 flex flex-wrap items-center">
                                 {socials.map(({ href, label, icon: Icon }) => (
                                     <li key={href}>
                                         <a
@@ -142,9 +141,9 @@ export const Footer = () => {
                                             rel="noopener noreferrer"
                                             aria-label={label}
                                             title={label}
-                                            className="group grid h-11 w-11 place-items-center rounded-xl border border-white/15 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10"
+                                            className="group grid h-11 w-11 place-items-center"
                                         >
-                                            <Icon className="h-4 w-4 text-white/50 transition-colors duration-200 group-hover:text-white" />
+                                            <Icon className="h-[18px] w-[18px] text-white/70 transition-colors duration-200 group-hover:text-white" />
                                         </a>
                                     </li>
                                 ))}
@@ -155,13 +154,11 @@ export const Footer = () => {
 
                 {/* Bas de page */}
                 <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
-                    <p className="text-xs tracking-wide text-white/30">
-                        © {year} Benjamin Balayre · {t('home.rights_reserved')}
-                    </p>
+                    <p className="text-sm text-white/65">© {year} Benjamin Balayre</p>
                     <button
                         type="button"
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white/40 transition-colors duration-200 hover:text-white"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-white/65 transition-colors duration-200 hover:text-white"
                     >
                         <ArrowUpIcon className="h-3.5 w-3.5" aria-hidden="true" />
                         {t('footer.back_to_top')}

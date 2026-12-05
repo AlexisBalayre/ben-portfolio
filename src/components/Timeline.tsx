@@ -35,21 +35,7 @@ const renderHtmlText = (text: string) => {
     ));
 };
 
-const itemVariants = {
-    hidden:  { opacity: 0, x: -32, scale: 0.97 },
-    visible: (i: number) => ({
-        opacity: 1,
-        x: 0,
-        scale: 1,
-        transition: {
-            duration: 0.55,
-            delay: i * 0.1,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    }),
-};
-
-const TimelineItem = ({ item, index, translationPrefix }: TimelineItemProps) => {
+const TimelineItem = ({ item, translationPrefix }: TimelineItemProps) => {
     const { t } = useTranslation('common');
     const [expanded, setExpanded] = useState(false);
     const exchanges = item.exchanges ?? [];
@@ -57,44 +43,25 @@ const TimelineItem = ({ item, index, translationPrefix }: TimelineItemProps) => 
     return (
         <li className="relative mb-10">
             {/* Pastille posée sur le rail : `left-0` vise le rail et la translation
-                de moitié l'y centre. Le placement vit sur l'enveloppe, l'animation
-                sur l'élément intérieur : sinon le `scale` de Framer écraserait
-                cette translation et la pastille repartirait de travers. */}
+                de moitié l'y centre. */}
             <span className="absolute left-0 z-10 -translate-x-1/2">
-                <motion.span
-                    className="flex h-10 w-10 items-center justify-center rounded-full sm:h-12 sm:w-12"
-                    initial={{ scale: 0, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 + 0.15, ease: [0.34, 1.56, 0.64, 1] }}
-                    viewport={{ once: true }}
-                >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full sm:h-12 sm:w-12">
                     <Image
-                        className="h-full w-full rounded-full object-cover shadow-lg"
+                        className="h-full w-full rounded-full object-cover ring-4 ring-base-200"
                         src={`/assets/images/${item.logo}`}
                         alt={t(`${translationPrefix}.${item.id}.title`)}
                         width={48}
                         height={48}
                     />
-                </motion.span>
+                </span>
             </span>
 
-            {/* Seule la carte glisse à l'entrée. Quand toute l'entrée glissait, la
-                pastille sortait de l'écran le temps de l'animation sur mobile. */}
-            <motion.div
-                custom={index}
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-60px' }}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="ml-7 max-w-3xl rounded-2xl border border-base-300 bg-base-100 p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:ml-9 sm:p-6"
-            >
+            <div className="ml-7 max-w-3xl rounded-lg border border-base-300 bg-base-100 p-5 sm:ml-9 sm:p-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4">
                     <h3 className="text-base sm:text-xl font-bold text-base-content">
                         {t(`${translationPrefix}.${item.id}.title`)}
                     </h3>
-                    <span className="px-3 py-1 text-xs font-semibold text-primary bg-primary/10 rounded-full mt-2 sm:mt-0">
+                    <span className="mt-1 text-sm text-base-content/65 sm:mt-0">
                         {t(`${translationPrefix}.${item.id}.period`)}
                     </span>
                 </div>
@@ -104,7 +71,7 @@ const TimelineItem = ({ item, index, translationPrefix }: TimelineItemProps) => 
                     <div className="mb-4">
                         <div className="flex items-center gap-1.5 mb-2">
                             <GlobeAltIcon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                            <span className="text-[11px] font-bold uppercase tracking-eyebrow text-accent">
+                            <span className="text-sm font-medium text-accent">
                                 {t('timeline.exchange_label')}
                             </span>
                         </div>
@@ -190,7 +157,7 @@ const TimelineItem = ({ item, index, translationPrefix }: TimelineItemProps) => 
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
-            </motion.div>
+            </div>
         </li>
     );
 };
@@ -203,23 +170,8 @@ interface TimelineProps {
 const Timeline = ({ items, translationPrefix = 'formation' }: TimelineProps) => {
     return (
         <ol className="relative mt-10 ml-5 space-y-10 sm:ml-6">
-            {/* Animated vertical line */}
-            <motion.div
-                className="absolute bottom-0 left-0 top-0 w-0.5 origin-top bg-primary/15"
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                viewport={{ once: true }}
-                style={{ transformOrigin: 'top' }}
-            />
-            <motion.div
-                className="absolute left-0 top-0 w-0.5 bg-primary origin-top"
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-                viewport={{ once: true }}
-                style={{ transformOrigin: 'top', height: '100%' }}
-            />
+            {/* Le rail de la frise. */}
+            <div aria-hidden="true" className="absolute bottom-0 left-0 top-0 w-px bg-primary/25" />
             {items.map((item, index) => (
                 <TimelineItem key={item.id} item={item} index={index} translationPrefix={translationPrefix} />
             ))}

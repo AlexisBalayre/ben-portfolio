@@ -37,20 +37,18 @@ const SplitText = ({ text }: { text: string }) => {
 interface PageHeroProps {
   /** Import statique : URL hachée, cache long et flou de chargement générés au build. */
   image: StaticImageData;
-  eyebrow: string;
   title: string;
   lead: string;
-  scrollLabel?: string;
   children?: React.ReactNode;
 }
 
 /**
- * Héros de page intérieure. Portfolio et parcours associatif partagent
- * exactement la même ouverture : photo pleine page, voile encre, surtitre,
- * titre animé mot à mot, chapô, puis une action facultative.
+ * Héros de page intérieure : la photo plein cadre, le titre posé en bas à
+ * gauche comme une légende, le chapô, puis une action facultative. Le titre
+ * qui se dévoile mot à mot est le seul mouvement de la page.
  */
-export const PageHero = ({ image, eyebrow, title, lead, scrollLabel, children }: PageHeroProps) => (
-  <section className="relative flex min-h-[88svh] items-center justify-center overflow-hidden">
+export const PageHero = ({ image, title, lead, children }: PageHeroProps) => (
+  <section className="relative flex min-h-[78svh] items-end overflow-hidden">
     <Image
       src={image}
       alt=""
@@ -61,57 +59,34 @@ export const PageHero = ({ image, eyebrow, title, lead, scrollLabel, children }:
       placeholder="blur"
       style={{ objectFit: 'cover' }}
     />
-    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-secondary/70 via-secondary/50 to-secondary/90" />
+    {/* Voile plus dense en bas, là où se pose le texte : la photo reste lisible en haut. */}
+    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/50 to-secondary/10" />
 
-    <div className="relative z-10 mx-auto w-full max-w-3xl px-5 text-center sm:px-8">
-      <motion.p
-        className="mb-6 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-eyebrow text-white/60"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <span aria-hidden="true" className="h-px w-8 bg-accent" />
-        {eyebrow}
-      </motion.p>
-
-      <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+    <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pb-14 pt-[calc(var(--header-h)+5rem)] sm:px-8 sm:pb-20">
+      <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-[-0.035em] text-white sm:text-6xl lg:text-[5.5rem]">
         <SplitText text={title} />
       </h1>
 
       <motion.p
-        className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
-        initial={{ opacity: 0, y: 20 }}
+        className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.55 }}
+        transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
       >
         {lead}
       </motion.p>
 
       {children && (
         <motion.div
-          className="mt-10 flex flex-wrap justify-center gap-3"
-          initial={{ opacity: 0, y: 20 }}
+          className="mt-10 flex flex-wrap gap-3"
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.75 }}
+          transition={{ duration: 0.6, delay: 0.6, ease: EASE }}
         >
           {children}
         </motion.div>
       )}
     </div>
-
-    <motion.div
-      className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 1.2 }}
-    >
-      <span className="text-[10px] uppercase tracking-eyebrow text-white/50">{scrollLabel ?? 'Scroll'}</span>
-      <motion.span
-        className="h-10 w-px bg-gradient-to-b from-white/50 to-transparent"
-        animate={{ scaleY: [0, 1, 0], originY: 0 }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-      />
-    </motion.div>
   </section>
 );
 
