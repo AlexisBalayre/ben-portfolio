@@ -2,10 +2,11 @@
 
 Site CV personnel bilingue (FR/EN) de Benjamin Balayre, déployé en production sur Vercel.
 
-Le volet créatif ne vit **pas** ici : les prestations photo et vidéo ont leur propre site,
-[Benevolence Studio](https://studio.benevolence.fr). Ce site-ci reste neutre. Il en dit
-le minimum sur une page dédiée, `/prestation`, qui pose le contexte et ouvre la porte : offres,
-réalisations et devis restent sur le site de prestations, jamais recopiés ici.
+Le volet créatif ne vit **pas** ici : la photo a ses propres sites, sous le nom de
+**Benevolence** : [Benevolence Studio](https://studio.benevolence.fr) pour les prestations,
+[Benevolence Gallery](https://benevolence.fr) pour les tirages. Ce site-ci en dit le minimum
+sur une page dédiée, `/benevolence`, qui pose le contexte et ouvre les deux portes : offres,
+réalisations, devis et fiches de tirages restent sur leurs sites, jamais recopiés ici.
 
 ---
 
@@ -31,7 +32,8 @@ ben-portfolio/
 │   ├── pages/                    # Routes Next.js (Pages Router)
 │   │   ├── index.tsx             # Accueil : héros + 3 chapitres (parcours, image, associatif)
 │   │   ├── associativeCareer.tsx # Parcours associatif : héros, sommaire, 3 chapitres (données)
-│   │   ├── prestation.tsx        # Photo & vidéo : présentation courte, 3 familles, CTA sortant
+│   │   ├── projets.tsx           # Projets indépendants en détail (description, pile, lien)
+│   │   ├── benevolence.tsx       # Benevolence : le studio, la galerie, deux portes sortantes
 │   │   ├── _app.tsx              # Wrapper global (ErrorBoundary, Header, Footer, fonts)
 │   │   └── _document.tsx         # Document HTML custom (lang, favicon)
 │   ├── components/
@@ -261,16 +263,19 @@ Chaque page suit la même partition : héros → chapitres numérotés → foote
 | Route | Chapitres | Ancres |
 |---|---|---|
 | `/` | héros + sommaire → **01** Parcours → **02** Mes projets → **03** Vie associative | `#parcours`, `#projets`, `#associatif` |
-| `/prestation` | héros → **01** Ce que je fais → **02** Le site de prestations | `#prestations`, `#devis` |
+| `/projets` | titre → un article par projet | `#<id>` du projet (`#relive`, `#seed4soft`, `#benevolence`) |
+| `/benevolence` | héros → le studio → la galerie → les deux portes | `#studio`, `#gallery`, `#devis` |
 | `/associativeCareer` | héros → sommaire → **01** ISEP Live → **02** Vizion BDE → **03** ISEP Drone | `#engagements`, `#iseplive`, `#vizion`, `#isepdrone` |
 
 Le chapitre **Parcours** de l'accueil enchaîne la frise (vue d'ensemble) puis `JourneyDetail`, deux onglets qui posent Expérience et Formation au même endroit. **L'onglet Expérience s'ouvre par défaut** : c'est ce qu'un recruteur ou un client vient lire (audit UX du 05/12/2026). Les ancres historiques `#education` et `#experience` restent valides : elles sélectionnent l'onglet correspondant.
 
-Le chapitre **02 Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque rangée porte son propre lien sortant, le chapitre n'a donc pas de porte de sortie supplémentaire. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/prestation`.
+Le chapitre **02 Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque rangée porte son propre lien sortant, et le chapitre finit sur une seule porte, « Voir les projets en détail », vers `/projets`. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/benevolence`.
 
-Chaque rangée porte le logo du projet dans sa colonne de gauche, au-dessus de la nature et de la période, à 28 px de haut. Les fichiers vivent dans `public/assets/images/projects/<id>.png`, détourés au plus près et exportés à 96 px de haut (trois fois la hauteur d'affichage). La table `LOGOS` en tête de `ProjectCards.tsx` porte le chemin **et** les dimensions, qui varient d'un logo à l'autre : la carte cale la hauteur, la largeur suit, aucune marque n'est déformée. Les logos sont décoratifs (`alt=""`), la carte nomme déjà le projet deux lignes plus bas. Une carte sans entrée dans `LOGOS` garde sa période et sa mise en page.
+Chaque rangée porte le logo du projet dans sa colonne de gauche, au-dessus de la nature et de la période, à 28 px de haut. Les fichiers vivent dans `public/assets/images/projects/<id>.png`, détourés au plus près et exportés à 96 px de haut (trois fois la hauteur d'affichage). La table `PROJECT_LOGOS` en tête de `ProjectCards.tsx` porte le chemin **et** les dimensions, qui varient d'un logo à l'autre : la carte cale la hauteur, la largeur suit, aucune marque n'est déformée. Les logos sont décoratifs (`alt=""`), la carte nomme déjà le projet deux lignes plus bas. Une carte sans entrée dans `PROJECT_LOGOS` garde sa période et sa mise en page.
 
-La page `/prestation` présente **Benevolence Studio**, le studio photo et vidéo, et non « de la photo en freelance » : ses deux métiers dans l'ordre où le studio les présente (`METIERS`, d'après `metiers.json` de Benevolence-presta : le mariage, puis les entreprises et les institutions), puis la famille Benevolence (`FAMILLE` : le studio, Benevolence Gallery, ReLive), puis un renvoi vers studio.benevolence.fr. Elle ne liste ni tarifs ni réalisations : dès qu'un détail y apparaît, il diverge de sa source. Le menu la nomme « Benevolence Studio ». Quand le studio change de métiers ou de clients cités, cette page et `llms.txt` suivent.
+La page `/projets` reprend les mêmes projets (`sideProjects`, donc `track: "projects"` dans `experiences.json`) en détail : la description longue (`experiences.<id>.description`), la pile technique et le lien. **La pile vit dans le JSON** (`stack`), pas dans les locales : les noms d'outils ne se traduisent pas. Elle se relève dans le `hub.yaml` du dépôt du projet, jamais de mémoire. N'y entrent que des projets en ligne et montrables : les outils personnels qui touchent aux finances ou à la vie privée n'y vont pas, et un projet nouveau s'y ajoute avec l'accord de Benjamin.
+
+La page `/benevolence` présente **Benevolence**, le nom de photographe de Benjamin, et ses deux activités : **Benevolence Studio** (les deux métiers dans l'ordre où le studio les présente, `METIERS`, d'après `metiers.json` de Benevolence-presta : le mariage, puis les entreprises et les institutions) et **Benevolence Gallery** (trois photos de voyage, `VOYAGES`, prises parmi les destinations de la boutique). ReLive n'y est qu'un renvoi vers `/projets#relive` : c'est un produit, pas une activité de photographe. La page ne liste ni tarifs, ni réalisations, ni fiches de tirage : dès qu'un détail y apparaît, il diverge de sa source. Le menu la nomme « Benevolence ». L'ancienne adresse `/prestation` (et `/en/prestation`) redirige vers elle en 308 depuis le 05/12/2026. Quand le studio change de métiers ou de clients cités, ou la boutique de destinations, cette page et `llms.txt` suivent.
 
 Le chapitre **03 Vie associative** nomme les trois engagements et renvoie à leur page. Chaque chapitre de l'accueil se termine ainsi sur une seule porte de sortie.
 
@@ -280,7 +285,7 @@ Dans la frise, la voie **Associatif** ne dessine pas une barre continue par asso
 
 Les mandats listés sur `/associativeCareer` lisent **le même `associations.json`** via le helper `rolesOf()` de la page. Ne jamais les recopier en dur : c'est ce qui avait fait diverger la frise et la page.
 
-La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (tableau exporté) : trois entrées, À propos, Benevolence Studio, Contact. Ce sont de **vrais liens** (`Link`, `aria-current="page"` sur la page courante) ; « Contact » est une ancre vers le pied de page, présent partout. Le parcours associatif **n'est plus dans le menu** : c'est un engagement étudiant, il garde sa page, son aperçu en bas de l'accueil et son lien dans le pied de page.
+La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (tableau exporté) : quatre entrées, À propos, Projets, Benevolence, Contact. Ce sont de **vrais liens** (`Link`, `aria-current="page"` sur la page courante) ; « Contact » est une ancre vers le pied de page, présent partout. Le parcours associatif **n'est plus dans le menu** : c'est un engagement étudiant, il garde sa page, son aperçu en bas de l'accueil et son lien dans le pied de page.
 
 **Lisibilité** : aucun texte sous 12 px (`text-xs`), et aucun gris sous `/65` sur le papier ou la brume, frise comprise. Le sélecteur de langue garde son dessin mais sa zone de toucher fait 44 px (pseudo-élément `before:`).
 
@@ -344,7 +349,7 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 
 ## Ressources externes
 
-- Prestations photo et vidéo : [Benevolence Studio](https://studio.benevolence.fr), anciennement prestation.benevolence.fr, qui redirige (dépôt local `~/Projets/Benevolence-presta`). Le `@id` du balisage (`https://prestation.benevolence.fr/#business`) garde l'ancienne adresse : c'est celui que le studio publie, et le `worksFor` doit le citer à l'identique. `/portfolio` de ce site-ci y redirige en 308, et la page `/prestation` y renvoie
+- Prestations photo et vidéo : [Benevolence Studio](https://studio.benevolence.fr), anciennement prestation.benevolence.fr, qui redirige (dépôt local `~/Projets/Benevolence-presta`). Le `@id` du balisage (`https://prestation.benevolence.fr/#business`) garde l'ancienne adresse : c'est celui que le studio publie, et le `worksFor` doit le citer à l'identique. `/portfolio` de ce site-ci y redirige en 308, et la page `/benevolence` y renvoie
 - Portfolio photo : **plus référencé**. `portfolio.benevolence.fr` et `benjaminbalayre.myportfolio.com` ne doivent plus apparaître nulle part sur ce site (liens, `sameAs`, `llms.txt`) : tout passe par studio.benevolence.fr, qui porte les réalisations
 - Boutique fine art : [benevolence.fr](https://benevolence.fr)
 - Site en production : [benjamin.balayre.com](https://benjamin.balayre.com)

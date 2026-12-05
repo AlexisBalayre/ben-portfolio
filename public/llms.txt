@@ -2,8 +2,9 @@
 
 > Consultant Strategy & Transformation chez Capgemini Invent, sur les sujets
 > data, business intelligence et intelligence artificielle. Ingénieur diplômé
-> de l'ISEP (Paris). À côté, photographe et vidéaste sous la marque
-> Benevolence Studio (mariage, entreprises et institutions).
+> de l'ISEP (Paris). À côté, photographe sous le nom de Benevolence :
+> Benevolence Studio (photo et vidéo de mariage, d'entreprises et
+> d'institutions) et Benevolence Gallery (tirages d'art).
 > Basé à Paris, France. Travaille en français et en anglais.
 
 Ce site est son CV en ligne. Il est bilingue : les URL sans préfixe sont en
@@ -15,12 +16,15 @@ langues.
 - [Accueil](https://benjamin.balayre.com): parcours (formation et expérience
   sur une même frise), projets menés en indépendant, aperçu de la vie
   associative. Version anglaise : https://benjamin.balayre.com/en
-- [Benevolence Studio](https://benjamin.balayre.com/prestation): son studio
-  de photo et de vidéo, créé en 2024 après cinq ans de pratique, sur deux
-  métiers : le reportage de mariage, et la photo et la vidéo des entreprises
-  et des institutions. La page situe aussi le studio dans sa famille de
-  projets (Benevolence Gallery, ReLive). Version anglaise :
-  https://benjamin.balayre.com/en/prestation
+- [Projets](https://benjamin.balayre.com/projets): les projets menés en
+  indépendant, chacun en détail, avec ce qu'il est, ce qu'il y a fait et la
+  pile technique. Version anglaise : https://benjamin.balayre.com/en/projets
+- [Benevolence](https://benjamin.balayre.com/benevolence): son nom de
+  photographe, qui porte deux activités. Benevolence Studio, créé en 2024
+  après cinq ans de pratique : le reportage de mariage, et la photo et la
+  vidéo des entreprises et des institutions. Benevolence Gallery : des
+  tirages d'art en édition limitée tirés de ses voyages. Version anglaise :
+  https://benjamin.balayre.com/en/benevolence
 - [Parcours associatif](https://benjamin.balayre.com/associativeCareer): les
   trois engagements associatifs menés à l'ISEP, ISEP Live (média étudiant),
   Vizion BDE et ISEP Drone, avec les mandats tenus année par année. Version

@@ -13,11 +13,20 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://benjamin.balayre.com/prestation</loc>
-    <lastmod>2026-08-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://benjamin.balayre.com/prestation" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://benjamin.balayre.com/en/prestation" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://benjamin.balayre.com/prestation" />
+    <loc>https://benjamin.balayre.com/projets</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://benjamin.balayre.com/projets" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://benjamin.balayre.com/en/projets" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://benjamin.balayre.com/projets" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://benjamin.balayre.com/benevolence</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://benjamin.balayre.com/benevolence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://benjamin.balayre.com/en/benevolence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://benjamin.balayre.com/benevolence" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
