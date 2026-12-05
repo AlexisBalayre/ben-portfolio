@@ -63,8 +63,8 @@ const nextConfig = {
     // acquis partent vers le site de prestations plutot que vers un 404.
     async redirects() {
         return [
-            { source: '/portfolio', destination: 'https://prestation.benevolence.fr', permanent: true },
-            { source: '/en/portfolio', destination: 'https://prestation.benevolence.fr', permanent: true },
+            { source: '/portfolio', destination: 'https://studio.benevolence.fr', permanent: true },
+            { source: '/en/portfolio', destination: 'https://studio.benevolence.fr', permanent: true },
         ];
     },
     async headers() {

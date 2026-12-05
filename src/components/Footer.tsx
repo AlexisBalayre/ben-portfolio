@@ -29,7 +29,7 @@ const pages = [
 ];
 
 const elsewhere = [
-    { href: 'https://prestation.benevolence.fr', label: 'home.quick_prestation' },
+    { href: 'https://studio.benevolence.fr', label: 'home.quick_prestation' },
     { href: 'https://benevolence.fr', label: 'home.quick_benevolence' },
 ];
 

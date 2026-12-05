@@ -39,7 +39,7 @@ const SAME_AS = [
   "https://github.com/benbalayre",
   "https://www.instagram.com/ben_balayre/",
   "https://www.youtube.com/@ben_balayre",
-  "https://prestation.benevolence.fr",
+  "https://studio.benevolence.fr",
   "https://benevolence.fr",
 ];
 
@@ -74,8 +74,8 @@ export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
       {
         "@type": "ProfessionalService",
         "@id": "https://prestation.benevolence.fr/#business",
-        name: "Benjamin Balayre · Photographe & Vidéaste",
-        url: "https://prestation.benevolence.fr",
+        name: "Benevolence Studio",
+        url: "https://studio.benevolence.fr",
       },
     ],
     alumniOf: { "@type": "CollegeOrUniversity", name: "ISEP, Institut supérieur d'électronique de Paris" },
