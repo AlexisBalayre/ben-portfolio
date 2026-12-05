@@ -42,7 +42,9 @@ const Home: NextPage = () => {
           <motion.div
             className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16"
             variants={stagger}
-            initial="hidden"
+            // Le héros est le premier écran : il s'affiche tel quel, sans
+            // attendre le JavaScript pour apparaître.
+            initial={false}
             animate="visible"
           >
             <div>

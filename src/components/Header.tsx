@@ -147,7 +147,7 @@ export const Header = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-30 border-b bg-base-100/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
+      className={`fixed inset-x-0 top-0 z-40 border-b bg-base-100/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
         isScrolled ? 'border-base-300/70 shadow-sm' : 'border-transparent'
       }`}
     >

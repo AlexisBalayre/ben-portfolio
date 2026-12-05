@@ -10,6 +10,14 @@ export const useOutsideClick = (ref: React.RefObject<HTMLDivElement>, callback: 
         return;
       }
 
+      // Une cible retirée du document pendant le clic n'est pas « dehors » :
+      // c'est l'icône du bouton remplacée au moment même où il bascule
+      // (hamburger vers croix). Sans ce garde, le menu mobile se refermait
+      // aussitôt ouvert.
+      if (!event.target.isConnected) {
+        return;
+      }
+
       if (ref.current && !ref.current.contains(event.target)) {
         callback();
       }

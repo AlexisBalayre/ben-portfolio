@@ -130,6 +130,7 @@ const AssociativeCareer: NextPage = () => {
         eyebrow={t('associative.eyebrow')}
         title={t('associative.title')}
         lead={t('associative.hero_desc')}
+        scrollLabel={t('prestation.scroll')}
       />
 
       {/* Sommaire : les trois engagements avant d'entrer dans le détail. */}
