@@ -26,11 +26,6 @@ const pageVariants = {
   exit:    { opacity: 0, transition: { duration: 0.2, ease: [0.55, 0, 1, 0.45] } },
 };
 
-const curtainVariants = {
-  initial: { scaleX: 0, originX: 0 },
-  animate: { scaleX: 1, originX: 0, transition: { duration: 0.3, ease: [0.76, 0, 0.24, 1] } },
-  exit:    { scaleX: 0, originX: 1, transition: { duration: 0.3, ease: [0.76, 0, 0.24, 1], delay: 0.05 } },
-};
 
 const PortfolioWebApp = ({ Component, pageProps }: AppProps) => {
   const router = useRouter();
@@ -53,13 +48,6 @@ const PortfolioWebApp = ({ Component, pageProps }: AppProps) => {
                 exit="exit"
                 className="flex-1 flex flex-col"
               >
-                {/* Rideau de transition */}
-                <motion.div
-                  className="fixed inset-0 z-[100] bg-primary pointer-events-none"
-                  variants={curtainVariants}
-                  initial="initial"
-                  animate="exit"
-                />
                 <Component {...pageProps} />
               </motion.div>
             </AnimatePresence>

@@ -37,7 +37,7 @@ ben-portfolio/
 │   ├── components/
 │   │   ├── ui/                   # Socle de la DA : toute section neuve passe par là
 │   │   │   ├── Section.tsx       # Surface + rythme vertical + container + apparition
-│   │   │   ├── SectionHeading.tsx# Numéro de chapitre + surtitre + titre + chapô
+│   │   │   ├── SectionHeading.tsx# Titre + chapô, rien au-dessus
 │   │   │   ├── PageHero.tsx      # Héros de page intérieure (photo + voile encre)
 │   │   │   ├── Action.tsx        # actionClasses() : géométrie unique des boutons
 │   │   │   ├── motion.ts         # EASE, VIEWPORT, fadeUp, fadeIn, stagger
@@ -47,7 +47,7 @@ ben-portfolio/
 │   │   ├── JourneyDetail.tsx     # Onglets Formation / Expérience au-dessus de Timeline
 │   │   ├── Timeline.tsx          # Timeline verticale, imbrique les échanges
 │   │   ├── ParallelTimeline.tsx  # Frise Gantt formation / expérience + repère « aujourd'hui »
-│   │   ├── ProjectCards.tsx      # Les projets menés en indépendant, avec illustration (chapitre 02)
+│   │   ├── ProjectCards.tsx      # Les projets menés en indépendant, en liste éditoriale
 │   │   ├── AssociativePreview.tsx# Aperçu du parcours associatif sur l'accueil
 │   │   ├── AssoChapter.tsx       # Un engagement associatif, piloté par la donnée
 │   │   ├── LanguageSwitcher.tsx  # Switcher FR/EN
@@ -164,54 +164,59 @@ Le parcours associatif suit le même principe : la liste `ASSOS` en tête de `sr
 
 ## Direction artistique
 
-DA « éditorial bleu nuit ». Trois règles portent tout le reste.
+DA « bleu nuit, sobre » (refondue le 05/12/2026 pour retirer les tics de site généré). Trois règles portent tout le reste.
 
 ### 1. Trois surfaces, jamais plus
 
 | Ton | Classe | Usage |
 |---|---|---|
 | `paper` | `bg-base-100` (`#ffffff`) | fond par défaut |
-| `mist` | `bg-base-200` (`#f4f6fa`) | section alternée, panneaux |
-| `ink` | `bg-secondary` (`#0f172a`) | bandeaux forts, footer, voiles photo |
+| `mist` | `bg-base-200` (`#f3f5f8`) | section alternée, panneaux |
+| `ink` | `bg-secondary` (`#14213d`) | footer, voiles photo |
 
-`base-300` (`#e3e8f0`) sert aux filets et bordures. **Aucune couleur de fond en dur** (`bg-white`, `bg-gray-100`, `bg-[#0c0c0c]`) : passer par les tons.
+`base-300` (`#e2e6ec`) sert aux filets et bordures. **Aucune couleur de fond en dur** (`bg-white`, `bg-gray-100`, `bg-[#0c0c0c]`) : passer par les tons.
 
 ### 2. Deux familles chromatiques
 
-- **Bleu = académique.** `primary` `#1e3a8a` (cursus, actions principales), `accent` `#3b82f6` (échanges internationaux, numéros de chapitre, filets).
+- **Bleu = académique.** `primary` `#1f3d7a` (marine : cursus, actions principales, liens), `accent` `#3d5fa8` (ardoise : échanges internationaux, repères). Deux bleus choisis pour ce site, pas ceux de la palette par défaut de Tailwind, tous deux au-dessus de 4,5:1 sur le papier.
 - **Ambre = professionnel.** `amber-600/100` pour les expériences salariées dans la frise.
 - **Teal = mes projets.** `teal-600/100` pour la voie Projets, ce que je construis pour mon compte.
 - **Violet = engagement associatif.** `violet-600/100` pour la voie Associatif.
-- **Encre = structure.** `secondary` `#0f172a` pour le texte (`base-content`), les surfaces sombres et le repère « aujourd'hui ».
+- **Encre = structure.** `secondary` `#14213d` pour le texte (`base-content`), les surfaces sombres et le repère « aujourd'hui ».
 
-### 3. Chapitres numérotés
+### 3. Rien qui fasse « gabarit »
 
-Chaque page se lit comme un sommaire : `01`, `02`, `03`… Le numéro apparaît dans le `SectionHeading`, dans le sommaire de l'accueil et dans les cartes du parcours associatif.
+Ce que les sites générés répètent partout, et que ce site ne fait plus :
+
+- **Pas d'ornement au-dessus des titres** : ni numéro `01`, ni surtitre en capitales espacées, ni icône. Le titre dit de quoi parle la section.
+- **Pas de capitales pour les petits libellés** : nature d'un projet, période, intitulé de colonne s'écrivent en minuscules, en `text-sm`. Seules les barres de la frise gardent leurs petites capitales, qui y portent une information.
+- **Pas de cartes identiques** : les projets sont une liste en rangées, les offres et les engagements sont posés sur un filet, sans boîte ni ombre. Une ombre ne reste que là où un élément flotte au-dessus d'un autre (le menu mobile).
+- **Un seul mouvement par page** : le titre des pages intérieures qui se dévoile mot à mot. Pas d'apparition au défilement, pas de carte qui se soulève au survol, pas de rideau entre les pages. Les mouvements qui répondent à un geste (onglets, « Lire la suite », menu) restent.
+- **Boutons rectangulaires** (`rounded-md`), sans soulèvement ni ombre. La flèche ↗ ne se met que sur un lien qui quitte le site.
 
 ### Primitives : à utiliser, pas à recomposer
 
 ```tsx
-import { Section, SectionHeading, PageHero, actionClasses, fadeUp, stagger, EASE, VIEWPORT } from '~~/src/components/ui';
+import { Section, SectionHeading, PageHero, actionClasses } from '~~/src/components/ui';
 
 <Section id="parcours" tone="mist" size="lg">
-  <SectionHeading index="01" eyebrow="Parcours" icon={<Icon className="h-4 w-4" />}
-                  title={t('journey.title')} lead={t('journey.subtitle')} />
+  <SectionHeading title={t('journey.title')} lead={t('journey.subtitle')} />
   …
 </Section>
 ```
 
 | Primitive | Rôle |
 |---|---|
-| `<Section>` | surface (`tone`), rythme vertical (`size`), container, `scroll-mt` sous le header, apparition au scroll. `contained={false}` pour un contenu pleine largeur |
+| `<Section>` | surface (`tone`), rythme vertical (`size`), container, `scroll-mt` sous le header. `contained={false}` pour un contenu pleine largeur ; `reveal` (désactivé par défaut) pour une apparition au défilement |
 | `<Container>` | colonne `max-w-5xl px-5 sm:px-8`, même gouttière partout |
-| `<SectionHeading>` | numéro + surtitre + titre + chapô, décliné clair/`ink` via `tone` |
-| `<PageHero>` | héros de page intérieure : photo, voile encre, titre animé mot à mot |
+| `<SectionHeading>` | titre + chapô, décliné clair/`ink` via `tone` |
+| `<PageHero>` | héros de page intérieure : photo plein cadre, voile encre plus dense en bas, titre en bas à gauche animé mot à mot |
 | `actionClasses(variant, tone, size, extra)` | `solid` \| `outline` \| `quiet` × `light` \| `dark` × `md` \| `sm`. **Tous** les boutons du site en viennent |
 | `motion.ts` | `EASE`, `VIEWPORT`, `fadeUp`, `fadeIn`, `stagger` : une seule courbe, un seul seuil |
 
 ### Rayons
 
-`rounded-full` (boutons, pastilles, avatars) · `rounded-2xl` (cartes, panneaux, médias) · `rounded-xl` (blocs internes, tuiles d'icône ≥ 44 px) · `rounded-lg` (tuiles < 44 px) · `rounded-md` / `rounded` (barres et pastilles de la frise) · `rounded-sm` (tirages fine art, volontairement anguleux).
+`rounded-md` (boutons, photos, portrait) · `rounded-lg` (panneaux : frise, fiches du parcours, menu mobile) · `rounded-xl` (blocs internes) · `rounded-full` (pastilles, avatars de logo, sélecteurs) · `rounded-md` / `rounded` (barres et pastilles de la frise) · `rounded-sm` (tirages fine art, volontairement anguleux).
 
 ### Header
 
@@ -261,11 +266,11 @@ Chaque page suit la même partition : héros → chapitres numérotés → foote
 
 Le chapitre **01 Parcours** de l'accueil enchaîne la frise (vue d'ensemble) puis `JourneyDetail`, deux onglets qui posent Formation et Expérience au même endroit. Les ancres historiques `#education` et `#experience` restent valides : elles sélectionnent l'onglet correspondant.
 
-Le chapitre **02 Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque carte porte son illustration et son propre lien sortant, le chapitre n'a donc pas de porte de sortie supplémentaire. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/prestation`.
+Le chapitre **02 Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque rangée porte son propre lien sortant, le chapitre n'a donc pas de porte de sortie supplémentaire. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/prestation`.
 
-Chaque carte porte le logo du projet en tête, sur la même ligne que la période, à 28 px de haut. Les fichiers vivent dans `public/assets/images/projects/<id>.png`, détourés au plus près et exportés à 96 px de haut (trois fois la hauteur d'affichage). La table `LOGOS` en tête de `ProjectCards.tsx` porte le chemin **et** les dimensions, qui varient d'un logo à l'autre : la carte cale la hauteur, la largeur suit, aucune marque n'est déformée. Les logos sont décoratifs (`alt=""`), la carte nomme déjà le projet deux lignes plus bas. Une carte sans entrée dans `LOGOS` garde sa période et sa mise en page.
+Chaque rangée porte le logo du projet dans sa colonne de gauche, au-dessus de la nature et de la période, à 28 px de haut. Les fichiers vivent dans `public/assets/images/projects/<id>.png`, détourés au plus près et exportés à 96 px de haut (trois fois la hauteur d'affichage). La table `LOGOS` en tête de `ProjectCards.tsx` porte le chemin **et** les dimensions, qui varient d'un logo à l'autre : la carte cale la hauteur, la largeur suit, aucune marque n'est déformée. Les logos sont décoratifs (`alt=""`), la carte nomme déjà le projet deux lignes plus bas. Une carte sans entrée dans `LOGOS` garde sa période et sa mise en page.
 
-La page `/prestation` tient le même rôle côté navigation : trois familles de prestations en une ligne chacune (`OFFERS` en tête de fichier), puis un bandeau encre qui renvoie vers studio.benevolence.fr. Elle ne liste ni tarifs ni réalisations : dès qu'un détail y apparaît, il diverge de sa source.
+La page `/prestation` tient le même rôle côté navigation : trois familles de prestations en une ligne chacune (`OFFERS` en tête de fichier), puis un bandeau brume qui renvoie vers studio.benevolence.fr. Elle ne liste ni tarifs ni réalisations : dès qu'un détail y apparaît, il diverge de sa source.
 
 Le chapitre **03 Vie associative** nomme les trois engagements et renvoie à leur page. Chaque chapitre de l'accueil se termine ainsi sur une seule porte de sortie.
 

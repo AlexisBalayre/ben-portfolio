@@ -127,45 +127,36 @@ const AssociativeCareer: NextPage = () => {
     <div className="w-full overflow-x-clip">
       <PageHero
         image={heroImage}
-        eyebrow={t('associative.eyebrow')}
         title={t('associative.title')}
         lead={t('associative.hero_desc')}
-        scrollLabel={t('prestation.scroll')}
       />
 
       {/* Sommaire : les trois engagements avant d'entrer dans le détail. */}
       <Section id="engagements" tone="mist" size="md">
         <SectionHeading
-          eyebrow={t('associative.summary_eyebrow')}
           title={t('associative.summary_title')}
           lead={t('associative.summary_desc')}
         />
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
-          {ASSOS.map(({ id, index, logo, titleKey, eyebrowKey, roleKey }) => (
+        <div className="mt-12 grid gap-8 sm:grid-cols-3">
+          {ASSOS.map(({ id, logo, titleKey, roleKey }) => (
             <a
               key={id}
               href={`#${id}`}
-              className="group flex flex-col gap-4 rounded-2xl border border-base-300 bg-base-100 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
+              className="group flex items-start gap-4 border-t border-base-content/20 pt-6"
             >
-              <div className="flex items-center justify-between">
-                <Image
-                  src={logo}
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="h-12 w-12 rounded-full object-cover"
-                />
-                <span className="text-xs font-bold tracking-eyebrow text-accent">{index}</span>
-              </div>
+              <Image
+                src={logo}
+                alt=""
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 rounded-full object-cover"
+              />
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-eyebrow text-base-content/45">
-                  {t(eyebrowKey)}
-                </p>
-                <p className="mt-1 font-bold transition-colors duration-200 group-hover:text-primary">
+                <p className="font-semibold underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:decoration-primary/40">
                   {t(titleKey)}
                 </p>
-                <p className="mt-2 text-sm text-base-content/60">{t(roleKey)}</p>
+                <p className="mt-1 text-sm text-base-content/70">{t(roleKey)}</p>
               </div>
             </a>
           ))}

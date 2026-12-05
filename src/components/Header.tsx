@@ -148,7 +148,7 @@ export const Header = () => {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 border-b bg-base-100/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
-        isScrolled ? 'border-base-300/70 shadow-sm' : 'border-transparent'
+        isScrolled ? 'border-base-300' : 'border-transparent'
       }`}
     >
       {/* Le header occupe toute la largeur de l'écran, sans colonne centrale :
@@ -184,7 +184,7 @@ export const Header = () => {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: -8 }}
                   transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="absolute left-0 top-full mt-2 flex w-56 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-2xl border border-base-300 bg-base-100 p-2 shadow-xl"
+                  className="absolute left-0 top-full mt-2 flex w-56 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-lg border border-base-300 bg-base-100 p-2 shadow-lg"
                 >
                   <HeaderMenuLinks variant="drawer" onSelect={() => setIsDrawerOpen(false)} />
                 </motion.ul>
@@ -203,7 +203,7 @@ export const Header = () => {
                 il tient en entier : mieux vaut pas de surtitre qu'un surtitre
                 coupé au milieu d'un mot. `truncate` reste le garde-fou si le
                 libellé s'allonge un jour. */}
-            <span className="mt-1 hidden truncate text-[10px] font-bold uppercase tracking-eyebrow text-base-content/40 xl:block">
+            <span className="mt-1 hidden truncate text-xs text-base-content/65 xl:block">
               {t('header.role')}
             </span>
           </Link>

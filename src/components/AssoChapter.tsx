@@ -1,11 +1,10 @@
 import React, { Fragment } from 'react';
 import Image, { type StaticImageData } from 'next/image';
 import { useTranslation } from 'next-i18next';
-import { motion } from 'framer-motion';
 
 import { InstagramLogo } from '~~/public/assets/svg/InstagramLogo';
 import { YouTubeLogo } from '~~/public/assets/svg/YouTubeLogo';
-import { EASE, Section, SectionHeading, VIEWPORT, type Tone } from '~~/src/components/ui';
+import { Section, SectionHeading, type Tone } from '~~/src/components/ui';
 
 /** Les descriptions du fichier de traduction portent des <br /> littéraux. */
 const renderHtmlText = (text: string) =>
@@ -22,8 +21,8 @@ type MediaShape = 'logo' | 'wide' | 'portrait';
 // qui entrerait en conflit avec ces classes dans le même groupe d'utilitaires.
 const SHAPE: Record<MediaShape, string> = {
   logo: 'mx-auto aspect-square w-40 rounded-full sm:w-52 md:w-60',
-  wide: 'aspect-[3/2] w-full rounded-2xl',
-  portrait: 'mx-auto aspect-[2/3] w-full max-w-[17rem] rounded-2xl',
+  wide: 'aspect-[3/2] w-full rounded-md',
+  portrait: 'mx-auto aspect-[2/3] w-full max-w-[17rem] rounded-md',
 };
 
 export interface AssoMedia {
@@ -86,7 +85,7 @@ const Roles = ({ roles }: { roles: AssoRole[] }) => {
             aria-hidden="true"
             className="absolute -left-[1.9rem] top-1.5 h-3 w-3 rounded-full bg-primary ring-4 ring-base-100"
           />
-          <p className="text-xs font-bold tracking-eyebrow text-accent">{role.year}</p>
+          <p className="text-sm font-medium text-accent">{role.year}</p>
           <p className="mt-1 font-semibold">{t(role.labelKey)}</p>
         </li>
       ))}
@@ -96,14 +95,12 @@ const Roles = ({ roles }: { roles: AssoRole[] }) => {
 
 /**
  * Un engagement associatif. Les trois associations partagent cette forme :
- * même en-tête numérotée, mêmes blocs texte et image alternés, mêmes liens.
+ * même en-tête, mêmes blocs texte et image alternés, mêmes liens.
  */
 const AssoChapter = ({
   id,
-  index,
   tone,
   titleKey,
-  eyebrowKey,
   leadKey,
   blocks,
   links,
@@ -113,25 +110,11 @@ const AssoChapter = ({
 
   return (
     <Section id={id} tone={tone} size="lg" reveal={false}>
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: EASE }}
-        viewport={VIEWPORT}
-      >
-        <SectionHeading index={index} eyebrow={t(eyebrowKey)} title={name} lead={t(leadKey)} />
-      </motion.div>
+      <SectionHeading title={name} lead={t(leadKey)} />
 
       <div className="mt-14 space-y-16 md:space-y-20">
         {blocks.map((block, i) => (
-          <motion.div
-            key={block.titleKey}
-            className="grid items-center gap-8 md:grid-cols-2 md:gap-14"
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            viewport={VIEWPORT}
-          >
+          <div key={block.titleKey} className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
             <div className={i % 2 === 1 ? 'md:order-last' : ''}>
               <h3 className="text-xl font-bold sm:text-2xl">{t(block.titleKey)}</h3>
               <p className="mt-4 leading-relaxed text-base-content/70">
@@ -141,11 +124,11 @@ const AssoChapter = ({
             </div>
 
             {block.media && <Media media={block.media} />}
-          </motion.div>
+          </div>
         ))}
       </div>
 
-      <div className="mt-14 flex justify-center gap-3">
+      <div className="mt-14 flex gap-1">
         {links.map(({ href, kind }) => {
           const Logo = LOGOS[kind];
           return (
@@ -155,7 +138,7 @@ const AssoChapter = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${name} sur ${kind === 'instagram' ? 'Instagram' : 'YouTube'}`}
-              className="grid h-12 w-12 place-items-center rounded-xl border border-base-300 bg-base-100 text-base-content/50 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
+              className="grid h-11 w-11 place-items-center text-base-content/60 transition-colors duration-200 hover:text-primary"
             >
               <Logo className="h-5 w-5" />
             </a>

@@ -27,8 +27,8 @@
   },
   "home": {
     "name": "Benjamin Balayre",
-    "role": "Strategy & Transformation Consultant | Data, Business Intelligence & AI",
-    "welcome": "Welcome to my website, a space dedicated to discovering my background and passions. You will find information about my professional, personal and associative projects.",
+    "role": "Strategy & Transformation Consultant at Capgemini Invent",
+    "welcome": "I help companies with data, business intelligence and AI. On the side, I shoot photos and films, and I build my own web products.",
     "download_resume": "Download Resume",
     "quick_benevolence": "View my print shop",
     "education_title": "Education",
@@ -36,7 +36,7 @@
     "experience_title": "Experiences",
     "experience_desc": "My goal: to consolidate my expertise in the digital field while understanding its challenges to actively contribute to tomorrow's innovations.",
     "rights_reserved": "All Rights Reserved.",
-    "associative_preview_title": "Associative Engagement",
+    "associative_preview_title": "Student associations",
     "associative_preview_desc": "My student years were deeply shaped by student associations: the student union, the school media association I ended up chairing, and an FPV drone club I helped found.",
     "associative_preview_button": "View my journey",
     "hero_cta_journey": "See my background",
@@ -271,7 +271,7 @@
     "scroll": "Scroll",
     "cta": "See my services",
     "offers_eyebrow": "What I do",
-    "offers_title": "Three ways to work together",
+    "offers_title": "What I shoot and film",
     "offers_lead": "I handle the project end to end: framing the need, shooting, editing and art direction.",
     "offers": {
       "event": {

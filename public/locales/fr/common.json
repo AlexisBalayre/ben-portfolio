@@ -2,7 +2,7 @@
   "header": {
     "about_me": "À propos",
     "photo_video": "Photo & vidéo",
-    "associative_career": "Parcours Associatif",
+    "associative_career": "Parcours associatif",
     "contact_details": "Contact",
     "role": "Consultant Strategy & Transformation",
     "download_resume": "Télécharger mon CV",
@@ -27,8 +27,8 @@
   },
   "home": {
     "name": "Benjamin Balayre",
-    "role": "Consultant Strategy & Transformation | Data, Business Intelligence & IA",
-    "welcome": "Bienvenue sur mon site ! Découvrez-y mon parcours, mes passions, ainsi que mes projets professionnels, personnels et associatifs.",
+    "role": "Consultant Strategy & Transformation chez Capgemini Invent",
+    "welcome": "J'accompagne des entreprises sur la data, la business intelligence et l'IA. À côté, je photographie, je filme et je construis mes propres produits web.",
     "download_resume": "Télécharger mon CV",
     "quick_benevolence": "Voir ma boutique de tirages",
     "education_title": "Formation",
@@ -36,7 +36,7 @@
     "experience_title": "Expériences",
     "experience_desc": "Mon objectif : consolider mon expertise dans le domaine du numérique, tout en comprenant ses enjeux afin de contribuer activement aux innovations de demain.",
     "rights_reserved": "Tous droits réservés.",
-    "associative_preview_title": "Engagement Associatif",
+    "associative_preview_title": "Engagement associatif",
     "associative_preview_desc": "Mon parcours étudiant est profondément marqué par le milieu associatif : le bureau des élèves, le média de l’école dont j’ai pris la présidence, et un club de drone FPV que j’ai contribué à fonder.",
     "associative_preview_button": "Voir mon parcours",
     "hero_cta_journey": "Voir mon parcours",
@@ -51,7 +51,7 @@
     "quick_prestation": "Prestations photo & vidéo"
   },
   "associative": {
-    "title": "Parcours Associatif",
+    "title": "Parcours associatif",
     "hero_desc": "L'engagement associatif a été un pilier de ma formation. Retrouvez ici le détail de mes implications et des projets que j'ai pu piloter durant mes études.",
     "iseplive": {
       "title": "ISEP Live",
@@ -253,7 +253,7 @@
     "scroll": "Défiler",
     "cta": "Voir mes prestations",
     "offers_eyebrow": "Ce que je fais",
-    "offers_title": "Trois façons de travailler ensemble",
+    "offers_title": "Ce que je photographie et filme",
     "offers_lead": "Je prends le projet en charge de bout en bout : cadrage du besoin, captation, montage et direction artistique.",
     "offers": {
       "event": {

@@ -1,10 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
-import { motion } from 'framer-motion';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
-import { EASE } from '~~/src/components/ui';
 import type { JourneyItem } from '~~/src/data/journey';
 
 /**
@@ -23,74 +21,66 @@ const LOGOS: Record<string, { src: string; width: number; height: number }> = {
 const hostOf = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 /**
- * Les projets menés en indépendant, présentés côte à côte. Ils lisent la même
- * source que la frise : ajouter une entrée dans `experiences.json` avec
- * `track: "projects"` la fait apparaître aux deux endroits.
+ * Les projets menés en indépendant, en liste : à gauche ce qui les situe
+ * (marque, nature, période), à droite ce qu'ils sont. Une rangée par projet
+ * plutôt que trois cartes identiques. Ils lisent la même source que la frise :
+ * ajouter une entrée dans `experiences.json` avec `track: "projects"` la fait
+ * apparaître aux deux endroits.
  */
 const ProjectCards = ({ projects }: { projects: JourneyItem[] }) => {
   const { t } = useTranslation('common');
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project, i) => {
+    <ul className="border-t border-base-300">
+      {projects.map((project) => {
         const logo = LOGOS[project.id];
         return (
-          <motion.article
+          <li
             key={project.id}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: i * 0.1, ease: EASE }}
-            viewport={{ once: true, margin: '-40px' }}
-            className="group flex h-full flex-col rounded-2xl border border-base-300 bg-base-100 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-xl"
+            className="grid gap-5 border-b border-base-300 py-9 sm:grid-cols-[12rem_1fr] sm:gap-12"
           >
-            {/* Le logo tient sur la ligne de la période : il signe la carte
-                sans lui voler son titre. */}
-            <div className="mb-5 flex h-7 items-center justify-between gap-3">
-              {logo ? (
+            <div>
+              {logo && (
                 <Image
                   src={logo.src}
                   alt=""
                   width={logo.width}
                   height={logo.height}
                   quality={90}
-                  className="h-7 w-auto opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                  className="h-7 w-auto"
                 />
-              ) : (
-                <span />
               )}
-              <span className="shrink-0 text-[11px] font-semibold text-base-content/45">
+              <p className="mt-4 text-sm font-medium text-base-content/80">
+                {t(`experiences.${project.id}.kind`)}
+              </p>
+              <p className="mt-0.5 text-sm text-base-content/65">
                 {t(`experiences.${project.id}.period`)}
-              </span>
+              </p>
             </div>
 
-            <p className="text-[11px] font-bold uppercase tracking-eyebrow text-accent">
-              {t(`experiences.${project.id}.kind`)}
-            </p>
-
-            <h3 className="mt-1.5 text-xl font-bold">{t(`experiences.${project.id}.short`)}</h3>
-
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-base-content/65">
-              {t(`experiences.${project.id}.card`)}
-            </p>
-
-            {project.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 self-start border-t border-base-200 pt-4 text-sm font-semibold text-primary transition-colors duration-200 hover:text-accent"
-              >
-                {hostOf(project.url)}
-                <ArrowUpRightIcon
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-            )}
-          </motion.article>
+            <div>
+              <h3 className="text-2xl font-semibold tracking-[-0.02em]">
+                {t(`experiences.${project.id}.short`)}
+              </h3>
+              <p className="mt-3 max-w-xl leading-relaxed text-base-content/70">
+                {t(`experiences.${project.id}.card`)}
+              </p>
+              {project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors duration-200 hover:decoration-primary"
+                >
+                  {hostOf(project.url)}
+                  <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 };
 

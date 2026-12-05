@@ -34,7 +34,8 @@ interface SectionProps {
   size?: Size;
   /** false : la section ne pose que la surface, le contenu gère sa propre largeur. */
   contained?: boolean;
-  /** false : pas d'apparition au scroll (héros, sections déjà animées). */
+  /** true : apparition au défilement. Désactivée par défaut : un fondu sur
+   *  chaque section se remarque comme un effet de gabarit. */
   reveal?: boolean;
   className?: string;
 }
@@ -50,7 +51,7 @@ export const Section = ({
   tone = 'paper',
   size = 'md',
   contained = true,
-  reveal = true,
+  reveal = false,
   className = '',
 }: SectionProps) => {
   const body = contained ? <Container>{children}</Container> : children;

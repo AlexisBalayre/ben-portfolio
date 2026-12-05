@@ -10,8 +10,8 @@ export type ActionTone = 'light' | 'dark';
 export type ActionSize = 'md' | 'sm';
 
 const BASE =
-  'group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold tracking-wide ' +
-  'transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
+  'group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold ' +
+  'transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
 
 const SIZE: Record<ActionSize, string> = {
   md: 'min-h-[44px] px-6 text-sm',
@@ -21,17 +21,17 @@ const SIZE: Record<ActionSize, string> = {
 const STYLE: Record<ActionTone, Record<ActionVariant, string>> = {
   light: {
     solid:
-      'bg-primary text-white shadow-sm hover:bg-secondary hover:shadow-lg hover:-translate-y-0.5 focus-visible:ring-primary focus-visible:ring-offset-base-100',
+      'bg-primary text-white hover:bg-secondary focus-visible:ring-primary focus-visible:ring-offset-base-100',
     outline:
-      'border-[1.5px] border-primary/35 text-primary hover:border-primary hover:bg-primary hover:text-white hover:-translate-y-0.5 focus-visible:ring-primary focus-visible:ring-offset-base-100',
+      'border border-primary/40 text-primary hover:border-primary hover:bg-primary/[0.06] focus-visible:ring-primary focus-visible:ring-offset-base-100',
     quiet:
       'text-primary hover:text-secondary focus-visible:ring-primary focus-visible:ring-offset-base-100',
   },
   dark: {
     solid:
-      'bg-white text-secondary shadow-sm hover:bg-accent hover:text-white hover:-translate-y-0.5 focus-visible:ring-white focus-visible:ring-offset-secondary',
+      'bg-white text-secondary hover:bg-white/85 focus-visible:ring-white focus-visible:ring-offset-secondary',
     outline:
-      'border-[1.5px] border-white/30 text-white hover:border-white hover:bg-white hover:text-secondary hover:-translate-y-0.5 focus-visible:ring-white focus-visible:ring-offset-secondary',
+      'border border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-secondary',
     quiet:
       'text-white/70 hover:text-white focus-visible:ring-white focus-visible:ring-offset-secondary',
   },
