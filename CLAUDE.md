@@ -10,6 +10,43 @@ réalisations, devis et fiches de tirages restent sur leurs sites, jamais recopi
 
 ---
 
+## Ce que le site promet, et à qui
+
+C'est la phrase contre laquelle se juge tout le reste (pages, titres, boutons) :
+
+> Le site présente Benjamin Balayre, consultant Strategy & Transformation chez Capgemini Invent, à un recruteur, un client ou un pair qui veut le situer, et l'invite à télécharger son CV ou à lui écrire. Les projets et Benevolence en sont les preuves, pas une offre à vendre.
+
+### Les pages et l'action attendue de chacune
+
+| Page | Ce qu'elle doit faire | Action attendue |
+|---|---|---|
+| `/` | situer Benjamin en quelques secondes : poste, parcours, projets | télécharger le CV, ou écrire (pied de page) |
+| `/projets` | montrer ce qu'il construit à côté de son poste | ouvrir un projet en ligne |
+| `/benevolence` | dire ce qu'est Benevolence, sans recopier ses sites | partir vers le studio ou la galerie |
+| `/associativeCareer` | raconter l'engagement étudiant, en second plan | revenir au parcours ou au CV |
+| `/mentions-legales` | tenir les obligations | aucune |
+| 404 | ne pas perdre le visiteur | revenir à l'accueil ou au CV |
+
+Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien mail dans le pied de page, présent partout : **le site n'a aucun formulaire**.
+
+### Contenu, adresse, audience
+
+- **Contenu** : les textes vivent dans `public/locales/{fr,en}/common.json`, la structure dans `public/assets/data/*.json`, les photos dans `public/assets/images/`, les CV dans `public/assets/documents/`. La pile d'un projet se relève dans son `hub.yaml`, jamais de mémoire.
+- **Adresse canonique** : `https://benjamin.balayre.com`, sans `www` (le sous-domaine n'existe pas). Cloudflare redirige `http` vers `https` en 301 et pose HSTS.
+- **Audience : aucune mesure, par choix.** Pas d'outil d'audience, donc ni cookie, ni bandeau, ni traceur : les mentions légales le disent. En poser un (Vercel Web Analytics, sans cookie) se décide avec Benjamin, et change les mentions légales dans le même commit.
+
+### Obligations légales
+
+- **Mentions légales** (éditeur, hébergeur) : `/mentions-legales`, liée depuis le pied de page de chaque page.
+- **Données personnelles** : le site n'en collecte aucune. Restent les journaux techniques de l'hébergeur et de Cloudflare, que les mentions légales nomment.
+- **Cookies et traceurs** : aucun. La CSP de `next.config.mjs` n'autorise ni script ni connexion vers un autre domaine.
+- **Vente, conditions générales, médiateur** : sans objet, le site ne vend rien.
+- **Accessibilité** : aucune obligation légale pour un site personnel. Le site tient tout de même 4,5:1, le clavier seul et un lien d'évitement (voir **Lisibilité** plus bas).
+
+**Cloudflare injecte deux scripts que le dépôt ne contient pas** : le décodage des adresses mail protégées (`/cdn-cgi/.../email-decode.min.js`) et un pont WebMCP (`/.webmcp/bridge.js`, environ 40 ko, qui interroge `/mcp`). Ils sont servis depuis le domaine du site, donc la CSP les laisse passer. Ce sont des réglages de la zone Cloudflare, pas du code : les retirer se fait dans son tableau de bord.
+
+---
+
 ## Stack technique
 
 - **Framework** : Next.js 15 (Pages Router, pas App Router)
@@ -287,7 +324,7 @@ Les mandats listés sur `/associativeCareer` lisent **le même `associations.jso
 
 La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (tableau exporté) : quatre entrées, À propos, Projets, Benevolence, Contact. Ce sont de **vrais liens** (`Link`, `aria-current="page"` sur la page courante) ; « Contact » est une ancre vers le pied de page, présent partout. Le parcours associatif **n'est plus dans le menu** : c'est un engagement étudiant, il garde sa page, son aperçu en bas de l'accueil et son lien dans le pied de page.
 
-**Lisibilité** : aucun texte sous 12 px (`text-xs`), et aucun gris sous `/65` sur le papier ou la brume, frise comprise. Le sélecteur de langue garde son dessin mais sa zone de toucher fait 44 px (pseudo-élément `before:`).
+**Lisibilité** : aucun texte sous 12 px (`text-xs`), et aucun gris sous `/65` sur le papier ou la brume, frise comprise. Le sélecteur de langue garde son dessin mais sa zone de toucher fait 44 px (pseudo-élément `before:`). Le seuil se mesure : `/60` sur le papier donne 4,3:1, sous les 4,5 ; `/65` donne 5:1. **Au clavier**, le premier arrêt est le lien d'évitement « Aller au contenu » (vers `#contenu`, le `main` de `_app.tsx`), et Échap referme le menu mobile en rendant le focus à son bouton.
 
 **Pages techniques** : `404.tsx` bilingue, non indexée, qui ramène à l'accueil ou au CV ; `mentions-legales.tsx` (non indexée), liée depuis le bas du pied de page. Ses phrases sur les cookies, l'audience et les formulaires sont vraies aujourd'hui : si l'un d'eux arrive, le texte change dans le même commit.
 

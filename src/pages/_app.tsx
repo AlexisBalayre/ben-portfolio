@@ -35,7 +35,7 @@ const PortfolioWebApp = ({ Component, pageProps }: AppProps) => {
         <MetaHeader page={(router.pathname.split("/")[1] || "home") as PageKey} />
         <Header />
         <ErrorBoundary>
-          <main className="relative flex flex-col flex-1 overflow-x-clip">
+          <main id="contenu" tabIndex={-1} className="relative flex flex-col flex-1 overflow-x-clip focus:outline-none">
             {/* initial={false} : pas de fondu au premier chargement. Sans lui,
                 la page était servie à opacité 0 et restait blanche jusqu'à la
                 fin du JavaScript. Les transitions entre pages restent. */}

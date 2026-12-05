@@ -9,6 +9,7 @@
     "download_resume": "Download Resume",
     "open_menu": "Open menu",
     "close_menu": "Close menu",
+    "skip_to_content": "Skip to content",
     "switch_language": "Site language",
     "language": {
       "fr": "Français",
@@ -336,7 +337,7 @@
     "host_title": "Host",
     "host": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States.",
     "data_title": "Personal data",
-    "data": "This website sets no cookies, does not measure its audience and has no form. For the security of the service, the host keeps technical connection logs (IP address, page requested) for a limited time.",
+    "data": "This website sets no cookies, does not measure its audience and has no form. For the security of the service, the host, and Cloudflare, which routes the traffic to it, keep technical connection logs (IP address, page requested) for a limited time.",
     "studio_title": "Benevolence Studio and Benevolence Gallery",
     "studio": "The studio and the shop have their own websites and their own legal notices, on studio.benevolence.fr and benevolence.fr.",
     "link": "Legal notice"

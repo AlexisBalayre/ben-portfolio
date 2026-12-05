@@ -1,0 +1,32 @@
+# La vérification de chaque changement : installation au lockfile près, puis
+# build de production. `next build` relit aussi les types (TypeScript strict)
+# et le style du code (ESLint), puisque next.config.mjs n'en ignore aucun.
+# Une PR qui ne passe pas ici ne passerait pas non plus sur Vercel.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      # Yarn 3 est déclaré dans `packageManager` : corepack l'active à la
+      # version exacte, sans rien installer de plus.
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn build
