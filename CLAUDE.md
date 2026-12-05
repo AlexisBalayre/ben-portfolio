@@ -301,6 +301,10 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 
 **Le titre des pages intérieures ne doit être écrit qu'une fois.** `PageHero` l'anime mot à mot, avec de **vrais espaces** entre les mots. Ne pas revenir à des marges CSS et à une doublure `sr-only` : les moteurs qui n'exécutent pas de JavaScript, dont la plupart des robots d'IA, lisaient alors le titre en double et collé (« ParcoursAssociatif »).
 
+**Le premier écran ne s'anime pas à l'arrivée.** `AnimatePresence` porte `initial={false}` dans `_app.tsx`, et le héros de l'accueil aussi : sans cela, framer-motion sert la page à `opacity:0` et elle reste blanche jusqu'à la fin du JavaScript (audit UX du 05/12/2026). Les transitions entre pages et les apparitions au défilement restent.
+
+**Un clic dont la cible a quitté le document n'est pas un clic extérieur.** `useOutsideClick` l'ignore : le bouton du menu mobile remplace son icône pendant le clic, et le menu se refermait aussitôt ouvert. L'en-tête est en `z-40`, au-dessus des étiquettes collées de la frise (`z-30`).
+
 ---
 
 ## Points d'attention pour les agents
