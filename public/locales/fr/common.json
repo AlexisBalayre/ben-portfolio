@@ -154,8 +154,8 @@
       "description": "Produit web né d’un constat de terrain : après un mariage, personne ne parcourt les deux mille photos de la galerie pour retrouver les siennes. ReLive résout le problème par la reconnaissance faciale. Le photographe dépose sa galerie, chaque invité s’identifie par un selfie et récupère ses photos. Conception produit, API Python, modèle de reconnaissance faciale, index vectoriel, interface web et hébergement : tout le projet est mené seul."
     },
     "benevolence": {
-      "title": "Benevolence, boutique de tirages fine art",
-      "short": "Benevolence",
+      "title": "Benevolence Gallery, boutique de tirages fine art",
+      "short": "Benevolence Gallery",
       "kind": "Boutique en ligne",
       "period": "Depuis janvier 2026",
       "card": "Ma boutique de tirages d’art : les images rapportées de mes voyages, éditées en série limitée sur toile, aluminium, acrylique ou papier. De la sélection des images à la boutique en ligne, tout est fait maison.",
@@ -271,6 +271,6 @@
     },
     "cta_eyebrow": "Aller plus loin",
     "cta_title": "Le détail vit sur le site de prestations",
-    "cta_lead": "Offres, réalisations et demande de devis sont regroupés sur prestation.benevolence.fr. Ce site-ci reste mon CV."
+    "cta_lead": "Offres, réalisations et demande de devis sont regroupés sur studio.benevolence.fr. Ce site-ci reste mon CV."
   }
 }

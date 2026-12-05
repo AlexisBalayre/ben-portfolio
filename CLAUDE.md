@@ -3,7 +3,7 @@
 Site CV personnel bilingue (FR/EN) de Benjamin Balayre, déployé en production sur Vercel.
 
 Le volet créatif ne vit **pas** ici : les prestations photo et vidéo ont leur propre site,
-[prestation.benevolence.fr](https://prestation.benevolence.fr). Ce site-ci reste neutre. Il en dit
+[Benevolence Studio](https://studio.benevolence.fr). Ce site-ci reste neutre. Il en dit
 le minimum sur une page dédiée, `/prestation`, qui pose le contexte et ouvre la porte : offres,
 réalisations et devis restent sur le site de prestations, jamais recopiés ici.
 
@@ -265,7 +265,7 @@ Le chapitre **02 Mes projets** présente l'activité indépendante : les projets
 
 Chaque carte porte le logo du projet en tête, sur la même ligne que la période, à 28 px de haut. Les fichiers vivent dans `public/assets/images/projects/<id>.png`, détourés au plus près et exportés à 96 px de haut (trois fois la hauteur d'affichage). La table `LOGOS` en tête de `ProjectCards.tsx` porte le chemin **et** les dimensions, qui varient d'un logo à l'autre : la carte cale la hauteur, la largeur suit, aucune marque n'est déformée. Les logos sont décoratifs (`alt=""`), la carte nomme déjà le projet deux lignes plus bas. Une carte sans entrée dans `LOGOS` garde sa période et sa mise en page.
 
-La page `/prestation` tient le même rôle côté navigation : trois familles de prestations en une ligne chacune (`OFFERS` en tête de fichier), puis un bandeau encre qui renvoie vers prestation.benevolence.fr. Elle ne liste ni tarifs ni réalisations : dès qu'un détail y apparaît, il diverge de sa source.
+La page `/prestation` tient le même rôle côté navigation : trois familles de prestations en une ligne chacune (`OFFERS` en tête de fichier), puis un bandeau encre qui renvoie vers studio.benevolence.fr. Elle ne liste ni tarifs ni réalisations : dès qu'un détail y apparaît, il diverge de sa source.
 
 Le chapitre **03 Vie associative** nomme les trois engagements et renvoie à leur page. Chaque chapitre de l'accueil se termine ainsi sur une seule porte de sortie.
 
@@ -331,7 +331,7 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 
 ## Ressources externes
 
-- Prestations photo et vidéo : [prestation.benevolence.fr](https://prestation.benevolence.fr) (dépôt local `~/Benevolence-presta`). `/portfolio` de ce site-ci y redirige en 308, et la page `/prestation` y renvoie
-- Portfolio photo : **plus référencé**. `portfolio.benevolence.fr` et `benjaminbalayre.myportfolio.com` ne doivent plus apparaître nulle part sur ce site (liens, `sameAs`, `llms.txt`) : tout passe par prestation.benevolence.fr, qui porte les réalisations
+- Prestations photo et vidéo : [Benevolence Studio](https://studio.benevolence.fr), anciennement prestation.benevolence.fr, qui redirige (dépôt local `~/Projets/Benevolence-presta`). Le `@id` du balisage (`https://prestation.benevolence.fr/#business`) garde l'ancienne adresse : c'est celui que le studio publie, et le `worksFor` doit le citer à l'identique. `/portfolio` de ce site-ci y redirige en 308, et la page `/prestation` y renvoie
+- Portfolio photo : **plus référencé**. `portfolio.benevolence.fr` et `benjaminbalayre.myportfolio.com` ne doivent plus apparaître nulle part sur ce site (liens, `sameAs`, `llms.txt`) : tout passe par studio.benevolence.fr, qui porte les réalisations
 - Boutique fine art : [benevolence.fr](https://benevolence.fr)
 - Site en production : [benjamin.balayre.com](https://benjamin.balayre.com)

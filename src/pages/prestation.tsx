@@ -19,7 +19,7 @@ import {
   EASE,
 } from '~~/src/components/ui';
 
-const PRESTA_URL = 'https://prestation.benevolence.fr';
+const PRESTA_URL = 'https://studio.benevolence.fr';
 
 /**
  * Les trois familles de prestations, décrites ici en une ligne chacune. Le

@@ -35,13 +35,13 @@ langues.
   se prend en photo, et retrouve les clichés où il apparaît. Reconnaissance
   faciale, index vectoriel, API Python, espace photographe : conçu et
   développé de bout en bout. Depuis mars 2026.
-- [Benevolence](https://benevolence.fr): boutique de tirages d'art en édition
+- [Benevolence Gallery](https://benevolence.fr): boutique de tirages d'art en édition
   limitée, sur toile, aluminium, acrylique ou papier, tirés de ses propres
   photographies de voyage. Depuis janvier 2026.
 
 ## Autres sites
 
-- [Prestations photo et vidéo](https://prestation.benevolence.fr): offres,
+- [Benevolence Studio, prestations photo et vidéo](https://studio.benevolence.fr): offres,
   réalisations, séries photo et demande de devis. C'est la source qui fait foi
   sur le sujet, le présent site n'en donne qu'une présentation courte.
 

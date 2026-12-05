@@ -172,8 +172,8 @@
       "description": "A web product born from a simple observation: after a wedding, nobody scrolls through two thousand gallery photos to find their own. ReLive solves it with face recognition. The photographer uploads the gallery, each guest identifies themselves with a selfie and retrieves their photos. Product design, Python API, face recognition model, vector index, web interface and hosting: the whole project is built solo."
     },
     "benevolence": {
-      "title": "Benevolence, fine art print shop",
-      "short": "Benevolence",
+      "title": "Benevolence Gallery, fine art print shop",
+      "short": "Benevolence Gallery",
       "kind": "Online shop",
       "period": "Since January 2026",
       "card": "My fine art print shop: images brought back from my travels, released in limited editions on canvas, aluminium, acrylic or paper. From selecting the images to running the shop, everything is done in-house.",
@@ -289,6 +289,6 @@
     },
     "cta_eyebrow": "Going further",
     "cta_title": "The details live on the services site",
-    "cta_lead": "Offers, work and quote requests are all gathered on prestation.benevolence.fr. This site stays my resume."
+    "cta_lead": "Offers, work and quote requests are all gathered on studio.benevolence.fr. This site stays my resume."
   }
 }
