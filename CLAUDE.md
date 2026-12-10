@@ -25,6 +25,7 @@ C'est la phrase contre laquelle se juge tout le reste (pages, titres, boutons) :
 | `/benevolence` | dire ce qu'est Benevolence, sans recopier ses sites | partir vers le studio ou la galerie |
 | `/associativeCareer` | raconter l'engagement étudiant, en second plan | revenir au parcours ou au CV |
 | `/mentions-legales` | tenir les obligations | aucune |
+| `/hub` | servir de page d'accueil et de règles de confidentialité au Hub, l'outil personnel qui lit Gmail en lecture seule, comme Google l'exige | aucune |
 | 404 | ne pas perdre le visiteur | revenir à l'accueil ou au CV |
 
 Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien mail dans le pied de page, présent partout : **le site n'a aucun formulaire**.
@@ -326,7 +327,7 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 
 **Lisibilité** : aucun texte sous 12 px (`text-xs`), et aucun gris sous `/65` sur le papier ou la brume, frise comprise. Le sélecteur de langue garde son dessin mais sa zone de toucher fait 44 px (pseudo-élément `before:`). Le seuil se mesure : `/60` sur le papier donne 4,3:1, sous les 4,5 ; `/65` donne 5:1. **Au clavier**, le premier arrêt est le lien d'évitement « Aller au contenu » (vers `#contenu`, le `main` de `_app.tsx`), et Échap referme le menu mobile en rendant le focus à son bouton.
 
-**Pages techniques** : `404.tsx` bilingue, non indexée, qui ramène à l'accueil ou au CV ; `mentions-legales.tsx` (non indexée), liée depuis le bas du pied de page. Ses phrases sur les cookies, l'audience et les formulaires sont vraies aujourd'hui : si l'un d'eux arrive, le texte change dans le même commit.
+**Pages techniques** : `404.tsx` bilingue, non indexée, qui ramène à l'accueil ou au CV ; `mentions-legales.tsx` (non indexée), liée depuis le bas du pied de page ; `hub.tsx` (non indexée, hors navigation et hors sitemap), dont l'adresse est déclarée dans la console Google du projet « Hub courrier ». Elle dit ce que le Hub lit dans Gmail : si sa lecture change (corps des messages, envoi, autre destinataire), le texte change avant. Ses phrases sur les cookies, l'audience et les formulaires sont vraies aujourd'hui : si l'un d'eux arrive, le texte change dans le même commit.
 
 ---
 

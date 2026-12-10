@@ -3,7 +3,7 @@ import Head from "next/head";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 
-export type PageKey = "home" | "associativeCareer" | "projets" | "benevolence" | "mentions-legales" | "404";
+export type PageKey = "home" | "associativeCareer" | "projets" | "benevolence" | "mentions-legales" | "hub" | "404";
 
 interface MetaHeaderProps {
   page?: PageKey;
@@ -33,6 +33,7 @@ const CRUMB_LABEL: Record<Exclude<PageKey, "home" | "404">, string> = {
   benevolence: "header.benevolence",
   associativeCareer: "header.associative_career",
   "mentions-legales": "legal.title",
+  hub: "hub.title",
 };
 
 /** Toutes mes présences en ligne, ce qui relie ce site à une seule identité. */
@@ -142,7 +143,7 @@ export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
       <meta
         name="robots"
         content={
-          page === "mentions-legales"
+          page === "mentions-legales" || page === "hub"
             ? "noindex, follow"
             : "index, follow, max-image-preview:large, max-snippet:-1"
         }

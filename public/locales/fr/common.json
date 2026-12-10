@@ -230,6 +230,10 @@
     "404": {
       "title": "Page introuvable · Benjamin Balayre",
       "description": ""
+    },
+    "hub": {
+      "title": "Hub, règles de confidentialité · Benjamin Balayre",
+      "description": "Le Hub est l’outil personnel de Benjamin Balayre pour suivre ses projets. Ce qu’il lit dans Gmail, en lecture seule, et pourquoi rien ne quitte son ordinateur."
     }
   },
   "journey": {
@@ -323,5 +327,24 @@
     "studio_title": "Benevolence Studio et Benevolence Gallery",
     "studio": "Le studio et la boutique ont leurs propres sites et leurs propres mentions légales, sur studio.benevolence.fr et benevolence.fr.",
     "link": "Mentions légales"
+  },
+  "hub": {
+    "title": "Hub, règles de confidentialité",
+    "lead": "Le Hub est l’outil personnel avec lequel je suis mes projets. Il tourne sur mon ordinateur, pour moi seul : il n’est proposé à personne d’autre. Cette page dit ce qu’il lit dans ma boîte Gmail, et ce qu’il en fait.",
+    "what_title": "Ce qu’est le Hub",
+    "what": "Un tableau de bord privé, qui rassemble l’activité de mes projets et classe mon courrier pour que je n’oublie ni une facture ni une demande. Il n’a ni compte, ni site public, ni autre utilisateur que moi.",
+    "reads_title": "Ce qu’il lit",
+    "reads": "Avec mon accord, donné une fois sur l’écran de Google, le Hub lit ma boîte Gmail en lecture seule : l’expéditeur, l’objet, la date et le court extrait des messages des deux dernières semaines. Il ne lit jamais le corps des messages ni leurs pièces jointes, et l’autorisation qu’il détient ne lui permet ni d’envoyer, ni de supprimer, ni de modifier quoi que ce soit.",
+    "local_title": "Où restent les données",
+    "local": "Tout reste sur mon ordinateur, dans un fichier local. Le jeton d’accès accordé par Google y est rangé aussi, dans un fichier lisible par mon seul compte. Rien n’est copié sur un serveur.",
+    "shared_title": "Ce qui est partagé",
+    "shared": "Rien. Aucun message, aucune adresse et aucun objet n’est vendu, transmis ou montré à un tiers, ni utilisé pour de la publicité ou pour entraîner un modèle d’intelligence artificielle. Seuls des compteurs, par exemple « deux factures cette semaine », peuvent figurer dans les résumés que je m’envoie à moi-même.",
+    "google_title": "Les données de Google",
+    "google": "L’usage et le transfert, vers toute autre application, des informations reçues des API Google respectent la Google API Services User Data Policy, y compris ses exigences d’usage limité (Limited Use).",
+    "revoke_title": "Retirer l’accès",
+    "revoke": "L’accès se retire à tout moment depuis myaccount.google.com/permissions. Le Hub cesse alors de lire la boîte, et ce qu’il en avait relevé s’efface de mon ordinateur sur simple demande.",
+    "contact_title": "Contact",
+    "contact": "Pour toute question sur ces règles : benjamin@balayre.com.",
+    "updated": "Mis à jour le 10 décembre 2026."
   }
 }

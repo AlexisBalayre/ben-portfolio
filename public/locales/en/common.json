@@ -248,6 +248,10 @@
     "404": {
       "title": "Page not found · Benjamin Balayre",
       "description": ""
+    },
+    "hub": {
+      "title": "Hub, privacy policy · Benjamin Balayre",
+      "description": "Hub is Benjamin Balayre’s personal tool for following his projects. What it reads in Gmail, read only, and why nothing leaves his computer."
     }
   },
   "journey": {
@@ -341,5 +345,24 @@
     "studio_title": "Benevolence Studio and Benevolence Gallery",
     "studio": "The studio and the shop have their own websites and their own legal notices, on studio.benevolence.fr and benevolence.fr.",
     "link": "Legal notice"
+  },
+  "hub": {
+    "title": "Hub, privacy policy",
+    "lead": "Hub is the personal tool I use to follow my projects. It runs on my own computer, for me alone: it is offered to no one else. This page says what it reads in my Gmail inbox, and what it does with it.",
+    "what_title": "What Hub is",
+    "what": "A private dashboard that gathers the activity of my projects and sorts my mail so that I miss neither an invoice nor a request. It has no accounts, no public website and no user other than me.",
+    "reads_title": "What it reads",
+    "reads": "With my consent, given once on Google’s screen, Hub reads my Gmail inbox read only: the sender, subject, date and short snippet of the messages from the last two weeks. It never reads message bodies or attachments, and the permission it holds lets it neither send, delete nor change anything.",
+    "local_title": "Where the data stays",
+    "local": "Everything stays on my computer, in a local file. The access token granted by Google is stored there too, in a file only my account can read. Nothing is copied to a server.",
+    "shared_title": "What is shared",
+    "shared": "Nothing. No message, address or subject is sold, transferred or shown to a third party, or used for advertising or to train an artificial intelligence model. Only counts, such as “two invoices this week”, may appear in the summaries I send to myself.",
+    "google_title": "Google user data",
+    "google": "Hub’s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.",
+    "revoke_title": "Removing access",
+    "revoke": "Access can be removed at any time from myaccount.google.com/permissions. Hub then stops reading the inbox, and what it had recorded is erased from my computer on request.",
+    "contact_title": "Contact",
+    "contact": "For any question about this policy: benjamin@balayre.com.",
+    "updated": "Last updated on 10 December 2026."
   }
 }
