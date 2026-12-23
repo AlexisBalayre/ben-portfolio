@@ -5,7 +5,7 @@
 # visuel vivant. Les parenthèses (« hub notion … ») viennent du Hub.
 # Après un changement qui touche ce que décrit un chapitre, relire le
 # chapitre et avancer `relu_le` dans le même commit.
-relu_le: 2026-12-04
+relu_le: 2026-12-23
 accroche: >-
   Le site CV de Benjamin Balayre, en français et en anglais : son parcours
   en une frise, ses projets, son engagement associatif.
@@ -44,16 +44,17 @@ au milieu de celle des autres.
 
 Le portfolio donne au parcours une forme à lui : une frise où formation,
 expériences, projets et engagements se lisent côte à côte, dans le temps.
-Il reste neutre. La photo et la vidéo, que Benjamin exerce aussi, y ont une
-page courte qui renvoie vers leur propre site ; les tirages renvoient vers
-la boutique. Le portfolio ne recopie ni leurs offres ni leurs réalisations.
+Il reste neutre. Benevolence, son nom de photographe, y a une page qui
+présente le studio et la galerie, et renvoie vers leurs deux sites. Le
+portfolio ne recopie ni leurs tarifs, ni leurs réalisations, ni leurs
+fiches de tirage.
 
 Ce que le site s'interdit :
 
 - recopier ce qui vit ailleurs : un détail recopié finit par contredire sa
   source ;
-- un formulaire, un compte ou un script venu d'un tiers : il n'y a rien à
-  saisir, donc rien à défendre ;
+- un formulaire, un compte ou un script chargé depuis un autre domaine : il
+  n'y a rien à saisir, donc rien à défendre ;
 - dire deux choses différentes selon la langue ou selon le lecteur, humain
   ou machine.
 
@@ -64,9 +65,10 @@ Le parcours d'un visiteur, du lien reçu au CV téléchargé :
 ```hub parcours
 Arriver : Par le lien d'un CV, un réseau professionnel, un moteur de recherche ou un assistant d'IA qui cite le site.
 Voir le parcours d'un coup d'œil : La frise de l'accueil pose quatre voies côte à côte : formation, expérience, projets et vie associative. Un repère marque le jour même.
-Lire le détail : Deux onglets, Formation et Expérience, racontent chaque étape ; les projets menés en indépendant ont chacun leur carte et leur lien.
+Lire le détail : Deux onglets, Expérience puis Formation, racontent chaque étape ; une page Projets détaille les projets menés en indépendant, chacun avec sa description, ses outils et son lien.
+Découvrir Benevolence : Une page présente son nom de photographe et ses deux activités, le studio et la galerie, puis ouvre la porte de chacun de leurs sites.
 Découvrir l'engagement : Une page raconte les trois engagements associatifs de ses études, mandat par mandat.
-Garder une trace : Le CV se télécharge en français ou en anglais depuis l'en-tête, et un lien mail dans le pied de page ouvre un message.
+Garder une trace : Le CV se télécharge en français ou en anglais depuis l'en-tête, et un lien mail dans le pied de page ouvre un message. Les mentions légales sont liées au même endroit.
 ```
 
 ## L'architecture {#briques}
@@ -109,7 +111,7 @@ gros plan les seules pièces qu'elle met en jeu.
 contenu, site : Avant toute visite, à chaque publication, le parcours rangé dans les fichiers de données et les textes des deux langues sont assemblés en pages, une par langue. C'est le seul moment où quelque chose se calcule.
 visiteur, cf : Le visiteur tape benjamin.balayre.com ou suit un lien. Le carnet d'adresses du domaine, tenu chez Cloudflare, l'envoie vers Vercel et impose une connexion sécurisée.
 cf, site : Vercel sert la page déjà prête, en français à la racine, en anglais sous /en. Les images partent dans le format le plus léger que le navigateur accepte.
-site, visiteur : La page arrive avec ses règles de sécurité : elle n'exécute que ses propres scripts, et refuse d'être affichée à l'intérieur d'un autre site.
+site, visiteur : La page arrive avec ses règles de sécurité : elle n'exécute que des scripts servis par son propre domaine, et refuse d'être affichée à l'intérieur d'un autre site.
 ```
 
 > **En une image.** Le domaine est l'adresse sur l'enveloppe, Cloudflare le
@@ -175,19 +177,21 @@ Quelques décisions ont façonné le site plus que les autres.
 3. **Une seule source pour chaque fait.** Les mandats associatifs de la
    frise et ceux de la page associative ont un jour divergé, parce que l'une
    les recopiait. Les deux lisent maintenant le même fichier.
-4. **Un site neutre.** La photo et la vidéo, les tirages : chacun a son site,
-   et le portfolio se contente d'y renvoyer.
+4. **Un site neutre.** La photo et la vidéo, les tirages : chacun a son site.
+   Le portfolio présente la marque en une page et y renvoie pour tout le
+   reste.
 5. **Une seule règle pour toutes les adresses.** L'adresse officielle de
-   chaque page, ses versions dans l'autre langue et le plan du site sortent
-   de la même fonction : ils ne peuvent plus se contredire.
+   chaque page et ses versions dans l'autre langue sortent de la même
+   fonction : elles ne peuvent plus se contredire. Le plan du site, tenu à
+   la main, reprend ces adresses au caractère près.
 6. **Écrit aussi pour les machines.** Un résumé du site au format que lisent
    les assistants d'IA, une fiche d'identité structurée pour les moteurs, et
    des titres écrits une seule fois, pour qu'un robot qui ne lance pas les
    scripts lise le même texte qu'un visiteur.
 7. **Une direction artistique tenue par des briques communes.** Trois
-   surfaces, une couleur par voie de la frise, des chapitres numérotés ;
-   chaque section et chaque bouton passe par le même composant, ce qui
-   empêche le site de dériver d'une page à l'autre.
+   surfaces et une couleur par voie de la frise ; chaque section et chaque
+   bouton passe par le même composant, ce qui empêche le site de dériver
+   d'une page à l'autre.
 
 ## Les indicateurs {#sante}
 
