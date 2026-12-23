@@ -10,6 +10,13 @@ réalisations, devis et fiches de tirages restent sur leurs sites, jamais recopi
 
 ---
 
+## Repères de travail
+
+- **Plan et statut** : `hub.yaml` à la racine, hors suivi parce que ce dépôt est public ; le lire par `hub_plan` (projet `ben-portfolio`).
+- **Journal** : pas de fichier de journal dédié.
+- **Audits** : `audits/AAAA-MM-JJ-<type>.md`, jamais commités.
+- **Terminé** : `yarn build` passe et la CI est verte.
+
 ## Ce que le site promet, et à qui
 
 C'est la phrase contre laquelle se juge tout le reste (pages, titres, boutons) :
