@@ -160,6 +160,16 @@ La sécurité tient en peu de choses, parce qu'il y a peu à défendre :
 - la police d'écriture hébergée avec le site, si bien que la publication ne
   dépend d'aucun service extérieur.
 
+Cloudflare ajoute de lui-même deux scripts aux pages, que le dépôt ne
+contient pas. Le premier protège l'adresse mail du pied de page : elle part
+masquée, hors de portée des robots qui collectent les adresses, et le
+script la rétablit dans le navigateur du visiteur. Le second est un pont
+pour les agents d'IA (WebMCP), prévu pour qu'un assistant puisse interroger
+le site depuis la page. Tous deux sont servis depuis le domaine du site, si
+bien que les règles de sécurité les laissent passer. Ce sont des réglages
+du compte Cloudflare, que Benjamin garde en connaissance de cause : ils se
+retirent dans son tableau de bord, pas dans le code.
+
 ```hub couts
 ```
 
