@@ -164,7 +164,7 @@ Tous les contenus dynamiques sont dans `public/assets/data/` :
 
 | Fichier | Contenu |
 |---|---|
-| `experiences.json` | Expériences professionnelles et projets menés à côté (Timeline, frise, chapitre 02) |
+| `experiences.json` | Expériences professionnelles et projets menés à côté (Timeline, frise, chapitre Mes projets) |
 | `formation.json` | Formations (Timeline, frise) |
 | `associations.json` | Engagements associatifs (frise, aperçu de l'accueil). Les dates vivent dans `roles[]`, pas au niveau de l'entrée |
 | `projects.json` | Projets vidéo/photo (YouTube embeds) |
@@ -292,7 +292,7 @@ Node.js requis : **>=24.0.0**. Package manager : **yarn** (v3.6.4).
 - Branch de production : `main`
 - Chaque push sur `main` déclenche un déploiement automatique
 - Les images locales sont servies depuis `/public/assets/images/` (AVIF/WebP via Next.js)
-- Images distantes autorisées : GitHub (repository-images, avatars, raw, user-images, opengraph), balayre.com, alexis.balayre.com
+- Images distantes : aucune n'est autorisée. `next.config.mjs` ne déclare pas de `remotePatterns`, parce qu'un hôte ouvert ferait de `/_next/image` un relais d'optimisation pour n'importe quelle image. Si une image distante devient nécessaire, la déclarer avec un `pathname` précis, jamais un hôte nu
 
 **Ne jamais committer :**
 - `images_original_backup/` (backup de 243 Mo, supprimé)
@@ -302,18 +302,18 @@ Node.js requis : **>=24.0.0**. Package manager : **yarn** (v3.6.4).
 
 ## Pages et navigation
 
-Chaque page suit la même partition : héros → chapitres numérotés → footer.
+Chaque page suit la même partition : héros → chapitres → footer. Les chapitres ne portent plus de numéro depuis la refonte du 05/12/2026 : `SectionHeading` ne rend qu'un titre et son chapô, et `AssoChapter` ne rend pas le champ `index` que `associativeCareer.tsx` lui passe encore.
 
 | Route | Chapitres | Ancres |
 |---|---|---|
-| `/` | héros + sommaire → **01** Parcours → **02** Mes projets → **03** Vie associative | `#parcours`, `#projets`, `#associatif` |
+| `/` | héros → Parcours → Mes projets → Vie associative | `#parcours`, `#projets`, `#associatif` |
 | `/projets` | titre → un article par projet | `#<id>` du projet (`#relive`, `#seed4soft`, `#benevolence`) |
 | `/benevolence` | héros → le studio → la galerie → les deux portes | `#studio`, `#gallery`, `#devis` |
-| `/associativeCareer` | héros → sommaire → **01** ISEP Live → **02** Vizion BDE → **03** ISEP Drone | `#engagements`, `#iseplive`, `#vizion`, `#isepdrone` |
+| `/associativeCareer` | héros → sommaire → ISEP Live → Vizion BDE → ISEP Drone | `#engagements`, `#iseplive`, `#vizion`, `#isepdrone` |
 
 Le chapitre **Parcours** de l'accueil enchaîne la frise (vue d'ensemble) puis `JourneyDetail`, deux onglets qui posent Expérience et Formation au même endroit. **L'onglet Expérience s'ouvre par défaut** : c'est ce qu'un recruteur ou un client vient lire (audit UX du 05/12/2026). Les ancres historiques `#education` et `#experience` restent valides : elles sélectionnent l'onglet correspondant.
 
-Le chapitre **02 Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque rangée porte son propre lien sortant, et le chapitre finit sur une seule porte, « Voir les projets en détail », vers `/projets`. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/benevolence`.
+Le chapitre **Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque rangée porte son propre lien sortant, et le chapitre finit sur une seule porte, « Voir les projets en détail », vers `/projets`. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/benevolence`.
 
 Chaque rangée porte le logo du projet dans sa colonne de gauche, au-dessus de la nature et de la période, à 28 px de haut. Les fichiers vivent dans `public/assets/images/projects/<id>.png`, détourés au plus près et exportés à 96 px de haut (trois fois la hauteur d'affichage). La table `PROJECT_LOGOS` en tête de `ProjectCards.tsx` porte le chemin **et** les dimensions, qui varient d'un logo à l'autre : la carte cale la hauteur, la largeur suit, aucune marque n'est déformée. Les logos sont décoratifs (`alt=""`), la carte nomme déjà le projet deux lignes plus bas. Une carte sans entrée dans `PROJECT_LOGOS` garde sa période et sa mise en page.
 
@@ -321,7 +321,7 @@ La page `/projets` reprend les mêmes projets (`sideProjects`, donc `track: "pro
 
 La page `/benevolence` présente **Benevolence**, le nom de photographe de Benjamin, et ses deux activités : **Benevolence Studio** (les deux métiers dans l'ordre où le studio les présente, `METIERS`, d'après `metiers.json` de Benevolence-presta : le mariage, puis les entreprises et les institutions) et **Benevolence Gallery** (trois photos de voyage, `VOYAGES`, prises parmi les destinations de la boutique). ReLive n'y est qu'un renvoi vers `/projets#relive` : c'est un produit, pas une activité de photographe. La page ne liste ni tarifs, ni réalisations, ni fiches de tirage : dès qu'un détail y apparaît, il diverge de sa source. Le menu la nomme « Benevolence ». L'ancienne adresse `/prestation` (et `/en/prestation`) redirige vers elle en 308 depuis le 05/12/2026. Quand le studio change de métiers ou de clients cités, ou la boutique de destinations, cette page et `llms.txt` suivent.
 
-Le chapitre **03 Vie associative** nomme les trois engagements et renvoie à leur page. Chaque chapitre de l'accueil se termine ainsi sur une seule porte de sortie.
+Le chapitre **Vie associative** nomme les trois engagements et renvoie à leur page. Chaque chapitre de l'accueil se termine ainsi sur une seule porte de sortie.
 
 La frise est **dynamique** : l'axe va toujours jusqu'à aujourd'hui, le repère « Aujourd'hui » tombe sur le jour (pas seulement le mois) et affiche la date, et il se recale toutes les heures sur un onglet resté ouvert. Avant l'hydratation, la date du jour est remplacée par le mois le plus récent attesté par la donnée (`latestKnownMonth`), pour que serveur et client dessinent la même frise. Sur mobile, les noms de voies (Formation, Expérience pro, Projets, Associatif) sont collés au bord gauche (`sticky left-0`) et restent lisibles quand on fait glisser la frise.
 
