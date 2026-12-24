@@ -322,9 +322,9 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                 onClick={() => setSelected((current) => (current?.key === bar.key ? null : bar))}
                 aria-pressed={isSelected}
                 title={t(`${bar.prefix}.${bar.id}.title`)}
-                className={`absolute inset-y-0 flex items-center gap-1 overflow-hidden rounded-md border px-1.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`absolute inset-y-0 flex items-center gap-1 overflow-hidden rounded-md border px-1.5 transition-colors duration-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
                     BAR_STYLES[bar.kind]
-                } ${bar.kind === 'exchange' ? 'z-10 shadow-sm' : ''} ${
+                } ${bar.kind === 'exchange' ? 'z-10 shadow-xs' : ''} ${
                     isSelected ? 'ring-2 ring-primary ring-offset-1' : ''
                 }`}
                 style={{ left: `${left(bar.start)}%`, width: `${left(bar.end) - left(bar.start)}%` }}
@@ -342,9 +342,9 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                         {/* Dégradé de fuite : l'activité se poursuit au-delà de la frise. */}
                         <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-r from-transparent to-base-100"
+                            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-r/srgb from-transparent to-base-100"
                         />
-                        <span className="relative z-[1] ml-auto shrink-0 text-xs opacity-80" aria-hidden="true">
+                        <span className="relative z-1 ml-auto shrink-0 text-xs opacity-80" aria-hidden="true">
                             →
                         </span>
                     </>
@@ -358,23 +358,23 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
             {/* Légende */}
             <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-base-content/70">
                 <span className="flex items-center gap-2">
-                    <span className="h-3 w-6 rounded border border-primary/30 bg-primary/[0.08]" aria-hidden="true" />
+                    <span className="h-3 w-6 rounded-sm border border-primary/30 bg-primary/[0.08]" aria-hidden="true" />
                     {t('journey.legend_formation')}
                 </span>
                 <span className="flex items-center gap-2">
-                    <span className="h-3 w-6 rounded border border-accent/70 bg-accent/20" aria-hidden="true" />
+                    <span className="h-3 w-6 rounded-sm border border-accent/70 bg-accent/20" aria-hidden="true" />
                     {t('journey.legend_exchange')}
                 </span>
                 <span className="flex items-center gap-2">
-                    <span className="h-3 w-6 rounded border border-amber-600/40 bg-amber-100/70" aria-hidden="true" />
+                    <span className="h-3 w-6 rounded-sm border border-amber-600/40 bg-amber-100/70" aria-hidden="true" />
                     {t('journey.legend_experience')}
                 </span>
                 <span className="flex items-center gap-2">
-                    <span className="h-3 w-6 rounded border border-teal-600/40 bg-teal-100/70" aria-hidden="true" />
+                    <span className="h-3 w-6 rounded-sm border border-teal-600/40 bg-teal-100/70" aria-hidden="true" />
                     {t('journey.legend_project')}
                 </span>
                 <span className="flex items-center gap-2">
-                    <span className="h-3 w-6 rounded border border-violet-600/40 bg-violet-100/70" aria-hidden="true" />
+                    <span className="h-3 w-6 rounded-sm border border-violet-600/40 bg-violet-100/70" aria-hidden="true" />
                     {t('journey.legend_association')}
                 </span>
             </div>
@@ -434,7 +434,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                             <div key={track.key}>
                                 {/* Collé au bord gauche : sur mobile, la voie reste nommée
                                     quand on fait glisser la frise vers la droite. */}
-                                <p className="sticky left-0 z-30 mb-1.5 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-xs font-semibold text-base-content/75 backdrop-blur-sm">
+                                <p className="sticky left-0 z-30 mb-1.5 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-xs font-semibold text-base-content/75 backdrop-blur-xs">
                                     {t(track.label)}
                                 </p>
                                 {track.groups
@@ -442,7 +442,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                                     .map((group) => (
                                         <div key={group.key}>
                                             {group.label && (
-                                                <p className="sticky left-0 z-30 mb-1.5 mt-3 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-xs font-medium text-amber-900 backdrop-blur-sm">
+                                                <p className="sticky left-0 z-30 mb-1.5 mt-3 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-xs font-medium text-amber-900 backdrop-blur-xs">
                                                     ↳ {t(group.label)}
                                                 </p>
                                             )}
@@ -476,7 +476,7 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.25, ease: 'easeOut' }}
-                            className="mt-2 rounded-2xl border border-base-300 bg-base-100 p-4 shadow-sm"
+                            className="mt-2 rounded-2xl border border-base-300 bg-base-100 p-4 shadow-xs"
                         >
                             <p className="mb-1 text-xs text-base-content/70">
                                 {t(`journey.nature.${selected.nature}`)}

@@ -59,7 +59,7 @@ Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien ma
 - **Framework** : Next.js 16 (Pages Router, pas App Router), compilé avec webpack : les scripts `dev` et `build` passent `--webpack`, parce que `next.config.mjs` porte un bloc `webpack` et que Next.js 16 prend Turbopack par défaut. Passer à Turbopack se décide à part : il réécrit toute la feuille de style, donc les pages se relisent à l'œil
 - **React** : 19
 - **Langage** : TypeScript (strict)
-- **CSS** : Tailwind CSS 3 + DaisyUI 4 (thème custom `mytheme`). Voir **Direction artistique** plus bas
+- **CSS** : Tailwind CSS 4 + DaisyUI 5 (thème custom `mytheme`), par le greffon PostCSS `@tailwindcss/postcss`. Plus de `tailwind.config.ts` : les dossiers lus, le thème et la palette se déclarent en tête de `src/styles/globals.css`. Voir **Direction artistique** plus bas
 - **i18n** : next-i18next + react-i18next (FR par défaut, EN secondaire)
 - **Animations** : Framer Motion
 - **Icons** : Heroicons + FontAwesome
@@ -124,7 +124,7 @@ ben-portfolio/
 ├── next.config.mjs               # Config Next.js (i18n, images remote patterns, webpack)
 ├── eslint.config.mjs             # Config ESLint, au format plat (eslint-config-next)
 ├── next-i18next.config.js        # Config i18n (fr par défaut)
-├── tailwind.config.ts            # Tailwind + DaisyUI config
+├── postcss.config.js             # Greffon PostCSS de Tailwind 4 ; sa config vit dans src/styles/globals.css
 └── tsconfig.json                 # Path alias ~~ → racine, @ → src/
 ```
 
@@ -380,6 +380,11 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 - **Ne pas écrire de couleur en dur** : les trois tons (`base-100` / `base-200` / `secondary`) et les deux familles chromatiques couvrent tous les cas
 - **Attention aux conflits d'utilitaires Tailwind** : `w-full` et `w-40` appartiennent au même groupe : c'est l'ordre dans le CSS généré qui tranche, pas l'ordre dans `className`. Ne pas mettre deux classes du même groupe sur un élément
 - **DaisyUI** : utiliser les classes DaisyUI avant d'inventer des classes custom
+- **Tailwind 4, ce que la migration du 24/12/2026 a appris.** Le site a gardé l'aspect qu'il avait sous Tailwind 3, et `globals.css` dit comment, bloc par bloc. Quatre règles en découlent :
+  - une règle CSS du site s'écrit dans une couche (`@layer base` ou `@layer components`), jamais hors couche : elle écraserait toutes les classes utilitaires, quelle que soit leur précision ;
+  - `leading-*` tient désormais à toutes les largeurs. Là où la taille du texte change (`sm:text-lg`), poser aussi la hauteur de ligne voulue (`sm:leading-7`), sinon celle du mobile reste ;
+  - `space-y-*` et `divide-y` agissent par le bas de chaque enfant sauf le dernier. Sur un conteneur dont le premier enfant est en absolu (le rail de `Timeline`), écrire `*:not-first:mt-10` ;
+  - les familles `amber`, `teal` et `violet` de la frise, le gris des bordures et les hauteurs de ligne des tailles de texte gardent leurs valeurs de Tailwind 3, déclarées dans `@theme`. Une autre famille de la palette par défaut aurait les teintes de Tailwind 4
 - **TypeScript strict** : `ignoreBuildErrors: false`, toujours typer correctement
 - **Yarn** : ne pas utiliser npm ou pnpm
 

@@ -94,7 +94,7 @@ const Benevolence: NextPage = () => {
           {VOYAGES.map(({ id, src }) => (
             <li key={id}>
               <figure>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-base-300">
+                <div className="relative aspect-4/5 overflow-hidden rounded-md bg-base-300">
                   <Image
                     src={src}
                     alt={t(`benevolence.voyages.${id}.alt`)}

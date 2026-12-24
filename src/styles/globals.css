@@ -1,50 +1,268 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+/*
+ * `source(none)` : Tailwind 4 lit par défaut tout le dépôt, documents compris.
+ * Les trois dossiers nommés ici sont ceux que `content` listait dans
+ * `tailwind.config.ts` : seules les classes écrites là sont compilées.
+ */
+@import 'tailwindcss' source(none);
+@source '../pages';
+@source '../components';
+@source '../../public/assets';
+
+/* ─── Thème ──────────────────────────────────────────────── */
+
+/*
+ * Direction artistique : bleu nuit, sobre.
+ *
+ * Trois surfaces seulement : papier (blanc), brume (gris bleuté très clair),
+ * encre (bleu nuit). Les bleus sont choisis pour ce site, pas tirés de la
+ * palette par défaut de Tailwind : marine pour les actions, ardoise pour les
+ * accents, tous deux à plus de 4,5:1 sur le papier.
+ *
+ * Depuis Tailwind 4 et DaisyUI 5, le thème se déclare ici et non plus dans
+ * `tailwind.config.ts`. Les couleurs sont celles d'avant, au caractère près.
+ * Ce que l'ancien thème laissait à DaisyUI 4 est relevé dans la feuille qu'il
+ * compilait : les cinq couleurs de contenu en `oklch` (neutral, info, success,
+ * warning, error), les trois rayons et l'épaisseur du filet. Le thème
+ * `corporate` reste disponible sous `data-theme`, comme avant, sans être
+ * utilisé.
+ */
+@plugin "daisyui" {
+  themes: corporate;
+}
+
+@plugin "daisyui/theme" {
+  name: "mytheme";
+  default: true;
+
+  --color-primary: #1f3d7a; /* marine : actions principales, liens */
+  --color-primary-content: #ffffff;
+  --color-secondary: #14213d; /* encre : surfaces sombres, pied de page */
+  --color-secondary-content: #ffffff;
+  --color-accent: #3d5fa8; /* ardoise : échanges, repères */
+  --color-accent-content: #ffffff;
+  --color-neutral: #14213d;
+  --color-neutral-content: oklch(85.0432% 0.011246 264.004258);
+  --color-base-100: #ffffff; /* papier */
+  --color-base-200: #f3f5f8; /* brume */
+  --color-base-300: #e2e6ec; /* filets et bordures */
+  --color-base-content: #14213d; /* texte : encre plutôt que gris */
+  --color-info: #3abff8;
+  --color-info-content: oklch(15.1705% 0.027481 231.6166);
+  --color-success: #36d399;
+  --color-success-content: oklch(15.4663% 0.030576 163.102898);
+  --color-warning: #b45309;
+  --color-warning-content: oklch(91.1057% 0.029101 48.99753);
+  --color-error: #f87272;
+  --color-error-content: oklch(14.2439% 0.032979 22.150603);
+
+  --radius-box: 1rem;
+  --radius-field: 0.5rem;
+  --radius-selector: 1.9rem;
+  --border: 1px;
+}
+
+/*
+ * `inline` : la police est posée par next/font sur le conteneur de la page,
+ * pas sur `html`. Sans ce mot, `--font-sans` serait résolue à la racine, où
+ * `--font-jakarta` n'existe pas, et tout le site retomberait sur la police du
+ * système.
+ */
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+@theme {
+  --tracking-eyebrow: 0.22em;
+
+  --radius-card: 1rem;
+
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+
+  --animate-scroll-infinite: scroll-left-to-right 60s linear infinite;
+
+  @keyframes scroll-left-to-right {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  /*
+   * Tailwind 4 a redessiné sa palette par défaut. La frise utilise trois de
+   * ses familles (expérience, projet, association) : elles gardent ici leurs
+   * valeurs de Tailwind 3.4, pour que les barres ne changent pas de teinte.
+   */
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+  --color-teal-950: #042f2e;
+  --color-violet-50: #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  --color-violet-950: #2e1065;
+  /* Le filet par défaut des bordures, voir plus bas. */
+  --color-gray-200: #e5e7eb;
+
+  /*
+   * Tailwind 4 donne à chaque taille de texte une hauteur de ligne relative,
+   * qui suit la taille. Tailwind 3 la donnait en rem, fixe : un titre dont la
+   * taille change par une valeur libre (`md:text-[2.75rem]`) gardait la sienne.
+   * Les huit valeurs de la version 3 sont reprises ici.
+   */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/*
+ * Tailwind 4 n'applique le survol que sur un appareil qui sait survoler.
+ * Le site garde le comportement d'avant : `hover:` vaut `:hover`, partout.
+ */
+@custom-variant hover (&:hover);
+
+/*
+ * Les règles du site vivent dans les couches de Tailwind 4. Hors couche, elles
+ * l'emporteraient sur toutes les classes utilitaires, quelle que soit leur
+ * précision : `p { line-height: 1.7 }` écraserait `leading-relaxed`. Dans
+ * `base`, une classe posée sur l'élément garde le dernier mot, comme avant.
+ */
 
 /* ─── Base ───────────────────────────────────────────────── */
 
-:root {
-  /* Hauteur du header fixe, qui sert d'offset aux ancres de section. */
-  --header-h: 3.5rem;
-}
+@layer base {
+  /*
+   * Deux défauts de Tailwind 3 que la version 4 a changés, gardés tels quels :
+   * une bordure sans couleur nommée est grise (et non de la couleur du texte),
+   * un bouton montre la main au survol.
+   */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 
-html {
-  scroll-behavior: smooth;
-  /* Toute cible d'ancre s'arrête sous le header au lieu de passer dessous. */
-  scroll-padding-top: calc(var(--header-h) + 1.5rem);
-}
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 
-body {
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  :root {
+    /* Hauteur du header fixe, qui sert d'offset aux ancres de section. */
+    --header-h: 3.5rem;
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  html {
+    scroll-behavior: smooth;
+    /* Toute cible d'ancre s'arrête sous le header au lieu de passer dessous. */
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  body {
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /*
+   * DaisyUI 4 teintait la barre de défilement de chaque élément et la fonçait
+   * au survol ; DaisyUI 5 ne garde que la teinte de la racine. Les deux règles
+   * sont reprises telles que DaisyUI 4 les compilait.
+   */
+  * {
+    scrollbar-color: color-mix(in oklch, currentColor 35%, transparent) transparent;
+  }
+
+  :hover {
+    scrollbar-color: color-mix(in oklch, currentColor 60%, transparent) transparent;
+  }
 }
 
 /* ─── Typographie ────────────────────────────────────────── */
 
-h1, h2, h3, h4, h5, h6 {
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 
-p {
-  line-height: 1.7;
+  p {
+    line-height: 1.7;
+  }
 }
 
 /* ─── Focus ──────────────────────────────────────────────── */
 
-:focus-visible {
-  outline: 2px solid #3d5fa8;
-  outline-offset: 3px;
-  border-radius: 4px;
+@layer base {
+  /*
+   * `transition-colors` anime désormais aussi la couleur du contour. Posée
+   * d'avance sur tout élément, elle n'a rien à animer : le contour de focus
+   * apparaît d'emblée en ardoise, comme avant.
+   */
+  *,
+  ::after,
+  ::before {
+    outline-color: #3d5fa8;
+  }
+}
+
+/*
+ * Dans `utilities`, après les classes de Tailwind : à précision égale, cette
+ * règle passe après une classe simple (un élément `rounded-full` qui reçoit
+ * le focus prend le rayon de 4 px), et cède devant une variante d'état comme
+ * `focus-visible:outline-hidden`. C'est l'ordre qu'elle avait en fin de
+ * feuille avec Tailwind 3.
+ */
+@layer utilities {
+  :focus-visible {
+    outline: 2px solid #3d5fa8;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 /* ─── Marquee ────────────────────────────────────────────── */
@@ -54,20 +272,22 @@ p {
   100% { transform: translateX(-50%); }
 }
 
-.animate-scroll {
-  animation: scroll-infinite 60s linear infinite;
-}
+@layer components {
+  .animate-scroll {
+    animation: scroll-infinite 60s linear infinite;
+  }
 
-@media (min-width: 640px) {
-  .animate-scroll { animation-duration: 80s; }
-}
+  @media (min-width: 640px) {
+    .animate-scroll { animation-duration: 80s; }
+  }
 
-@media (min-width: 1024px) {
-  .animate-scroll { animation-duration: 100s; }
-}
+  @media (min-width: 1024px) {
+    .animate-scroll { animation-duration: 100s; }
+  }
 
-.animate-scroll:hover {
-  animation-play-state: paused;
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
 }
 
 /* ─── Apparition ─────────────────────────────────────────── */
@@ -77,18 +297,22 @@ p {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.animate-fade-in-down {
-  animation: fadeIn 0.7s ease-out both;
+@layer components {
+  .animate-fade-in-down {
+    animation: fadeIn 0.7s ease-out both;
+  }
 }
 
 /* ─── Mouvement réduit ───────────────────────────────────── */
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    html { scroll-behavior: auto; }
   }
-  html { scroll-behavior: auto; }
 }

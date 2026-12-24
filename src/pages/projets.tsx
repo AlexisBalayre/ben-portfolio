@@ -30,13 +30,13 @@ const Projets: NextPage = () => {
           <h1 className="text-5xl font-semibold tracking-[-0.035em] text-base-content sm:text-6xl lg:text-[5.5rem] lg:leading-[1.02]">
             {t('projets.title')}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-base-content/70 sm:text-xl">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-base-content/70 sm:text-xl sm:leading-7">
             {t('projets.lead')}
           </p>
         </Container>
       </section>
 
-      <Section tone="paper" size="sm" className="!pt-0">
+      <Section tone="paper" size="sm" className="pt-0!">
         <div className="border-t border-base-300">
           {sideProjects.map((project) => {
             const logo = PROJECT_LOGOS[project.id];
@@ -64,7 +64,7 @@ const Projets: NextPage = () => {
                 </div>
 
                 <div>
-                  <h2 className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
+                  <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                     {t(`experiences.${project.id}.short`)}
                   </h2>
                   <p className="mt-5 max-w-2xl text-lg leading-relaxed text-base-content/75">

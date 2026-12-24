@@ -23,7 +23,7 @@ const AssociativePreview = ({ associations }: { associations: JourneyItem[] }) =
             lead={t('home.associative_preview_desc')}
           />
 
-          <ul className="mt-10 divide-y divide-base-300 border-y border-base-300">
+          <ul className="mt-10 border-y border-base-300 *:not-first:border-t *:not-first:border-base-300">
             {associations.map((asso) => (
               <li key={asso.id} className="flex items-center gap-4 py-4">
                 <Image
@@ -49,7 +49,7 @@ const AssociativePreview = ({ associations }: { associations: JourneyItem[] }) =
           </Link>
         </div>
 
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md sm:aspect-[16/10] lg:aspect-[4/5]">
+        <div className="relative aspect-4/5 w-full overflow-hidden rounded-md sm:aspect-16/10 lg:aspect-4/5">
           <Image
             src={associativePhoto}
             alt=""

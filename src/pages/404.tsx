@@ -21,10 +21,10 @@ const NotFound: NextPage = () => {
     <section className="w-full bg-base-100 pb-24 pt-[calc(var(--header-h)+5rem)] sm:pb-32 sm:pt-[calc(var(--header-h)+7rem)]">
       <Container>
         <p className="text-sm font-medium text-base-content/70">404</p>
-        <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
+        <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl sm:leading-none">
           {t('notfound.title')}
         </h1>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-base-content/70 sm:text-lg">
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-base-content/70 sm:text-lg sm:leading-7">
           {t('notfound.lead')}
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
