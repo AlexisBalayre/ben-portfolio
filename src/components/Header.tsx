@@ -52,7 +52,7 @@ const MENU_SHAPE: Record<
   },
   drawer: {
     button: 'w-full min-h-[44px] rounded-xl px-3',
-    indicator: 'absolute inset-0 rounded-xl bg-primary shadow-sm',
+    indicator: 'absolute inset-0 rounded-xl bg-primary shadow-xs',
     active: 'font-semibold text-white',
     idle: 'text-base-content/70 hover:bg-base-200 hover:text-base-content',
     showIcon: true,
@@ -176,7 +176,7 @@ export const Header = () => {
       >
         {t('header.skip_to_content')}
       </a>
-      <div className="flex h-[var(--header-h)] w-full items-center gap-4 px-4 sm:px-6 lg:gap-8 lg:px-10">
+      <div className="flex h-(--header-h) w-full items-center gap-4 px-4 sm:px-6 lg:gap-8 lg:px-10">
 
         {/* Gauche : burger et identité. `min-w-0` rend le groupe compressible :
             c'est lui qui cède si la place manque, jamais le bouton CV. */}

@@ -11,7 +11,7 @@ export type ActionSize = 'md' | 'sm';
 
 const BASE =
   'group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold ' +
-  'transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
+  'transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2';
 
 const SIZE: Record<ActionSize, string> = {
   md: 'min-h-[44px] px-6 text-sm',

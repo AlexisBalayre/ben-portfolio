@@ -60,15 +60,15 @@ export const PageHero = ({ image, title, lead, children }: PageHeroProps) => (
       style={{ objectFit: 'cover' }}
     />
     {/* Voile plus dense en bas, là où se pose le texte : la photo reste lisible en haut. */}
-    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/50 to-secondary/10" />
+    <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t/srgb from-secondary/90 via-secondary/50 to-secondary/10" />
 
     <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pb-14 pt-[calc(var(--header-h)+5rem)] sm:px-8 sm:pb-20">
-      <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-[-0.035em] text-white sm:text-6xl lg:text-[5.5rem]">
+      <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-[-0.035em] text-white sm:text-6xl sm:leading-none lg:text-[5.5rem]">
         <SplitText text={title} />
       </h1>
 
       <motion.p
-        className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+        className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg sm:leading-7"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.45, ease: EASE }}

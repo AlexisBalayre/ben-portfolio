@@ -21,8 +21,8 @@ type MediaShape = 'logo' | 'wide' | 'portrait';
 // qui entrerait en conflit avec ces classes dans le même groupe d'utilitaires.
 const SHAPE: Record<MediaShape, string> = {
   logo: 'mx-auto aspect-square w-40 rounded-full sm:w-52 md:w-60',
-  wide: 'aspect-[3/2] w-full rounded-md',
-  portrait: 'mx-auto aspect-[2/3] w-full max-w-[17rem] rounded-md',
+  wide: 'aspect-3/2 w-full rounded-md',
+  portrait: 'mx-auto aspect-2/3 w-full max-w-68 rounded-md',
 };
 
 export interface AssoMedia {
@@ -83,7 +83,7 @@ const Roles = ({ roles }: { roles: AssoRole[] }) => {
         <li key={role.year} className="relative">
           <span
             aria-hidden="true"
-            className="absolute -left-[1.9rem] top-1.5 h-3 w-3 rounded-full bg-primary ring-4 ring-base-100"
+            className="absolute left-[-1.9rem] top-1.5 h-3 w-3 rounded-full bg-primary ring-4 ring-base-100"
           />
           <p className="text-sm font-medium text-accent">{role.year}</p>
           <p className="mt-1 font-semibold">{t(role.labelKey)}</p>

@@ -29,12 +29,12 @@ export const SectionHeading = ({
 
   return (
     <header className={`${centered ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
-      <h2 className={`text-3xl font-semibold tracking-[-0.025em] sm:text-4xl md:text-[2.75rem] ${c.title}`}>
+      <h2 className={`text-3xl font-semibold tracking-tight sm:text-4xl md:text-[2.75rem] ${c.title}`}>
         {title}
       </h2>
 
       {lead && (
-        <p className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${c.lead}`}>{lead}</p>
+        <p className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg sm:leading-7 ${c.lead}`}>{lead}</p>
       )}
     </header>
   );

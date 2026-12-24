@@ -47,7 +47,7 @@ const LanguageSwitcher = () => {
               {isActive && (
                 <motion.span
                   layoutId="lang-pill"
-                  className="absolute inset-0 rounded-full bg-base-100 shadow-sm ring-1 ring-base-300"
+                  className="absolute inset-0 rounded-full bg-base-100 shadow-xs ring-1 ring-base-300"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   style={{ zIndex: -1 }}
                 />

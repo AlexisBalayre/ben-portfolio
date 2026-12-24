@@ -41,7 +41,7 @@ const TimelineItem = ({ item, translationPrefix }: TimelineItemProps) => {
     const exchanges = item.exchanges ?? [];
 
     return (
-        <li className="relative mb-10">
+        <li className="relative">
             {/* Pastille posée sur le rail : `left-0` vise le rail et la translation
                 de moitié l'y centre. */}
             <span className="absolute left-0 z-10 -translate-x-1/2">
@@ -80,7 +80,7 @@ const TimelineItem = ({ item, translationPrefix }: TimelineItemProps) => {
                                 <li key={exchange.id} className="relative">
                                     <span
                                         aria-hidden="true"
-                                        className="absolute -left-[1.55rem] top-5 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-base-100"
+                                        className="absolute left-[-1.55rem] top-5 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-base-100"
                                     />
                                     <div className="flex items-start gap-3 rounded-xl border border-accent/20 bg-accent/[0.07] p-3">
                                         <Image
@@ -169,7 +169,10 @@ interface TimelineProps {
 
 const Timeline = ({ items, translationPrefix = 'formation' }: TimelineProps) => {
     return (
-        <ol className="relative mt-10 ml-5 space-y-10 sm:ml-6">
+        // `*:not-first:mt-10` et non `space-y-10` : Tailwind 4 espace par le bas de
+        // chaque enfant sauf le dernier, ce qui raccourcirait le rail (premier
+        // enfant, en absolu) et collerait la première étape au titre.
+        <ol className="relative mt-10 ml-5 *:not-first:mt-10 sm:ml-6">
             {/* Le rail de la frise. */}
             <div aria-hidden="true" className="absolute bottom-0 left-0 top-0 w-px bg-primary/25" />
             {items.map((item, index) => (

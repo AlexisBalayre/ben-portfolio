@@ -32,15 +32,15 @@ const Home: NextPage = () => {
         <Container>
           <div className="grid items-end gap-10 lg:grid-cols-[1fr_19rem] lg:gap-16">
             <div>
-              <h1 className="text-5xl font-bold leading-[0.95] tracking-[-0.035em] sm:text-6xl lg:text-[5.5rem]">
+              <h1 className="text-5xl font-bold leading-[0.95] tracking-[-0.035em] sm:text-6xl sm:leading-none lg:text-[5.5rem]">
                 {t('home.name')}
               </h1>
 
-              <p className="mt-6 text-xl font-light leading-snug text-base-content/80 sm:text-2xl">
+              <p className="mt-6 text-xl font-light leading-snug text-base-content/80 sm:text-2xl sm:leading-8">
                 {t('home.role')}
               </p>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-base-content/70 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-base-content/70 sm:text-lg sm:leading-7">
                 {t('home.welcome')}
               </p>
 
@@ -55,7 +55,7 @@ const Home: NextPage = () => {
               </div>
             </div>
 
-            <div className="order-first lg:order-none">
+            <div className="order-first lg:order-0">
               <Image
                 src={portrait}
                 alt={t('home.name')}
@@ -64,7 +64,7 @@ const Home: NextPage = () => {
                 sizes="(min-width: 1024px) 19rem, (min-width: 640px) 14rem, 10rem"
                 priority
                 placeholder="blur"
-                className="aspect-[4/5] w-40 rounded-md object-cover sm:w-56 lg:w-full"
+                className="aspect-4/5 w-40 rounded-md object-cover sm:w-56 lg:w-full"
               />
             </div>
           </div>
