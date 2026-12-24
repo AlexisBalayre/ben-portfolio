@@ -4,7 +4,7 @@ Site CV/portfolio personnel bilingue (FR/EN) de Benjamin Balayre, déployé sur 
 
 ## Stack
 
-Next.js 15 · React 19 · TypeScript · Tailwind CSS + DaisyUI · Framer Motion · next-i18next
+Next.js 16 · React 19 · TypeScript · Tailwind CSS + DaisyUI · Framer Motion · next-i18next
 
 ## Développement
 
