@@ -37,9 +37,12 @@ const nextConfig = {
     typescript: {
         ignoreBuildErrors: false,
     },
-    eslint: {
-        ignoreDuringBuilds: false,
-    },
+    // Next.js 16 compile avec Turbopack par defaut et refuse de demarrer
+    // quand il trouve ce bloc sans qu'on lui ait dit quel compilateur prendre.
+    // Les scripts `dev` et `build` de package.json passent donc `--webpack` :
+    // le site reste compile comme avant la montee de version. Passer a
+    // Turbopack revient a retirer ce bloc et les deux drapeaux, puis a relire
+    // les pages a l'oeil, parce qu'il reecrit toute la feuille de style.
     webpack: config => {
         config.resolve.fallback = { fs: false, net: false, tls: false };
         return config;

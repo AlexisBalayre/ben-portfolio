@@ -15,7 +15,7 @@ réalisations, devis et fiches de tirages restent sur leurs sites, jamais recopi
 - **Plan et statut** : `hub.yaml` à la racine, hors suivi parce que ce dépôt est public ; le lire par `hub_plan` (projet `ben-portfolio`).
 - **Journal** : pas de fichier de journal dédié.
 - **Audits** : `audits/AAAA-MM-JJ-<type>.md`, jamais commités.
-- **Terminé** : `yarn build` passe et la CI est verte.
+- **Terminé** : `yarn lint` et `yarn build` passent et la CI est verte. Depuis Next.js 16, le build ne relit plus le style du code : `yarn lint` le fait à part.
 
 ## Ce que le site promet, et à qui
 
@@ -56,7 +56,7 @@ Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien ma
 
 ## Stack technique
 
-- **Framework** : Next.js 15 (Pages Router, pas App Router)
+- **Framework** : Next.js 16 (Pages Router, pas App Router), compilé avec webpack : les scripts `dev` et `build` passent `--webpack`, parce que `next.config.mjs` porte un bloc `webpack` et que Next.js 16 prend Turbopack par défaut. Passer à Turbopack se décide à part : il réécrit toute la feuille de style, donc les pages se relisent à l'œil
 - **React** : 19
 - **Langage** : TypeScript (strict)
 - **CSS** : Tailwind CSS 3 + DaisyUI 4 (thème custom `mytheme`). Voir **Direction artistique** plus bas
@@ -122,6 +122,7 @@ ben-portfolio/
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── next.config.mjs               # Config Next.js (i18n, images remote patterns, webpack)
+├── eslint.config.mjs             # Config ESLint, au format plat (eslint-config-next)
 ├── next-i18next.config.js        # Config i18n (fr par défaut)
 ├── tailwind.config.ts            # Tailwind + DaisyUI config
 └── tsconfig.json                 # Path alias ~~ → racine, @ → src/
@@ -277,10 +278,10 @@ Deux autres règles portent son allure. **La page courante se signale par un fil
 ## Commandes
 
 ```bash
-yarn dev        # Serveur de dev sur http://localhost:3000
-yarn build      # Build de production
+yarn dev        # Serveur de dev sur http://localhost:3000 (webpack)
+yarn build      # Build de production (webpack), relit aussi les types
 yarn start      # Serveur de production
-yarn lint       # ESLint
+yarn lint       # ESLint 10, configuré dans eslint.config.mjs
 ```
 
 Node.js requis : **>=24.0.0**. Package manager : **yarn** (v3.6.4).
@@ -368,6 +369,7 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 ## Points d'attention pour les agents
 
 - **Pages Router uniquement** : ne pas migrer vers App Router sans décision explicite
+- **Next.js 16, lire la documentation livrée avec le paquet** : avant d'écrire du code qui touche au framework, lire le guide concerné dans `node_modules/next/dist/docs/`, qui correspond à la version installée, plutôt que de se fier à sa mémoire des API. `next dev` écrit à la racine un `AGENTS.md` qui le rappelle : il est réécrit à chaque démarrage, donc ignoré par git
 - **Pas de base de données** : tout le contenu est dans les JSON de `public/assets/data/`
 - **i18n obligatoire** : toute chaîne visible par l'utilisateur passe par `t('key')`
 - **Jamais de tiret en milieu de phrase** : ni cadratin (`—`), ni demi-cadratin (`–`), nulle part. Ni dans la copie du site, ni dans les titres, les périodes, les commentaires de code ou cette documentation. Utiliser une virgule, deux-points, une parenthèse, ou couper la phrase. Les ranges de dates s'écrivent « Septembre 2024 à janvier 2025 », les séparateurs de `meta.title` utilisent `·`. Les traits d'union à l'intérieur d'un mot (auto-entrepreneur, vice-président) restent bien sûr valides

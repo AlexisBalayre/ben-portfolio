@@ -50,6 +50,10 @@ const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
   }, []);
 
   useEffect(() => {
+    // Lecture de l'ancre après le montage, voulue : le rendu statique ne connaît
+    // pas l'ancre, la lire plus tôt ferait diverger l'hydratation. La règle
+    // arrive avec eslint-config-next 16 ; à reprendre avec useSyncExternalStore.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     syncFromHash();
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);

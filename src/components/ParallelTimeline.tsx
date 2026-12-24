@@ -146,6 +146,10 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
     const openedOnToday = useRef(false);
 
     useEffect(() => {
+        // Date posée après le montage, voulue : la lire au rendu ferait diverger
+        // l'hydratation de la page statique. La règle arrive avec
+        // eslint-config-next 16 ; à reprendre avec useSyncExternalStore.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setNow(new Date());
         const timer = window.setInterval(() => setNow(new Date()), TODAY_REFRESH_MS);
         return () => window.clearInterval(timer);

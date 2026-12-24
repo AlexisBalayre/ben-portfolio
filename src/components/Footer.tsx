@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
@@ -36,6 +36,11 @@ const elsewhere = [
 
 const BUILD_YEAR = new Date().getFullYear();
 
+// L'année n'a pas d'abonnement : elle se lit, c'est tout.
+const subscribeToNothing = () => () => {};
+const currentYear = () => new Date().getFullYear();
+const buildYear = () => BUILD_YEAR;
+
 const ColumnTitle = ({ children }: { children: React.ReactNode }) => (
     <p className="mb-3 text-sm font-semibold text-white">{children}</p>
 );
@@ -47,10 +52,10 @@ export const Footer = () => {
     const { t } = useTranslation('common');
     const { locale } = useRouter();
 
-    // L'année est figée au build par la génération statique : on la rafraîchit
-    // après le montage, sans divergence d'hydratation.
-    const [year, setYear] = useState(BUILD_YEAR);
-    useEffect(() => setYear(new Date().getFullYear()), []);
+    // L'année est figée au build par la génération statique : le serveur et
+    // l'hydratation lisent celle du build, puis le navigateur lit la sienne,
+    // sans divergence d'hydratation.
+    const year = useSyncExternalStore(subscribeToNothing, currentYear, buildYear);
 
     const cvFile = locale === 'en' ? 'CV_Benjamin_Balayre_EN.pdf' : 'CV_Benjamin_Balayre_FR.pdf';
 

@@ -39,6 +39,10 @@ next-env.d.ts
 # Claude Code
 .claude/
 
+# Ecrit et reecrit par `next dev` depuis Next.js 16 : un rappel, pour les
+# agents, de lire la documentation livree avec le paquet. CLAUDE.md le dit deja.
+/AGENTS.md
+
 # Le projet est en yarn (packageManager le declare) : un package-lock.json
 # decrit un arbre de dependances qui n'est pas celui qui part en production,
 # et fait mentir tout audit lance dessus.
