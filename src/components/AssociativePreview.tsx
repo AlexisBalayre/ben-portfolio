@@ -44,7 +44,7 @@ const AssociativePreview = ({ associations }: { associations: JourneyItem[] }) =
             ))}
           </ul>
 
-          <Link href="/associativeCareer" scroll={false} className={actionClasses('solid', 'light', 'md', 'mt-10')}>
+          <Link href="/associativeCareer" className={actionClasses('outline', 'light', 'md', 'mt-10')}>
             {t('home.associative_preview_button')}
           </Link>
         </div>

@@ -6,7 +6,7 @@ import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
-import heroImage from '~~/public/assets/images/portfolio/IL.jpg';
+import heroImage from '~~/public/assets/images/portfolio/Indonesie/image1.jpg';
 import iceland from '~~/public/assets/images/portfolio/Iceland/image1.jpg';
 import norway from '~~/public/assets/images/portfolio/Norway/image1.jpg';
 import japan from '~~/public/assets/images/portfolio/Japon/image1.jpg';

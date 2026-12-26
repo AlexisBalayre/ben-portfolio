@@ -1,8 +1,7 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment } from 'react';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
-import { GlobeAltIcon } from '@heroicons/react/24/outline';
+import { ChevronDownIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 
 interface ExchangeEntry {
     id: string;
@@ -35,9 +34,8 @@ const renderHtmlText = (text: string) => {
     ));
 };
 
-const TimelineItem = ({ item, translationPrefix }: TimelineItemProps) => {
+const TimelineItem = ({ item, index, translationPrefix }: TimelineItemProps) => {
     const { t } = useTranslation('common');
-    const [expanded, setExpanded] = useState(false);
     const exchanges = item.exchanges ?? [];
 
     return (
@@ -61,7 +59,7 @@ const TimelineItem = ({ item, translationPrefix }: TimelineItemProps) => {
                     <h3 className="text-base sm:text-xl font-bold text-base-content">
                         {t(`${translationPrefix}.${item.id}.title`)}
                     </h3>
-                    <span className="mt-1 text-sm text-base-content/65 sm:mt-0">
+                    <span className="mt-1 text-sm text-base-content/65 sm:mt-0 sm:shrink-0 sm:pl-4">
                         {t(`${translationPrefix}.${item.id}.period`)}
                     </span>
                 </div>
@@ -113,50 +111,35 @@ const TimelineItem = ({ item, translationPrefix }: TimelineItemProps) => {
                     </div>
                 )}
 
-                <AnimatePresence>
-                    {expanded && (
-                        <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="overflow-hidden"
+                {/* `details` et non un état React : le texte est dans la page servie,
+                    donc lu par les moteurs, et il s'ouvre même si le JavaScript ne
+                    tourne pas. La première étape, la plus récente, arrive ouverte :
+                    c'est celle qu'on vient lire. */}
+                <details open={index === 0} className="disclosure group">
+                    <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center text-sm font-semibold text-primary transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+                        <span className="group-open:hidden">{t('timeline.read_more')}</span>
+                        <span className="hidden group-open:inline">{t('timeline.show_less')}</span>
+                        <span className="sr-only"> : {t(`${translationPrefix}.${item.id}.title`)}</span>
+                        <ChevronDownIcon
+                            className="ml-1 h-4 w-4 transition-transform duration-300 group-open:rotate-180"
+                            aria-hidden="true"
+                        />
+                    </summary>
+                    <div className="mt-2 rounded-xl border-l-[3px] border-primary bg-base-200 p-4 text-sm leading-relaxed text-base-content/70">
+                        {renderHtmlText(t(`${translationPrefix}.${item.id}.description`))}
+                    </div>
+                    {exchanges.map((exchange) => (
+                        <div
+                            key={exchange.id}
+                            className="mt-4 rounded-xl border-l-[3px] border-accent bg-base-200 p-4 text-sm leading-relaxed text-base-content/70"
                         >
-                            <div className="mb-4 rounded-xl border-l-[3px] border-primary bg-base-200 p-4 text-sm leading-relaxed text-base-content/70">
-                                {renderHtmlText(t(`${translationPrefix}.${item.id}.description`))}
-                            </div>
-                            {exchanges.map((exchange) => (
-                                <div
-                                    key={exchange.id}
-                                    className="mb-4 rounded-xl border-l-[3px] border-accent bg-base-200 p-4 text-sm leading-relaxed text-base-content/70"
-                                >
-                                    <p className="mb-1 font-semibold text-base-content">
-                                        {t(`${translationPrefix}.${exchange.id}.title`)}
-                                    </p>
-                                    {renderHtmlText(t(`${translationPrefix}.${exchange.id}.description`))}
-                                </div>
-                            ))}
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
-                <button
-                    onClick={() => setExpanded(!expanded)}
-                    aria-expanded={expanded}
-                    aria-label={expanded ? t('timeline.show_less') : t('timeline.read_more')}
-                    className="inline-flex min-h-[44px] items-center text-sm font-semibold text-primary transition-colors hover:text-accent"
-                >
-                    {expanded ? t('timeline.show_less') : t('timeline.read_more')}
-                    <svg
-                        className={`w-4 h-4 ml-1 transform transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        aria-hidden="true"
-                    >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                </button>
+                            <p className="mb-1 font-semibold text-base-content">
+                                {t(`${translationPrefix}.${exchange.id}.title`)}
+                            </p>
+                            {renderHtmlText(t(`${translationPrefix}.${exchange.id}.description`))}
+                        </div>
+                    ))}
+                </details>
             </div>
         </li>
     );

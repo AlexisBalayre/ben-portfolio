@@ -27,18 +27,18 @@ C'est la phrase contre laquelle se juge tout le reste (pages, titres, boutons) :
 
 | Page | Ce qu'elle doit faire | Action attendue |
 |---|---|---|
-| `/` | situer Benjamin en quelques secondes : poste, parcours, projets | télécharger le CV, ou écrire (pied de page) |
+| `/` | situer Benjamin en quelques secondes : poste, parcours, projets | télécharger le CV, ou écrire (liens « M'écrire » et LinkedIn sous les boutons, puis pied de page) |
 | `/projets` | montrer ce qu'il construit à côté de son poste | ouvrir un projet en ligne |
 | `/benevolence` | dire ce qu'est Benevolence, sans recopier ses sites | partir vers le studio ou la galerie |
 | `/associativeCareer` | raconter l'engagement étudiant, en second plan | revenir au parcours ou au CV |
 | `/mentions-legales` | tenir les obligations | aucune |
 | 404 | ne pas perdre le visiteur | revenir à l'accueil ou au CV |
 
-Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien mail dans le pied de page, présent partout : **le site n'a aucun formulaire**.
+Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien mail, sous les boutons de l'accueil et dans le pied de page, présent partout : **le site n'a aucun formulaire**. L'ancre `#contact` est posée sur la colonne « Me contacter », pas sur le pied de page entier : sur téléphone cette colonne vient en dernier, et le lien s'arrêtait avant l'adresse.
 
 ### Contenu, adresse, audience
 
-- **Contenu** : les textes vivent dans `public/locales/{fr,en}/common.json`, la structure dans `public/assets/data/*.json`, les photos dans `public/assets/images/`, les CV dans `public/assets/documents/`. La pile d'un projet se relève dans son `hub.yaml`, jamais de mémoire.
+- **Contenu** : les textes vivent dans `public/locales/{fr,en}/common.json`, la structure dans `public/assets/data/*.json`, les photos dans `public/assets/images/`, les CV dans `public/assets/documents/`. **Les CV et les images de partage se refont, ils ne se retouchent pas** : leur source est dans `sources/`, voir **CV et images de partage** plus bas. La pile d'un projet se relève dans son `hub.yaml`, jamais de mémoire.
 - **Adresse canonique** : `https://benjamin.balayre.com`, sans `www` (le sous-domaine n'existe pas). Cloudflare redirige `http` vers `https` en 301 et pose HSTS.
 - **Audience : aucune mesure, par choix.** Pas d'outil d'audience, donc ni cookie, ni bandeau, ni traceur : les mentions légales le disent. En poser un (Vercel Web Analytics, sans cookie) se décide avec Benjamin, et change les mentions légales dans le même commit.
 
@@ -61,10 +61,11 @@ Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien ma
 - **Langage** : TypeScript (strict)
 - **CSS** : Tailwind CSS 4 + DaisyUI 5 (thème custom `mytheme`), par le greffon PostCSS `@tailwindcss/postcss`. Plus de `tailwind.config.ts` : les dossiers lus, le thème et la palette se déclarent en tête de `src/styles/globals.css`. Voir **Direction artistique** plus bas
 - **i18n** : next-i18next + react-i18next (FR par défaut, EN secondaire)
-- **Animations** : Framer Motion
-- **Icons** : Heroicons + FontAwesome
+- **Animations** : Framer Motion pour le titre des pages intérieures, le menu et le fondu d'entrée ; du CSS pour le reste
+- **Icons** : Heroicons, et les logos de `public/assets/svg/`
+- **Navigateurs suivis** : `browserslist` dans `package.json`, à partir de Chrome et Edge 99, Firefox 97 et Safari 15.4. En dessous, les couches CSS (`@layer`) n'existent pas et la feuille de Tailwind 4 ne s'applique pas : descendre plus bas ne servirait à rien. `globals.css` répète les bleus et les surfaces dans `@theme` pour que ces navigateurs, sans `color-mix()`, gardent les gris transparents
 - **Police** : Plus Jakarta Sans **auto-hébergée** via `next/font/local` (fichier variable latin dans `src/fonts/`). Ne pas repasser sur `next/font/google` : le build redeviendrait dépendant du réseau
-- **Deploy** : Vercel (production), branche `main`
+- **Deploy** : Vercel (production), branche `main`. Yarn est versionné (`.yarn/releases/`, lu par `yarnPath`) : sans lui, Vercel ignorait `packageManager`, prenait Yarn 1 et servait d'autres versions que celles du lockfile
 
 ---
 
@@ -91,7 +92,7 @@ ben-portfolio/
 │   │   ├── Header.tsx            # Header fixe (hauteur = --header-h) + burger mobile
 │   │   ├── Footer.tsx            # Footer encre : identité, navigation, contact, réseaux
 │   │   ├── JourneyDetail.tsx     # Onglets Formation / Expérience au-dessus de Timeline
-│   │   ├── Timeline.tsx          # Timeline verticale, imbrique les échanges
+│   │   ├── Timeline.tsx          # Timeline verticale en `details`, imbrique les échanges
 │   │   ├── ParallelTimeline.tsx  # Frise Gantt formation / expérience + repère « aujourd'hui »
 │   │   ├── ProjectCards.tsx      # Les projets menés en indépendant, en liste éditoriale
 │   │   ├── AssociativePreview.tsx# Aperçu du parcours associatif sur l'accueil
@@ -121,6 +122,11 @@ ben-portfolio/
 │   ├── favicon.ico
 │   ├── robots.txt
 │   └── sitemap.xml
+├── sources/                      # Ce dont sortent les CV et les images de partage
+│   ├── cv-fr.html, cv-en.html    # Le texte des deux CV
+│   ├── cv.css                    # Leur mise en page commune
+│   ├── og.html                   # L'image de partage, dans les deux langues
+│   └── generer.sh                # Refait les deux PDF et les deux images
 ├── next.config.mjs               # Config Next.js (i18n, images remote patterns, webpack)
 ├── eslint.config.mjs             # Config ESLint, au format plat (eslint-config-next)
 ├── next-i18next.config.js        # Config i18n (fr par défaut)
@@ -254,7 +260,7 @@ import { Section, SectionHeading, PageHero, actionClasses } from '~~/src/compone
 
 | Primitive | Rôle |
 |---|---|
-| `<Section>` | surface (`tone`), rythme vertical (`size`), container, `scroll-mt` sous le header. `contained={false}` pour un contenu pleine largeur ; `reveal` (désactivé par défaut) pour une apparition au défilement |
+| `<Section>` | surface (`tone`), rythme vertical (`size`), container. `contained={false}` pour un contenu pleine largeur ; `reveal` (désactivé par défaut) pour une apparition au défilement |
 | `<Container>` | colonne `max-w-5xl px-5 sm:px-8`, même gouttière partout |
 | `<SectionHeading>` | titre + chapô, décliné clair/`ink` via `tone` |
 | `<PageHero>` | héros de page intérieure : photo plein cadre, voile encre plus dense en bas, titre en bas à gauche animé mot à mot |
@@ -267,7 +273,7 @@ import { Section, SectionHeading, PageHero, actionClasses } from '~~/src/compone
 
 ### Header
 
-Sa hauteur est la variable CSS `--header-h` (`3.5rem`), lue par `scroll-padding-top` sur `html` et par le `scroll-mt` des sections. Changer la hauteur du header = changer cette seule variable.
+Sa hauteur est la variable CSS `--header-h` (`3.5rem`), lue par `scroll-padding-top` sur `html`, qui arrête toutes les ancres sous le header. Changer la hauteur du header = changer cette seule variable. Ne pas ajouter de `scroll-mt` à une section : les deux marges s'additionnent, et l'ancre s'arrêtait deux fois trop bas.
 
 **Il occupe toute la largeur de l'écran**, sans colonne centrale : l'identité se cale à gauche, la nav au centre, langue et CV à droite, avec une gouttière qui s'ouvre à `lg`. Les deux groupes latéraux partagent `flex-1`, ce qui centre la nav sur l'écran et non sur la place qui reste. Le métier sous le nom ne s'affiche qu'à partir de `xl`, la seule largeur où il tient en entier : mieux vaut pas de surtitre qu'un surtitre coupé au milieu d'un mot. Le groupe de droite ne prend `flex-1` qu'à `lg`, là où il y a une nav à centrer ; en dessous il ne prend que sa place et laisse tout le reste à l'identité. C'est le seul élément du site en pleine largeur, le corps des pages garde sa colonne `max-w-5xl`.
 
@@ -284,7 +290,7 @@ yarn start      # Serveur de production
 yarn lint       # ESLint 10, configuré dans eslint.config.mjs
 ```
 
-Node.js requis : **>=24.0.0**. Package manager : **yarn** (v3.6.4).
+Node.js requis : **24.x**, la version que Vercel lit dans `engines` (sans borne haute, il passerait seul à la suivante). Package manager : **yarn** (v3.6.4).
 
 ---
 
@@ -303,7 +309,7 @@ Node.js requis : **>=24.0.0**. Package manager : **yarn** (v3.6.4).
 
 ## Pages et navigation
 
-Chaque page suit la même partition : héros → chapitres → footer. Les chapitres ne portent plus de numéro depuis la refonte du 05/12/2026 : `SectionHeading` ne rend qu'un titre et son chapô, et `AssoChapter` ne rend pas le champ `index` que `associativeCareer.tsx` lui passe encore.
+Chaque page suit la même partition : héros → chapitres → footer. Les chapitres ne portent plus de numéro depuis la refonte du 05/12/2026 : `SectionHeading` ne rend qu'un titre et son chapô.
 
 | Route | Chapitres | Ancres |
 |---|---|---|
@@ -313,6 +319,8 @@ Chaque page suit la même partition : héros → chapitres → footer. Les chapi
 | `/associativeCareer` | héros → sommaire → ISEP Live → Vizion BDE → ISEP Drone | `#engagements`, `#iseplive`, `#vizion`, `#isepdrone` |
 
 Le chapitre **Parcours** de l'accueil enchaîne la frise (vue d'ensemble) puis `JourneyDetail`, deux onglets qui posent Expérience et Formation au même endroit. **L'onglet Expérience s'ouvre par défaut** : c'est ce qu'un recruteur ou un client vient lire (audit UX du 05/12/2026). Les ancres historiques `#education` et `#experience` restent valides : elles sélectionnent l'onglet correspondant.
+
+**Tout le texte du parcours est dans la page servie.** Les deux panneaux d'onglets y sont, l'inactif seulement masqué (`hidden`), et chaque étape de `Timeline` est un `details` : la première, donc le poste actuel, arrive ouverte. Ne pas revenir à un rendu conditionné par un état React ni à une apparition depuis `opacity: 0` : l'expérience n'était alors lisible ni sans JavaScript, ni par la plupart des robots d'IA (audits du 26/12/2026). Au clavier, les onglets se parcourent aux flèches.
 
 Le chapitre **Mes projets** présente l'activité indépendante : les projets menés à côté (refonte **Seed4Soft**, produit web **ReLive**, boutique **Benevolence**). Chaque rangée porte son propre lien sortant, et le chapitre finit sur une seule porte, « Voir les projets en détail », vers `/projets`. La photo et la vidéo n'y figurent pas : c'est un métier exercé, pas un projet en construction, il vit dans la voie **Expérience** de la frise et sur la page `/benevolence`.
 
@@ -325,6 +333,8 @@ La page `/benevolence` présente **Benevolence**, le nom de photographe de Benja
 Le chapitre **Vie associative** nomme les trois engagements et renvoie à leur page. Chaque chapitre de l'accueil se termine ainsi sur une seule porte de sortie.
 
 La frise est **dynamique** : l'axe va toujours jusqu'à aujourd'hui, le repère « Aujourd'hui » tombe sur le jour (pas seulement le mois) et affiche la date, et il se recale toutes les heures sur un onglet resté ouvert. Avant l'hydratation, la date du jour est remplacée par le mois le plus récent attesté par la donnée (`latestKnownMonth`), pour que serveur et client dessinent la même frise. Sur mobile, les noms de voies (Formation, Expérience pro, Projets, Associatif) sont collés au bord gauche (`sticky left-0`) et restent lisibles quand on fait glisser la frise.
+
+**Le détail d'une étape s'ouvre sous sa voie**, à la largeur visible de la frise (`viewWidth`), et la page défile juste assez pour le montrer : posé sous toute la frise, il tombait hors de l'écran et le clic semblait sans effet. La voie Associatif porte ses années à côté de son nom, parce que sur téléphone la frise s'ouvre sur 2026, où cette voie est vide.
 
 Dans la frise, la voie **Associatif** ne dessine pas une barre continue par association mais **un segment par année scolaire**, coupé à chaque rentrée de septembre, portant le rôle tenu cette année-là. Les segments d'un même engagement restent groupés sur une ligne : c'est le rôle de `packGroupedLanes`, distinct de `packLanes` utilisé par les autres voies.
 
@@ -346,11 +356,15 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 
 **Toutes les URL passent par `urlOf(page, locale)`**, une seule fonction en tête de `MetaHeader`. Le français vit à la racine, l'anglais sous `/en`. Canonical, alternates et `og:url` en sortent tous : c'est ce qui empêche qu'ils se contredisent, comme c'était le cas quand le canonical ignorait la locale et déclarait chaque page anglaise duplicata de sa version française. Chaque page cite **toutes** les locales, la sienne comprise, plus un `x-default` sur le français : sans réciprocité, Google ignore l'annotation. Les URL du sitemap doivent rester identiques au caractère près à celles-ci.
 
-**Le JSON-LD est un `@graph` unique** : une fiche `Person` (`#person`), un `WebSite` (`#website`), puis la page courante en `ProfilePage` sur l'accueil ou `WebPage` ailleurs, avec un `BreadcrumbList`. Les nœuds se référencent par `@id` plutôt que de se recopier. `sameAs` liste toutes les présences en ligne (réseaux, prestation, boutique) : c'est ce qui rattache le tout à une seule identité, pour les moteurs classiques comme génératifs.
+**Le JSON-LD est un `@graph` unique** : une fiche `Person` (`#person`), un `WebSite` (`#website`), puis la page courante en `ProfilePage` sur l'accueil ou `WebPage` ailleurs, avec un `BreadcrumbList`. Les nœuds se référencent par `@id` plutôt que de se recopier. `sameAs` ne liste que des pages qui parlent de la personne (réseaux, pages « à propos » du studio et de la boutique) : c'est ce qui rattache le tout à une seule identité, pour les moteurs classiques comme génératifs. Les accueils du studio et de la boutique n'y vont pas, ils décrivent des entreprises : `worksFor` et `founder` les relient. L'accueil porte `mainEntity` vers la personne, que Google exige sur une `ProfilePage`, et `/projets` la liste de ses projets, lue dans `sideProjects`.
 
-**L'image de partage** est `public/assets/images/og.jpg`, en 1200 x 630, le format qu'attend `summary_large_image`. Ne pas y remettre une photo carrée : elle serait recadrée n'importe comment.
+**Les images de partage** sont `public/assets/images/og.jpg` (français) et `og-en.jpg` (anglais), en 1200 x 630, le format qu'attend `summary_large_image`. Elles portent le poste écrit en toutes lettres : quand il change, elles se refont. Ne pas y remettre une photo carrée : elle serait recadrée n'importe comment.
 
-`public/sitemap.xml` porte un `lastmod` par page, à remettre à jour quand le contenu change. Ses URL doivent rester identiques au caractère près à celles que `urlOf` produit, trailing slash compris.
+### CV et images de partage
+
+`sources/generer.sh` refait d'un coup les deux CV (PDF d'une page) et les deux images de partage, avec Google Chrome. Le texte se modifie dans `sources/cv-fr.html` et `sources/cv-en.html`, toujours les deux ensemble, puis le résultat se relit à l'œil. Un fait du parcours qui change se change à quatre endroits : les locales, `llms.txt`, les deux CV, et l'image de partage si c'est le poste.
+
+`public/sitemap.xml` porte une entrée par adresse, donc deux par page (français et anglais), chacune avec son `lastmod`, à remettre à jour quand le contenu change. Ses URL doivent rester identiques au caractère près à celles que `urlOf` produit, trailing slash compris.
 
 ### Moteurs génératifs
 
@@ -360,7 +374,9 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 
 **Le titre des pages intérieures ne doit être écrit qu'une fois.** `PageHero` l'anime mot à mot, avec de **vrais espaces** entre les mots. Ne pas revenir à des marges CSS et à une doublure `sr-only` : les moteurs qui n'exécutent pas de JavaScript, dont la plupart des robots d'IA, lisaient alors le titre en double et collé (« ParcoursAssociatif »).
 
-**Le premier écran ne s'anime pas à l'arrivée.** `AnimatePresence` porte `initial={false}` dans `_app.tsx`, et le héros de l'accueil aussi : sans cela, framer-motion sert la page à `opacity:0` et elle reste blanche jusqu'à la fin du JavaScript (audit UX du 05/12/2026). Les transitions entre pages et les apparitions au défilement restent.
+**Le premier écran ne s'anime pas à l'arrivée.** Le fondu de `_app.tsx` ne joue qu'après un premier changement de page (`hasNavigated`) : sans cela, framer-motion sert la page à `opacity:0` et elle reste blanche jusqu'à la fin du JavaScript (audit UX du 05/12/2026).
+
+**Pas d'animation de sortie entre deux pages, et pas de `scroll={false}` sur les liens de page.** Un `AnimatePresence` en `mode="wait"` gardait l'ancienne page à l'écran pendant que Next cherchait l'ancre ou la position à rétablir : un lien vers `/projets#relive` arrivait en haut, et le retour arrière aussi. La nouvelle page se monte maintenant tout de suite, Next trouve l'ancre et le navigateur rétablit la position. L'option `experimental.scrollRestoration` a été essayée et écartée : elle casse le retour après un clic sur « Contact ». Le sélecteur de langue garde `scroll={false}`, pour rester au même endroit de la page.
 
 **Un clic dont la cible a quitté le document n'est pas un clic extérieur.** `useOutsideClick` l'ignore : le bouton du menu mobile remplace son icône pendant le clic, et le menu se refermait aussitôt ouvert. L'en-tête est en `z-40`, au-dessus des étiquettes collées de la frise (`z-30`).
 

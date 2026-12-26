@@ -60,7 +60,7 @@ export const Footer = () => {
     const cvFile = locale === 'en' ? 'CV_Benjamin_Balayre_EN.pdf' : 'CV_Benjamin_Balayre_FR.pdf';
 
     return (
-        <footer className="bg-secondary text-white/75" id="contact">
+        <footer className="bg-secondary text-white/75">
 
             <div className="py-12 sm:py-16">
               <Container>
@@ -89,7 +89,7 @@ export const Footer = () => {
                         <ul className="flex flex-col">
                             {pages.map(({ href, label }) => (
                                 <li key={href}>
-                                    <Link href={href} scroll={false} className={linkClass}>
+                                    <Link href={href} className={linkClass}>
                                         {t(label)}
                                     </Link>
                                 </li>
@@ -110,14 +110,15 @@ export const Footer = () => {
                         </div>
                     </nav>
 
-                    {/* Contact */}
-                    <div>
+                    {/* Contact. L'ancre est posée ici et non sur le pied de page
+                        entier : sur téléphone, cette colonne vient en dernier, et
+                        « Contact » s'arrêtait avant l'adresse mail. */}
+                    <div id="contact">
                         <ColumnTitle>{t('footer.contact_title')}</ColumnTitle>
                         <address className="flex flex-col not-italic">
                             <a
                                 href="mailto:benjamin@balayre.com"
                                 className={`${linkClass} gap-2`}
-                                aria-label={t('footer.email_aria')}
                             >
                                 <EnvelopeIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 benjamin@balayre.com
@@ -125,7 +126,6 @@ export const Footer = () => {
                             <a
                                 href="tel:+33782347644"
                                 className={`${linkClass} gap-2`}
-                                aria-label={t('footer.phone_aria')}
                             >
                                 <PhoneIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 07 82 34 76 44

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { NextPage } from 'next/types';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
-import { ArrowDownTrayIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon, ArrowRightIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 import portrait from '~~/public/assets/images/pp.jpg';
 import AssociativePreview from '~~/src/components/AssociativePreview';
@@ -14,6 +14,9 @@ import ParallelTimeline from '~~/src/components/ParallelTimeline';
 import ProjectCards from '~~/src/components/ProjectCards';
 import { Container, Section, SectionHeading, actionClasses } from '~~/src/components/ui';
 import { associations, education, experiences, sideProjects, timelineExperiences } from '~~/src/data/journey';
+
+const linkClass =
+  'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors duration-200 hover:decoration-primary';
 
 const Home: NextPage = () => {
   const { t } = useTranslation('common');
@@ -51,6 +54,22 @@ const Home: NextPage = () => {
                 </a>
                 <a href="#parcours" className={actionClasses('outline')}>
                   {t('home.hero_cta_journey')}
+                </a>
+              </div>
+
+              {/* Écrire et vérifier le profil, sans descendre au pied de page. */}
+              <div className="mt-4 flex flex-wrap gap-x-6">
+                <a href="mailto:benjamin@balayre.com" className={linkClass}>
+                  {t('home.write_me')}
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/Benjamin-balayre"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  LinkedIn
+                  <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>

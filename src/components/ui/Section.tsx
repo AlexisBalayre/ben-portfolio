@@ -43,7 +43,9 @@ interface SectionProps {
 /**
  * Enveloppe de section : surface, rythme vertical, largeur de colonne et
  * apparition au scroll. Toutes les sections du site passent par ici, ce qui
- * garantit qu'aucune ne dérive sur son fond ou ses marges.
+ * garantit qu'aucune ne dérive sur son fond ou ses marges. L'arrêt des ancres
+ * sous le header vient de `scroll-padding-top` (globals.css), et de lui seul :
+ * un `scroll-mt` ici s'y ajouterait.
  */
 export const Section = ({
   children,
@@ -59,7 +61,7 @@ export const Section = ({
   return (
     <section
       id={id}
-      className={`w-full scroll-mt-[calc(var(--header-h)+1.5rem)] ${TONE[tone]} ${SIZE[size]} ${className}`}
+      className={`w-full ${TONE[tone]} ${SIZE[size]} ${className}`}
     >
       {reveal ? (
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={VIEWPORT}>

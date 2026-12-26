@@ -23,7 +23,7 @@ langues.
   photographe, qui porte deux activités. Benevolence Studio, créé en 2024
   après cinq ans de pratique : le reportage de mariage, et la photo et la
   vidéo des entreprises et des institutions. Benevolence Gallery : des
-  tirages d'art en édition limitée tirés de ses voyages. Version anglaise :
+  tirages d'art tirés de ses voyages, imprimés à la commande. Version anglaise :
   https://benjamin.balayre.com/en/benevolence
 - [Parcours associatif](https://benjamin.balayre.com/associativeCareer): les
   trois engagements associatifs menés à l'ISEP, ISEP Live (média étudiant),
@@ -31,6 +31,21 @@ langues.
   anglaise : https://benjamin.balayre.com/en/associativeCareer
 - [CV en PDF, français](https://benjamin.balayre.com/assets/documents/CV_Benjamin_Balayre_FR.pdf)
 - [CV en PDF, anglais](https://benjamin.balayre.com/assets/documents/CV_Benjamin_Balayre_EN.pdf)
+
+## Parcours
+
+- Depuis septembre 2026 : consultant Strategy & Transformation chez Capgemini
+  Invent, en CDI, au sein de frog. Transformations data et IA des grands comptes.
+- Janvier à juin 2026 : consultant stagiaire chez Capgemini Invent (Frog
+  Customer Data & Tech).
+- Septembre 2024 à janvier 2025 : data analyst stagiaire chez Sidetrade, équipe
+  Datalake Ingest, tableaux de bord Power BI.
+- Depuis 2024 : photographe et vidéaste indépendant, Benevolence Studio.
+- 2021 à 2026 : ISEP, école d'ingénieurs du numérique à Paris, spécialité
+  business intelligence. Deux semestres d'échange : Inha University en Corée du
+  Sud (février à juin 2023) et OsloMet en Norvège (août à décembre 2025).
+
+Contact : benjamin@balayre.com
 
 ## Projets menés en indépendant
 
@@ -42,9 +57,10 @@ langues.
   se prend en photo, et retrouve les clichés où il apparaît. Reconnaissance
   faciale, index vectoriel, API Python, espace photographe : conçu et
   développé de bout en bout. Depuis mars 2026.
-- [Benevolence Gallery](https://benevolence.fr): boutique de tirages d'art en édition
-  limitée, sur toile, aluminium, acrylique ou papier, tirés de ses propres
-  photographies de voyage. Depuis janvier 2026.
+- [Benevolence Gallery](https://benevolence.fr): boutique de tirages d'art tirés
+  de ses propres photographies de voyage, imprimés à la commande sur toile,
+  aluminium, acrylique ou papier. Édition ouverte, ni numérotée ni limitée.
+  Depuis janvier 2026.
 
 ## Autres sites
 

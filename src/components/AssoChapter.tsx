@@ -28,7 +28,8 @@ const SHAPE: Record<MediaShape, string> = {
 export interface AssoMedia {
   /** Import statique : dimensions, URL hachée et flou de chargement viennent du build. */
   src: StaticImageData;
-  alt: string;
+  /** Clé de traduction. Absente pour un logo : le titre du chapitre le nomme déjà. */
+  altKey?: string;
   shape: MediaShape;
 }
 
@@ -46,7 +47,6 @@ export interface AssoBlock {
 
 export interface AssoChapterProps {
   id: string;
-  index: string;
   tone: Tone;
   titleKey: string;
   eyebrowKey: string;
@@ -57,13 +57,15 @@ export interface AssoChapterProps {
 
 const LOGOS = { instagram: InstagramLogo, youtube: YouTubeLogo };
 
-const Media = ({ media }: { media: AssoMedia[] }) => (
+const Media = ({ media }: { media: AssoMedia[] }) => {
+  const { t } = useTranslation('common');
+  return (
   <div className={media.length > 1 ? 'grid gap-4 sm:grid-cols-2 md:grid-cols-1' : ''}>
     {media.map((m) => (
       <div key={m.src.src} className={`relative overflow-hidden ${SHAPE[m.shape]}`}>
         <Image
           src={m.src}
-          alt={m.alt}
+          alt={m.altKey ? t(m.altKey) : ''}
           fill
           sizes="(max-width: 768px) 80vw, 40vw"
           // Le flou n'a de sens que sur une photo : sur un logo détouré, il salit le fond.
@@ -73,7 +75,8 @@ const Media = ({ media }: { media: AssoMedia[] }) => (
       </div>
     ))}
   </div>
-);
+  );
+};
 
 const Roles = ({ roles }: { roles: AssoRole[] }) => {
   const { t } = useTranslation('common');
@@ -137,7 +140,7 @@ const AssoChapter = ({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${name} sur ${kind === 'instagram' ? 'Instagram' : 'YouTube'}`}
+              aria-label={t('associative.on_network', { name, network: kind === 'instagram' ? 'Instagram' : 'YouTube' })}
               className="grid h-11 w-11 place-items-center text-base-content/60 transition-colors duration-200 hover:text-primary"
             >
               <Logo className="h-5 w-5" />

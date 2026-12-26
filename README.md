@@ -1,4 +1,4 @@
-# Portfolio — Benjamin Balayre
+# Portfolio · Benjamin Balayre
 
 Site CV/portfolio personnel bilingue (FR/EN) de Benjamin Balayre, déployé sur Vercel.
 
@@ -14,7 +14,7 @@ yarn build    # Build de production
 yarn lint     # ESLint
 ```
 
-Node.js >= 24 requis.
+Node.js 24 requis.
 
 ## Documentation
 

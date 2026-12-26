@@ -101,7 +101,7 @@ export const HeaderMenuLinks = ({
           <li key={key} className="relative">
             {/* De vrais liens : la page s'ouvre dans un nouvel onglet, son
                 adresse se copie, et la page courante est annoncée. « Contact »
-                vise le pied de page, présent sur toutes les pages. */}
+                vise les coordonnées du pied de page, présent partout. */}
             {section === 'contact' ? (
               <a href="#contact" onClick={onSelect} className={classes}>
                 {body}
@@ -109,7 +109,6 @@ export const HeaderMenuLinks = ({
             ) : (
               <Link
                 href={`/${section}`}
-                scroll={false}
                 onClick={onSelect}
                 aria-current={isActive ? 'page' : undefined}
                 className={classes}
@@ -217,7 +216,6 @@ export const Header = () => {
           {/* Logo */}
           <Link
             href="/"
-            scroll={false}
             className="flex min-h-[44px] min-w-0 flex-col justify-center leading-none transition-opacity hover:opacity-80"
           >
             <span className="truncate text-xs font-bold tracking-tight sm:text-sm">Benjamin Balayre</span>

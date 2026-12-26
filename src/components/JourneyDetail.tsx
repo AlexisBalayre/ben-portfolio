@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'next-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { AcademicCapIcon, BriefcaseIcon } from '@heroicons/react/24/outline';
 
 import Timeline, { TimelineEntry } from '~~/src/components/Timeline';
-import { EASE } from '~~/src/components/ui';
 
 type TrackId = 'education' | 'experience';
 
@@ -21,6 +20,9 @@ interface JourneyDetailProps {
 const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
   const { t } = useTranslation('common');
   const [track, setTrack] = useState<TrackId>('experience');
+  // Le panneau n'apparaît en fondu qu'après un choix, jamais à l'arrivée.
+  const [hasSwitched, setHasSwitched] = useState(false);
+  const tabRefs = useRef<Partial<Record<TrackId, HTMLButtonElement | null>>>({});
 
   // L'expérience d'abord : c'est ce qu'un recruteur ou un client vient lire.
   const tracks = [
@@ -59,7 +61,28 @@ const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, [syncFromHash]);
 
-  const active = tracks.find((x) => x.id === track) ?? tracks[0];
+  const select = (id: TrackId) => {
+    if (id === track) return;
+    setTrack(id);
+    setHasSwitched(true);
+  };
+
+  // Un groupe d'onglets se parcourt aux flèches : la touche Tab n'y fait qu'un
+  // arrêt, sur l'onglet ouvert.
+  const onTabKeyDown = (event: React.KeyboardEvent) => {
+    const last = tracks.length - 1;
+    const current = tracks.findIndex((x) => x.id === track);
+    const target = {
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    select(tracks[target].id);
+    tabRefs.current[tracks[target].id]?.focus();
+  };
 
   return (
     <div className="mt-14">
@@ -73,11 +96,17 @@ const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
           return (
             <button
               key={id}
+              ref={(node) => {
+                tabRefs.current[id] = node;
+              }}
+              type="button"
               role="tab"
               id={`journey-tab-${id}`}
               aria-selected={isActive}
-              aria-controls="journey-panel"
-              onClick={() => setTrack(id)}
+              aria-controls={`journey-panel-${id}`}
+              tabIndex={isActive ? 0 : -1}
+              onClick={() => select(id)}
+              onKeyDown={onTabKeyDown}
               className={`relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-200 sm:px-5 ${
                 isActive ? 'text-white' : 'text-base-content/70 hover:text-base-content'
               }`}
@@ -97,26 +126,25 @@ const JourneyDetail = ({ education, experiences }: JourneyDetailProps) => {
         })}
       </div>
 
-      {/* Cibles des ancres historiques, décalées sous le header fixe. */}
-      <span id="education" className="block scroll-mt-[calc(var(--header-h)+6rem)]" />
-      <span id="experience" className="block scroll-mt-[calc(var(--header-h)+6rem)]" />
+      {/* Cibles des ancres historiques : la marge laisse voir les onglets. */}
+      <span id="education" className="block scroll-mt-20" />
+      <span id="experience" className="block scroll-mt-20" />
 
-      <div id="journey-panel" role="tabpanel" aria-labelledby={`journey-tab-${track}`}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={track}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: EASE }}
-          >
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-base-content/65">
-              {active.lead}
-            </p>
-            <Timeline items={active.items} translationPrefix={active.prefix} />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+      {/* Les deux panneaux sont dans la page servie, l'inactif seulement masqué :
+          un moteur qui ne clique pas lit aussi la formation. */}
+      {tracks.map(({ id, lead, items, prefix }) => (
+        <div
+          key={id}
+          id={`journey-panel-${id}`}
+          role="tabpanel"
+          aria-labelledby={`journey-tab-${id}`}
+          hidden={id !== track}
+          className={hasSwitched ? 'animate-fade-in-down' : undefined}
+        >
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-base-content/65">{lead}</p>
+          <Timeline items={items} translationPrefix={prefix} />
+        </div>
+      ))}
     </div>
   );
 };

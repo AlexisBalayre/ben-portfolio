@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'next-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
 
 /** Préfixe de traduction : les libellés viennent toujours des locales. */
 type Prefix = 'formation' | 'experiences' | 'associative';
@@ -143,6 +142,10 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
     // Le débordement est mesuré, pas déduit d'un point de rupture : la frise est
     // plus large que la colonne de texte et défile encore sur bien des écrans.
     const [overflows, setOverflows] = useState(false);
+    // Largeur visible de la frise : le détail d'une étape s'y tient entier, même
+    // quand la frise, plus large, défile dessous.
+    const [viewWidth, setViewWidth] = useState<number>();
+    const detailRef = useRef<HTMLDivElement>(null);
     const openedOnToday = useRef(false);
 
     useEffect(() => {
@@ -158,7 +161,10 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
     useEffect(() => {
         const scroller = scrollerRef.current;
         if (!scroller) return;
-        const measure = () => setOverflows(scroller.scrollWidth > scroller.clientWidth + 1);
+        const measure = () => {
+            setOverflows(scroller.scrollWidth > scroller.clientWidth + 1);
+            setViewWidth(scroller.clientWidth);
+        };
         measure();
         const observer = new ResizeObserver(measure);
         observer.observe(scroller);
@@ -313,6 +319,45 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
         scroller.scrollLeft = Math.max(0, Math.min(target, scroller.scrollWidth - scroller.clientWidth));
     }, [overflows, todayLeft]);
 
+    // Le détail s'ouvre sous la voie cliquée. S'il dépasse du bas de l'écran, la
+    // page descend juste assez pour le montrer : un clic a toujours un effet visible.
+    useEffect(() => {
+        if (selected) detailRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }, [selected]);
+
+    const renderDetail = (bar: Bar) => (
+        <div
+            key={bar.key}
+            ref={detailRef}
+            style={{ width: viewWidth }}
+            className="animate-fade-in-down sticky left-0 z-30 mt-3 scroll-mb-6 rounded-lg border border-base-300 bg-base-100 p-4"
+        >
+            <p className="mb-1 text-xs text-base-content/70">{t(`journey.nature.${bar.nature}`)}</p>
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm font-bold text-base-content">
+                    {bar.flag && (
+                        <span className="mr-1.5" aria-hidden="true">{bar.flag}</span>
+                    )}
+                    {t(`${bar.prefix}.${bar.id}.title`)}
+                </p>
+                <span className="text-xs font-semibold text-primary">
+                    {bar.role
+                        ? t('journey.year_range', {
+                              from: Math.floor(bar.start / 12),
+                              to: Math.floor((bar.end - 1) / 12),
+                          })
+                        : t(`${bar.prefix}.${bar.id}.period`)}
+                </span>
+            </div>
+            {bar.role && (
+                <p className="mt-1 text-xs font-semibold text-accent">{t(`associative.roles.${bar.role}`)}</p>
+            )}
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-base-content/70">
+                {t(`${bar.prefix}.${bar.id}.description`)}
+            </p>
+        </div>
+    );
+
     const renderBar = (bar: Bar) => {
         const isSelected = selected?.key === bar.key;
         return (
@@ -379,9 +424,10 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                 </span>
             </div>
 
-            {overflows && (
-                <p className="mb-3 text-xs text-base-content/70">{t('journey.scroll_hint')}</p>
-            )}
+            <p className="mb-3 text-xs text-base-content/70">
+                {t('journey.hint')}
+                {overflows && ` ${t('journey.scroll_hint')}`}
+            </p>
 
             <div ref={scrollerRef} className="overflow-x-auto overflow-y-hidden overscroll-x-contain pb-3 pt-1">
                 <div className="relative min-w-[1024px]">
@@ -430,12 +476,29 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
 
                     {/* Voies */}
                     <div className="relative space-y-5">
-                        {tracks.map((track) => (
+                        {tracks.map((track) => {
+                            const trackBars = track.groups.flatMap((group) => [
+                                ...group.lanes.flat(),
+                                ...group.overlays,
+                            ]);
+                            return (
                             <div key={track.key}>
                                 {/* Collé au bord gauche : sur mobile, la voie reste nommée
                                     quand on fait glisser la frise vers la droite. */}
                                 <p className="sticky left-0 z-30 mb-1.5 w-fit rounded-r-full bg-base-100/90 py-0.5 pr-2 text-xs font-semibold text-base-content/75 backdrop-blur-xs">
                                     {t(track.label)}
+                                    {/* La vie associative s'arrête avant la période sur laquelle
+                                        la frise s'ouvre : sur téléphone, sa voie semblait vide.
+                                        Ses années disent qu'il faut remonter. */}
+                                    {track.key === 'associative' && trackBars.length > 0 && (
+                                        <span className="font-normal">
+                                            {' · '}
+                                            {t('journey.year_range', {
+                                                from: Math.floor(Math.min(...trackBars.map((bar) => bar.start)) / 12),
+                                                to: Math.floor((Math.max(...trackBars.map((bar) => bar.end)) - 1) / 12),
+                                            })}
+                                        </span>
+                                    )}
                                 </p>
                                 {track.groups
                                     .filter((group) => group.lanes.length > 0)
@@ -460,56 +523,14 @@ const ParallelTimeline = ({ education, experiences, associations }: ParallelTime
                                             </div>
                                         </div>
                                     ))}
+                                <div aria-live="polite">
+                                    {selected && trackBars.some((bar) => bar.key === selected.key) && renderDetail(selected)}
+                                </div>
                             </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </div>
-            </div>
-
-            {/* Détail de l'étape sélectionnée */}
-            <div aria-live="polite">
-                <AnimatePresence initial={false}>
-                    {selected ? (
-                        <motion.div
-                            key={selected.id}
-                            initial={{ opacity: 0, y: -8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.25, ease: 'easeOut' }}
-                            className="mt-2 rounded-2xl border border-base-300 bg-base-100 p-4 shadow-xs"
-                        >
-                            <p className="mb-1 text-xs text-base-content/70">
-                                {t(`journey.nature.${selected.nature}`)}
-                            </p>
-                            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                                <p className="text-sm font-bold text-base-content">
-                                    {selected.flag && (
-                                        <span className="mr-1.5" aria-hidden="true">{selected.flag}</span>
-                                    )}
-                                    {t(`${selected.prefix}.${selected.id}.title`)}
-                                </p>
-                                <span className="text-xs font-semibold text-primary">
-                                    {selected.role
-                                        ? t('journey.year_range', {
-                                              from: Math.floor(selected.start / 12),
-                                              to: Math.floor((selected.end - 1) / 12),
-                                          })
-                                        : t(`${selected.prefix}.${selected.id}.period`)}
-                                </span>
-                            </div>
-                            {selected.role && (
-                                <p className="mt-1 text-xs font-semibold text-accent">
-                                    {t(`associative.roles.${selected.role}`)}
-                                </p>
-                            )}
-                            <p className="mt-2 text-sm leading-relaxed text-base-content/70">
-                                {t(`${selected.prefix}.${selected.id}.description`)}
-                            </p>
-                        </motion.div>
-                    ) : (
-                        <p className="mt-2 text-xs text-base-content/70">{t('journey.hint')}</p>
-                    )}
-                </AnimatePresence>
             </div>
         </div>
     );

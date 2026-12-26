@@ -2,6 +2,7 @@ import React from "react";
 import Head from "next/head";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
+import { sideProjects } from "~~/src/data/journey";
 
 export type PageKey = "home" | "associativeCareer" | "projets" | "benevolence" | "mentions-legales" | "404";
 
@@ -35,15 +36,25 @@ const CRUMB_LABEL: Record<Exclude<PageKey, "home" | "404">, string> = {
   "mentions-legales": "legal.title",
 };
 
-/** Toutes mes présences en ligne, ce qui relie ce site à une seule identité. */
+/**
+ * Les pages qui parlent de la personne, et d'elle seule : profils, et pages « à
+ * propos » du studio et de la boutique. Leurs accueils n'y sont pas : ils
+ * décrivent des entreprises, que `worksFor` et `founder` relient autrement.
+ */
 const SAME_AS = [
   "https://www.linkedin.com/in/Benjamin-balayre",
   "https://github.com/benbalayre",
   "https://www.instagram.com/ben_balayre/",
   "https://www.youtube.com/@ben_balayre",
-  "https://studio.benevolence.fr",
-  "https://benevolence.fr",
+  "https://studio.benevolence.fr/a-propos",
+  "https://benevolence.fr/pages/a-propos",
 ];
+
+/** L'image de partage, une par langue : elle porte le poste écrit en toutes lettres. */
+const OG_IMAGE: Record<Locale, string> = {
+  fr: `${SITE_URL}/assets/images/og.jpg`,
+  en: `${SITE_URL}/assets/images/og-en.jpg`,
+};
 
 export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
   const { t } = useTranslation("common");
@@ -65,7 +76,7 @@ export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
   const title = t(`meta.${page}.title`);
   const description = t(`meta.${page}.description`);
   const canonical = urlOf(page, current);
-  const ogImage = `${SITE_URL}/assets/images/og.jpg`;
+  const ogImage = OG_IMAGE[current];
 
   // Une seule fiche Person pour tout le site, complétée par la page courante.
   // `sameAs` est ce qui permet aux moteurs, classiques comme génératifs, de
@@ -100,6 +111,14 @@ export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
   const graph: Record<string, unknown>[] = [
     person,
     {
+      // La boutique, sous l'identifiant qu'elle publie elle-même.
+      "@type": "Organization",
+      "@id": "https://benevolence.fr/#organization",
+      name: "Benevolence Gallery",
+      url: "https://benevolence.fr",
+      founder: { "@id": `${SITE_URL}/#person` },
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
@@ -117,9 +136,31 @@ export const MetaHeader = ({ page = "home" }: MetaHeaderProps) => {
       inLanguage: current,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#person` },
-      primaryImageOfPage: ogImage,
+      // Google exige `mainEntity` sur une page de profil : `about` ne suffit pas.
+      ...(page === "home" && { mainEntity: { "@id": `${SITE_URL}/#person` } }),
+      ...(page === "projets" && { mainEntity: { "@id": `${canonical}#projects` } }),
+      primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
     },
   ];
+
+  // Les projets, lus dans la même donnée que la page qui les affiche.
+  if (page === "projets") {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${canonical}#projects`,
+      itemListElement: sideProjects.map((project, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: t(`experiences.${project.id}.short`),
+          description: t(`experiences.${project.id}.card`),
+          url: project.url,
+          creator: { "@id": `${SITE_URL}/#person` },
+        },
+      })),
+    });
+  }
 
   if (page !== "home") {
     graph.push({
