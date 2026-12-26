@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** Préfixe de traduction : les libellés viennent toujours des locales. */
 type Prefix = 'formation' | 'experiences' | 'associative';

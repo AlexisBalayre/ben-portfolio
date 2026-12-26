@@ -2,8 +2,8 @@ import type { NextPage } from 'next';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 import heroImage from '~~/public/assets/images/portfolio/Indonesie/image1.jpg';

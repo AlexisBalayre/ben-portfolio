@@ -2,8 +2,8 @@ import type { NextPage } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 
 import { Container, actionClasses } from '~~/src/components/ui';

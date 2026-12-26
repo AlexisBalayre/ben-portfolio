@@ -151,7 +151,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.29.2":
+"@babel/runtime@npm:^7.23.2":
   version: 7.29.20
   resolution: "@babel/runtime@npm:7.29.20"
   checksum: 485ba56fd45212dba503ca849e399e0c02f59853a542b5371156bcc94253afc841ddc06ae63dee5d3e25579a845a299e185e5add1cf589a7378c261fff433905
@@ -1128,7 +1128,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/hoist-non-react-statics@npm:^3.3.6":
+"@types/hoist-non-react-statics@npm:^3.3.7":
   version: 3.3.7
   resolution: "@types/hoist-non-react-statics@npm:3.3.7"
   dependencies:
@@ -1793,13 +1793,6 @@ __metadata:
   version: 2.0.0
   resolution: "convert-source-map@npm:2.0.0"
   checksum: 63ae9933be5a2b8d4509daca5124e20c14d023c820258e484e32dc324d34c2754e71297c94a05784064ad27615037ef677e3f0c00469fb55f409d2bb21261035
-  languageName: node
-  linkType: hard
-
-"core-js@npm:^3":
-  version: 3.52.0
-  resolution: "core-js@npm:3.52.0"
-  checksum: d7ca06a7f9b0864b8d489b4a8f198e2f66ae4b284740e6d5513d13cb637b64589f641947dcd46018bfe089f3585aace8d87cd0caa3d84e9c29f2c9745f261d4c
   languageName: node
   linkType: hard
 
@@ -2519,25 +2512,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"framer-motion@npm:^11.1.8":
-  version: 11.18.2
-  resolution: "framer-motion@npm:11.18.2"
+"framer-motion@npm:^15.0.3":
+  version: 15.0.3
+  resolution: "framer-motion@npm:15.0.3"
   dependencies:
-    motion-dom: ^11.18.1
-    motion-utils: ^11.18.1
-    tslib: ^2.4.0
+    motion-dom: 15.0.3
+    motion-utils: 15.0.0
   peerDependencies:
-    "@emotion/is-prop-valid": "*"
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
   peerDependenciesMeta:
-    "@emotion/is-prop-valid":
-      optional: true
     react:
       optional: true
     react-dom:
       optional: true
-  checksum: 99ce30d07398b97f4c98829b0679f7603c820f796113045683cfdd44323ff744a7be530d65077db42e044d3323c8503a18c876a8a88f3ded2b40889ce2acb6ac
+    remix:
+      optional: true
+  checksum: 4ad7985ba5b4efbad36838b05dc744c7ebe1ac052c480db83a85e74a571ec4423c5cc7682b87ea35d8429d83747c95f286036d7a8c2ab06f85dcc49f18465e3d
   languageName: node
   linkType: hard
 
@@ -2793,33 +2785,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-parse-stringify@npm:^3.0.1":
-  version: 3.1.0
-  resolution: "html-parse-stringify@npm:3.1.0"
-  dependencies:
-    void-elements: 3.1.0
-  checksum: c2af6c9b024b9f7316403bacbcb1222fac63172f853899d4390dc303cd3272388e1b963343c01ffb8bad3c950c9c55fae5a4f39663f7dac081cfcacf667005eb
+"html-parse-stringify@npm:^4.0.1":
+  version: 4.0.1
+  resolution: "html-parse-stringify@npm:4.0.1"
+  checksum: 190d96883f6849098ca3fcbb76637f3a4f923d0ae902417d86db2ad2279b9ce19e4789945794ae2365a6a9e41da2dcf7c56b3f2dca67142487e51411eb1bf3ec
   languageName: node
   linkType: hard
 
-"i18next-fs-backend@npm:^2.6.7":
-  version: 2.7.5
-  resolution: "i18next-fs-backend@npm:2.7.5"
-  checksum: c8059145902e1cacbc487da859228372636bebc0de1cbcfc6bc5ada06d26e8cc727718007456f5a2ae514d087d4b061325b65185b1387df39977d1fb2e764c98
+"i18next-resources-to-backend@npm:^1.2.3":
+  version: 1.3.1
+  resolution: "i18next-resources-to-backend@npm:1.3.1"
+  dependencies:
+    "@babel/runtime": ^7.23.2
+  checksum: b0b164654d0323c83b16853198d70bba9b65d51d2884fcd7388f08097d41f28a26ec0fc65bb6c6258373bbe1d0cabf83fda9d5ab31389336b49a27552d49445b
   languageName: node
   linkType: hard
 
-"i18next@npm:^25.6.3":
-  version: 25.10.10
-  resolution: "i18next@npm:25.10.10"
-  dependencies:
-    "@babel/runtime": ^7.29.2
+"i18next@npm:^27.2.17":
+  version: 27.2.17
+  resolution: "i18next@npm:27.2.17"
   peerDependencies:
-    typescript: ^5 || ^6
+    typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: d1d1d2501eda0e57cfa3e7416781955e769fc1b1f0fe93298e0a6638e0f20e6ab3db96cb3efcabc89e1d1c1f75c1ddcd4673d28b5d4a2f865febbc7faba54a5d
+  checksum: 458ddc69a3d7995a7f4bdb7d37f191499e3037884782649289e6be5033e01a33f2a15c6982bbe8d79b4f1247189e8d14292ff3aead43a94019f59ac77012d62e
   languageName: node
   linkType: hard
 
@@ -3448,19 +3438,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"motion-dom@npm:^11.18.1":
-  version: 11.18.1
-  resolution: "motion-dom@npm:11.18.1"
+"motion-dom@npm:15.0.3":
+  version: 15.0.3
+  resolution: "motion-dom@npm:15.0.3"
   dependencies:
-    motion-utils: ^11.18.1
-  checksum: c801aad3a9268221a0c346d71aae68cc2ddf3f5063ce02bbb6d9f4b7c509de16aa2eae3a8e5f0423087d38110bd17a8a75886f646bf9225ba4bad97a50e3ab76
+    motion-utils: 15.0.0
+  checksum: 5373b6194e83dc25ac3cc48cd3d946d7839ddb90e674db77cd68dce9005e6e3bc3806a40f8616bd8e259afda96cc54c4c6f3adb0d53bf16085760f1109abffbd
   languageName: node
   linkType: hard
 
-"motion-utils@npm:^11.18.1":
-  version: 11.18.1
-  resolution: "motion-utils@npm:11.18.1"
-  checksum: e8789e50dce6e952226608e8f7eb8e03779332849f38c70cc9e1fbd5e34f2e6d0efb2d565091de999135ec3a3d4a0df1a796833cccd8f6a2313f81445c6e5b83
+"motion-utils@npm:15.0.0":
+  version: 15.0.0
+  resolution: "motion-utils@npm:15.0.0"
+  checksum: 1122b45213fc6e3397e5ca8e7cdcaec4407f6cc23fea711ca642de59f1d707e23db88fae9f1f4c26024750abebb0bd3b59cb8be5f91324fc4b66580a0c7a4ec7
   languageName: node
   linkType: hard
 
@@ -3497,21 +3487,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"next-i18next@npm:^15.4.2":
-  version: 15.4.3
-  resolution: "next-i18next@npm:15.4.3"
+"next-i18next@npm:^16.6.0":
+  version: 16.6.0
+  resolution: "next-i18next@npm:16.6.0"
   dependencies:
-    "@babel/runtime": ^7.23.2
-    "@types/hoist-non-react-statics": ^3.3.6
-    core-js: ^3
+    "@types/hoist-non-react-statics": ^3.3.7
     hoist-non-react-statics: ^3.3.2
-    i18next-fs-backend: ^2.6.0
+    i18next-resources-to-backend: ^1.2.3
   peerDependencies:
+    "@types/react": "*"
     i18next: ">= 23.7.13"
-    next: ">= 12.0.0"
-    react: ">= 17.0.2"
-    react-i18next: ">= 13.5.0"
-  checksum: 2597f3426dd2fdd9d24d17b12d3d81ed3e94d88a31f60c2757a09428bdd71fe25770d4606fa208316ad533a1e6fc44eed01c8a8c14b5c6113b0e1865b63ad8cc
+    i18next-icu: ">= 2.0.0"
+    i18next-mf2: ">= 1.0.0"
+    next: ">= 14.1.0"
+    react: ">= 18.0.0"
+    react-i18next: ">= 14.0.0"
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    i18next-icu:
+      optional: true
+    i18next-mf2:
+      optional: true
+  checksum: f8a93b0bb5e6f485d531d73d478fbeebeb51e2e987cb2bf38da7faedf3915f17eb7444f0e5cdda76214821ee6d823fd28920d4e5a0ab232da82c255efe43c1ae
   languageName: node
   linkType: hard
 
@@ -3775,14 +3773,14 @@ __metadata:
     daisyui: ^5.8.3
     eslint: ^10
     eslint-config-next: 16.5.3
-    framer-motion: ^11.1.8
-    i18next: ^25.6.3
+    framer-motion: ^15.0.3
+    i18next: ^27.2.17
     next: 16.5.3
-    next-i18next: ^15.4.2
+    next-i18next: ^16.6.0
     postcss: ^8
     react: ^19.0.0
     react-dom: ^19.0.0
-    react-i18next: ^16.3.5
+    react-i18next: ^18.0.5
     tailwindcss: ^4.3.5
     typescript: ^5.4.0
   languageName: unknown
@@ -3869,25 +3867,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-i18next@npm:^16.3.5":
-  version: 16.6.6
-  resolution: "react-i18next@npm:16.6.6"
+"react-i18next@npm:^18.0.5":
+  version: 18.0.5
+  resolution: "react-i18next@npm:18.0.5"
   dependencies:
-    "@babel/runtime": ^7.29.2
-    html-parse-stringify: ^3.0.1
-    use-sync-external-store: ^1.6.0
+    html-parse-stringify: ^4.0.1
   peerDependencies:
-    i18next: ">= 25.10.9"
-    react: ">= 16.8.0"
-    typescript: ^5 || ^6
+    "@types/react": "*"
+    i18next: ">= 27.0.1"
+    react: ">= 18.0.0"
+    typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
-    react-dom:
-      optional: true
-    react-native:
+    "@types/react":
       optional: true
     typescript:
       optional: true
-  checksum: 8d47ffafef731d8814a8d97900d2529a837d4444f0d65aa149457a18a8bd00cca10f852d04307dc1e4a69a182429c590f39a4b01d5ff0d7867793874911ecd4a
+  checksum: f7ad2096d3e7edf86723b4a38fe0020eb532a4a0487a9c662c522fde6a00d37695cdf6ee57c79ee7a05704494a8d8bdf0d7bf88c564475fcd6957bf401ba019f
   languageName: node
   linkType: hard
 
@@ -4644,22 +4639,6 @@ __metadata:
   dependencies:
     punycode: ^2.1.0
   checksum: 7167432de6817fe8e9e0c9684f1d2de2bb688c94388f7569f7dbdb1587c9f4ca2a77962f134ec90be0cc4d004c939ff0d05acc9f34a0db39a3c797dada262633
-  languageName: node
-  linkType: hard
-
-"use-sync-external-store@npm:^1.6.0":
-  version: 1.7.0
-  resolution: "use-sync-external-store@npm:1.7.0"
-  peerDependencies:
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 55e36d54531a778ec8521123ced6cec974dae28585bf2544429245025e989b3d63822f61a1fadc537d10976c0042f54f66c28de8216c2cde0edcbbe8abdf972f
-  languageName: node
-  linkType: hard
-
-"void-elements@npm:3.1.0":
-  version: 3.1.0
-  resolution: "void-elements@npm:3.1.0"
-  checksum: 0390f818107fa8fce55bb0a5c3f661056001c1d5a2a48c28d582d4d847347c2ab5b7f8272314cac58acf62345126b6b09bea623a185935f6b1c3bbce0dfd7f7f
   languageName: node
   linkType: hard
 

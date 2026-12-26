@@ -1,8 +1,8 @@
 import type { NextPage } from 'next';
 import React from 'react';
 import Image, { type StaticImageData } from 'next/image';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 
 import droneIllustration from '~~/public/assets/images/drone_illustration.jpg';
 import isepdroneLogo from '~~/public/assets/images/isepdrone.png';

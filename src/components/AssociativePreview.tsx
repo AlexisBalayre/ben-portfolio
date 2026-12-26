@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 import associativePhoto from '~~/public/assets/images/portfolio/asso2.jpg';
 import { Section, SectionHeading, actionClasses } from '~~/src/components/ui';
