@@ -3,8 +3,8 @@
     "about_me": "About Me",
     "projects": "Projects",
     "benevolence": "Benevolence",
-    "associative_career": "Associative Experience",
-    "contact_details": "Contact Details",
+    "associative_career": "Student associations",
+    "contact_details": "Contact",
     "role": "Strategy & Transformation Consultant",
     "download_resume": "Download Resume",
     "open_menu": "Open menu",
@@ -17,8 +17,6 @@
     }
   },
   "footer": {
-    "phone_aria": "Benjamin Balayre's phone number",
-    "email_aria": "Benjamin Balayre's email address",
     "social_aria": "Social media links",
     "tagline": "Strategy & Transformation Consultant at Capgemini Invent, working on data, business intelligence and AI. On the side, I shoot photos and films under the Benevolence Studio name.",
     "nav_title": "Navigation",
@@ -34,13 +32,13 @@
     "download_resume": "Download Resume",
     "quick_benevolence": "Benevolence Gallery, art prints",
     "education_title": "Education",
-    "education_desc": "Always passionate about innovation and new technologies, I chose to pursue a degree in digital engineering at ISEP.",
-    "experience_title": "Experiences",
-    "experience_desc": "My goal: to consolidate my expertise in the digital field while understanding its challenges to actively contribute to tomorrow's innovations.",
+    "education_desc": "Engineering graduate from ISEP, class of 2026, specialised in business intelligence, with two semesters abroad: Incheon, South Korea, then Oslo, Norway.",
+    "experience_title": "Experience",
+    "experience_desc": "I currently advise large companies on data and AI at Capgemini Invent. Two internships led me there: one in data analysis, the other already in consulting.",
     "rights_reserved": "All Rights Reserved.",
     "associative_preview_title": "Student associations",
     "associative_preview_desc": "My student years were deeply shaped by student associations: the student union, the school media association I ended up chairing, and an FPV drone club I helped found.",
-    "associative_preview_button": "View my journey",
+    "associative_preview_button": "See my involvement",
     "hero_cta_journey": "See my background",
     "summary_aria": "Page contents",
     "chapter": {
@@ -49,53 +47,58 @@
       "projects": "My projects"
     },
     "projects_title": "What I build on the side",
-    "projects_lead": "My engineering path has a counterpart: an independent business I have run since 2024. I designed websites and web products there, and a limited edition print shop. Photo and video are a trade of their own: they have their page, Benevolence.",
+    "projects_lead": "Alongside my path as a consultant, I have taken three projects all the way to launch: a web product, a fine art print shop and a website rebuild. Photo and video are a trade of their own: they have their page, Benevolence.",
     "projects_more": "See the projects in detail",
-    "quick_prestation": "Benevolence Studio, photo and video"
+    "quick_prestation": "Benevolence Studio, photo and video",
+    "write_me": "Email me"
   },
   "associative": {
-    "title": "Associative Experience",
-    "hero_desc": "Associative engagement has been a cornerstone of my education. Find details of my involvements and the projects I led during my studies.",
+    "title": "Student associations",
+    "hero_desc": "Student associations were a cornerstone of my education. Here is what I did in each of them, and the projects I led during my studies.",
     "iseplive": {
       "title": "ISEP Live",
-      "presentation_title": "ISEP Live Media Association",
+      "presentation_title": "The ISEP Live media association",
       "presentation_desc": "ISEP Live is the school's media association. Our 25-member team covers all of student life and major events (Integration Weekend, Ski Week, etc.) through photography and video.",
       "iseplife_title": "The ISEP Life App",
-      "iseplife_desc": "The association internally develops and maintains the ISEP Life mobile app, a true hub for campus life: agendas, student directories, association news, and media galleries.",
+      "iseplife_desc": "The association develops and maintains its own mobile app, ISEP Life, a hub for campus life: calendars, a student directory, association news, and media galleries.",
       "path_title": "From Member to President",
-      "path_desc": "I joined ISEP Live in September 2022 to improve my photography and audiovisual skills alongside other enthusiasts. <br /><br /> I became Vice-President the following year, coordinating creation departments and significantly strengthening my project management and teamwork skills. <br /><br /> Continuing this commitment, I took on the presidency in 2024. This foundational experience taught me to lead a 25-person team, oversee the art direction of our productions, and structure our overall development.",
+      "path_desc": "I joined ISEP Live in September 2022 to improve my photography and audiovisual skills alongside other enthusiasts. <br /><br /> I became Vice-President the following year, coordinating the creative teams and significantly strengthening my project management and teamwork skills. <br /><br /> Continuing this commitment, I took on the presidency in 2024. This formative experience taught me to lead a 25-person team, oversee the art direction of our productions, and structure our overall development.",
       "eyebrow": "Student media",
       "role": "Member, vice-president then president",
       "lead": "The school’s media association: twenty-five people covering campus life in photo and video.",
       "short": "ISEP Live",
       "period": "2022 to 2025",
-      "description": "The media association of ISEP. Member in 2022, vice-president in 2023 then president in 2024, leading a team of twenty-five people covering campus life in photo and video."
+      "description": "The media association of ISEP. Member in 2022, vice-president in 2023 then president in 2024, leading a team of twenty-five people covering campus life in photo and video.",
+      "photo_team_alt": "The ISEP Live team gathered on a beach at sunset",
+      "photo_report_alt": "An ISEP Live member filming an outdoor student event"
     },
     "vizion": {
-      "title": "Student Council: Vizion",
+      "title": "Student union: Vizion",
       "presentation_title": "A Team Dedicated to Students",
-      "presentation_desc": "The Student Council (BDE) is the central body of associative life. The Vizion team, with its 40 members, set the pace for the student year with its events and projects. <br /><br /> I mainly worked within the Creation department, ensuring the visual identity of our term (logos, social media communication, apparel).",
-      "path_title": "Creation & Events Department",
-      "path_desc": "Being part of a Student Council is a tremendous experience in high-pressure teamwork. In the Creation department, I expressed my creativity while meeting strict deadlines and concrete communication needs. <br /><br /> This human adventure gave me a real vision of event management, but more importantly, it built invaluable adaptability and collaboration skills.",
+      "presentation_desc": "The student union (BDE) is the heart of student life at the school. The Vizion team, with its 40 members, set the pace for the student year with its events and projects. <br /><br /> I mainly worked in the creative team, in charge of the visual identity of our term (logos, social media communication, apparel).",
+      "path_title": "Creative & Events team",
+      "path_desc": "Being part of a student union is a tremendous experience of teamwork under pressure. In the creative team, I expressed my creativity while meeting strict deadlines and concrete communication needs. <br /><br /> It gave me a real understanding of event management and, more importantly, built invaluable adaptability and collaboration skills.",
       "eyebrow": "Student union",
       "role": "Creative & Events team",
       "lead": "The ISEP student union: forty people setting the rhythm of the student year, including a creative team that signed the visual identity of the term.",
       "short": "Vizion student union",
       "period": "2023 to 2024",
-      "description": "The ISEP student union, forty people, for the 2023 term. Member of the creative team, responsible for its visual identity: logos, social media, merchandise."
+      "description": "The ISEP student union, forty people, for the 2023 term. Member of the creative team, responsible for its visual identity: logos, social media, merchandise.",
+      "photo_alt": "The Vizion student union team in pink hoodies, gathered around their banner"
     },
     "isepdrone": {
       "title": "ISEP Drone",
       "presentation_title": "The ISEP Drone Project",
-      "presentation_desc": "First Person View (FPV) flying allows the pilot to steer a drone by seeing exactly what the onboard camera films through a video headset. <br /><br /> I helped found the ISEP Drone club in 2021 with a group of enthusiasts. Our mission: to democratize this technical discipline through assembly workshops, simulator coaching, and outdoor flight sessions.",
+      "presentation_desc": "First Person View (FPV) flying allows the pilot to steer a drone by seeing exactly what the onboard camera films through a video headset. <br /><br /> I helped found the ISEP Drone club in 2021 with a group of enthusiasts. Our mission: to open up this technical discipline through build workshops, simulator coaching, and outdoor flight sessions.",
       "path_title": "My Role in the Club",
-      "path_desc": "As a founding member, I first ran the creative and communication team: I shaped the visual identity of our new structure and managed digital communication to attract new members. <br /><br /> This dynamic naturally led me to the club presidency in 2022. This exciting term allowed me to organize internal competitions and run our weekly sessions, granting me solid experience in leading small teams and technical teaching. <br /><br /> I then supported the next generation as Vice-President, in 2023 and again in 2024.",
+      "path_desc": "As a founding member, I first ran the creative and communication team: I shaped the visual identity of our new structure and managed digital communication to attract new members. <br /><br /> That naturally led me to the club presidency in 2022. During that term I organised internal competitions and ran our weekly sessions, which gave me solid experience in leading small teams and teaching technical skills. <br /><br /> I then supported the next generation as Vice-President, in 2023 and again in 2024.",
       "eyebrow": "FPV drone club",
       "role": "Creative & comms, president then vice-president",
       "lead": "A club founded in 2021 to open first-person-view flying to students: build workshops, simulator sessions and flight outings.",
       "short": "ISEP Drone",
       "period": "2021 to 2025",
-      "description": "An FPV flying club founded in 2021. Creative and communication lead in the first year, president in 2022, then vice-president in 2023 and 2024: build workshops, simulator sessions and flight outings."
+      "description": "An FPV flying club founded in 2021. Creative and communication lead in the first year, president in 2022, then vice-president in 2023 and 2024: build workshops, simulator sessions and flight outings.",
+      "photo_alt": "An FPV drone with blue propellers lying in the grass among flying gear"
     },
     "eyebrow": "Student life",
     "summary_eyebrow": "Contents",
@@ -107,7 +110,8 @@
       "creative": "Creative team",
       "member": "Member",
       "creative_comm": "Creative & comms"
-    }
+    },
+    "on_network": "{{name}} on {{network}}"
   },
   "projects": {
     "aftermovies": {
@@ -131,12 +135,12 @@
     "capgemini_cdi": {
       "title": "Strategy & Transformation Consultant, Capgemini Invent",
       "description": "Full-time position within frog, the design and innovation arm of Capgemini Invent, following on from my internship. Supporting large accounts through their data and AI transformations: scoping needs, designing use cases, and deploying solutions at scale.",
-      "period": "From September 2026",
+      "period": "Since September 2026",
       "short": "Capgemini Invent"
     },
     "capgemini": {
       "title": "Intern Consultant, Capgemini Invent (frog)",
-      "description": "Internship within the Frog Customer Data & Tech service. Design of innovative strategies and support for large-scale digital transformations. Consulting missions for general management on strategy, organization, and operational efficiency.",
+      "description": "Internship in the Frog Customer Data & Tech team. I designed digital transformation strategies and supported their rollout at scale, and advised executive teams on strategy, organisation and operational efficiency.",
       "period": "January 2026 to June 2026",
       "short": "Capgemini"
     },
@@ -147,7 +151,7 @@
       "short": "Sidetrade"
     },
     "freelance_dev": {
-      "title": "Freelancer, web & application developer",
+      "title": "Freelance web and application developer",
       "description": "Design and development of websites and online applications for independent professionals and small organisations. End-to-end ownership of each project: scoping, mockups, development, deployment, and maintenance.",
       "period": "January 2026 to August 2026",
       "short": "Web dev & apps"
@@ -162,7 +166,7 @@
     },
     "microsoft": {
       "title": "Observation internship at Microsoft",
-      "description": "Observation internship within Microsoft, allowing discovery of software engineering professions, exploration of the digital world, and confirmation of orientation towards technologies and innovation.",
+      "description": "A short observation internship at Microsoft, where I discovered the software engineering professions and confirmed that I wanted to work in technology.",
       "period": "2017",
       "short": "Microsoft"
     },
@@ -179,8 +183,8 @@
       "short": "Benevolence Gallery",
       "kind": "Online shop",
       "period": "Since January 2026",
-      "card": "My fine art print shop: images brought back from my travels, released in limited editions on canvas, aluminium, acrylic or paper. From selecting the images to running the shop, everything is done in-house.",
-      "description": "An online shop for fine art prints from my travels, in limited editions on canvas, aluminium, acrylic or paper. Image selection and preparation, brand identity, shop setup and order fulfilment."
+      "card": "My fine art print shop: images brought back from my travels, printed to order on canvas, aluminium, acrylic or paper. From selecting the images to running the shop, everything is done in-house.",
+      "description": "An online shop for fine art prints from my travels, printed to order on canvas, aluminium, acrylic or paper. Image selection and preparation, brand identity, shop setup and order fulfilment."
     },
     "seed4soft": {
       "title": "Seed4Soft, website rebuild for a business angel collective",
@@ -227,15 +231,15 @@
   "meta": {
     "home": {
       "title": "Benjamin Balayre · Strategy & Transformation Consultant",
-      "description": "Strategy & Transformation Consultant at Capgemini Invent, working on data, BI and AI. Photographer and videographer with Benevolence Studio: background, projects and portfolio."
+      "description": "Strategy & Transformation Consultant at Capgemini Invent, working on data, BI and AI. Background, projects, resume, and Benevolence, his photo studio."
     },
     "associativeCareer": {
-      "title": "Associative experience · Benjamin Balayre",
-      "description": "ISEP Live, Vizion BDE, ISEP Drone: discover Benjamin Balayre's student associative involvement at ISEP."
+      "title": "Student associations · Benjamin Balayre",
+      "description": "ISEP Live, Vizion and ISEP Drone: the three student associations Benjamin Balayre helped run during his engineering studies at ISEP."
     },
     "benevolence": {
       "title": "Benevolence · Benjamin Balayre, photographer",
-      "description": "Benevolence is Benjamin Balayre’s name as a photographer: Benevolence Studio for weddings and businesses, Benevolence Gallery for fine art prints from his travels."
+      "description": "Benevolence, Benjamin Balayre’s name as a photographer: a studio for weddings and businesses, a gallery of fine art prints from his travels."
     },
     "projets": {
       "title": "Projects · Benjamin Balayre",
@@ -299,7 +303,7 @@
     "relive_note": "After a wedding, guests find their photos in ReLive, the selfie search app I designed.",
     "relive_link": "See the project",
     "gallery_title": "Benevolence Gallery",
-    "gallery_lead": "The images I bring back from my travels, in Iceland, Norway, Japan or the United States, released in limited editions.",
+    "gallery_lead": "The images I bring back from my travels, in Iceland, Norway, Japan or the United States, printed to order.",
     "voyages": {
       "iceland": {
         "place": "Iceland",

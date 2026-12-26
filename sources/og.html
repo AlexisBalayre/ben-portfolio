@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- L'image de partage, 1200 x 630. La langue se choisit par l'ancre : #fr ou #en. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Jakarta; font-weight: 200 800; src: url('../src/fonts/PlusJakartaSans-latin-variable.woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; display: flex; align-items: center; justify-content: space-between; padding: 0 80px; background: #14213d; color: #fff; font-family: Jakarta; }
+h1 { font-size: 96px; line-height: .98; letter-spacing: -.035em; font-weight: 700; }
+.role { margin-top: 34px; font-size: 31px; line-height: 1.35; font-weight: 400; color: rgb(255 255 255 / .9); }
+.site { margin-top: 54px; font-size: 24px; color: rgb(255 255 255 / .7); }
+img { width: 344px; height: 430px; object-fit: cover; border-radius: 8px; }
+i { position: absolute; }
+body:has(#en:target) [lang=fr], body:not(:has(#en:target)) [lang=en] { display: none; }
+</style>
+</head>
+<body>
+<i id="fr"></i><i id="en"></i>
+<div>
+<h1>Benjamin<br>Balayre</h1>
+<p class="role" lang="fr">Consultant Strategy &amp; Transformation<br>chez Capgemini Invent</p>
+<p class="role" lang="en">Strategy &amp; Transformation Consultant<br>at Capgemini Invent</p>
+<p class="site">benjamin.balayre.com</p>
+</div>
+<img src="../public/assets/images/pp.jpg" alt="">
+</body>
+</html>

@@ -27,7 +27,7 @@ const Projets: NextPage = () => {
     <div className="w-full overflow-x-clip">
       <section className="bg-base-100 pb-10 pt-32 sm:pb-14 sm:pt-40">
         <Container>
-          <h1 className="text-5xl font-semibold tracking-[-0.035em] text-base-content sm:text-6xl lg:text-[5.5rem] lg:leading-[1.02]">
+          <h1 className="text-5xl font-bold tracking-[-0.035em] text-base-content sm:text-6xl lg:text-[5.5rem] lg:leading-[1.02]">
             {t('projets.title')}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-base-content/70 sm:text-xl sm:leading-7">
@@ -44,7 +44,7 @@ const Projets: NextPage = () => {
               <article
                 key={project.id}
                 id={project.id}
-                className="grid scroll-mt-24 gap-6 border-b border-base-300 py-12 sm:grid-cols-[12rem_1fr] sm:gap-12 sm:py-16"
+                className="grid gap-6 border-b border-base-300 py-12 sm:grid-cols-[12rem_1fr] sm:gap-12 sm:py-16"
               >
                 <div>
                   {logo && (

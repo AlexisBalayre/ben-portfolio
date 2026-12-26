@@ -17,8 +17,6 @@
     }
   },
   "footer": {
-    "phone_aria": "Téléphone de Benjamin Balayre",
-    "email_aria": "Email de Benjamin Balayre",
     "social_aria": "Réseaux sociaux",
     "tagline": "Consultant Strategy & Transformation chez Capgemini Invent, sur les sujets data, business intelligence et IA. À côté, je photographie et je filme sous la marque Benevolence Studio.",
     "nav_title": "Navigation",
@@ -34,13 +32,13 @@
     "download_resume": "Télécharger mon CV",
     "quick_benevolence": "Benevolence Gallery, tirages d’art",
     "education_title": "Formation",
-    "education_desc": "Passionné d'innovation et de nouvelles technologies depuis toujours, j'ai choisi de poursuivre un cursus en ingénierie du numérique à l'ISEP.",
+    "education_desc": "Ingénieur diplômé de l'ISEP en 2026, spécialisé en business intelligence, avec deux semestres à l'étranger : Incheon, en Corée du Sud, puis Oslo, en Norvège.",
     "experience_title": "Expériences",
-    "experience_desc": "Mon objectif : consolider mon expertise dans le domaine du numérique, tout en comprenant ses enjeux afin de contribuer activement aux innovations de demain.",
+    "experience_desc": "Je conseille aujourd'hui de grands comptes sur la data et l'IA chez Capgemini Invent. Deux stages m'y ont mené : l'un en analyse de données, l'autre déjà en conseil.",
     "rights_reserved": "Tous droits réservés.",
     "associative_preview_title": "Engagement associatif",
     "associative_preview_desc": "Mon parcours étudiant est profondément marqué par le milieu associatif : le bureau des élèves, le média de l’école dont j’ai pris la présidence, et un club de drone FPV que j’ai contribué à fonder.",
-    "associative_preview_button": "Voir mon parcours",
+    "associative_preview_button": "Voir mes engagements",
     "hero_cta_journey": "Voir mon parcours",
     "summary_aria": "Sommaire de la page",
     "chapter": {
@@ -49,9 +47,10 @@
       "projects": "Mes projets"
     },
     "projects_title": "Ce que je construis à côté",
-    "projects_lead": "Mon parcours d’ingénieur a un pendant : une activité indépendante que je mène depuis 2024. J’y ai conçu des sites et des produits web, et une boutique de tirages en édition limitée. La photo et la vidéo, elles, sont un métier : elles ont leur page, Benevolence.",
+    "projects_lead": "En parallèle de mon parcours de consultant, j’ai mené trois projets jusqu’à leur mise en ligne : un produit web, une boutique de tirages d’art et la refonte d’un site. La photo et la vidéo, elles, sont un métier : elles ont leur page, Benevolence.",
     "projects_more": "Voir les projets en détail",
-    "quick_prestation": "Benevolence Studio, photo et vidéo"
+    "quick_prestation": "Benevolence Studio, photo et vidéo",
+    "write_me": "M’écrire"
   },
   "associative": {
     "title": "Parcours associatif",
@@ -69,7 +68,9 @@
       "lead": "L’association média de l’école : vingt-cinq personnes pour couvrir en photo et en vidéo toute la vie du campus.",
       "short": "ISEP Live",
       "period": "2022 à 2025",
-      "description": "Association média de l’ISEP. Membre en 2022, vice-président en 2023 puis président en 2024, à la tête d’une équipe de vingt-cinq personnes qui couvre en photo et en vidéo toute la vie du campus."
+      "description": "Association média de l’ISEP. Membre en 2022, vice-président en 2023 puis président en 2024, à la tête d’une équipe de vingt-cinq personnes qui couvre en photo et en vidéo toute la vie du campus.",
+      "photo_team_alt": "L’équipe d’ISEP Live réunie sur une plage au coucher du soleil",
+      "photo_report_alt": "Un membre d’ISEP Live filme un événement étudiant en plein air"
     },
     "vizion": {
       "title": "Bureau des Élèves : Vizion",
@@ -82,7 +83,8 @@
       "lead": "Le bureau des élèves de l’ISEP : quarante personnes pour rythmer l’année étudiante, dont un pôle Création qui signait l’identité visuelle du mandat.",
       "short": "BDE Vizion",
       "period": "2023 à 2024",
-      "description": "Bureau des élèves de l’ISEP, quarante personnes, sur le mandat 2023. Membre du pôle Création, garant de l’identité visuelle de l’équipe : logos, communication sur les réseaux, textiles."
+      "description": "Bureau des élèves de l’ISEP, quarante personnes, sur le mandat 2023. Membre du pôle Création, garant de l’identité visuelle de l’équipe : logos, communication sur les réseaux, textiles.",
+      "photo_alt": "L’équipe du BDE Vizion en sweat rose, réunie autour de sa bannière"
     },
     "isepdrone": {
       "title": "ISEP Drone",
@@ -95,7 +97,8 @@
       "lead": "Un club fondé en 2021 pour ouvrir le vol en immersion aux étudiants : ateliers de montage, simulateur et sorties de vol.",
       "short": "ISEP Drone",
       "period": "2021 à 2025",
-      "description": "Club de vol en immersion fondé en 2021. Pôle créa et com la première année, président en 2022, puis vice-président en 2023 et 2024 : ateliers de montage, séances sur simulateur et sorties de vol."
+      "description": "Club de vol en immersion fondé en 2021. Pôle créa et com la première année, président en 2022, puis vice-président en 2023 et 2024 : ateliers de montage, séances sur simulateur et sorties de vol.",
+      "photo_alt": "Un drone FPV aux hélices bleues posé dans l’herbe, au milieu du matériel de vol"
     },
     "eyebrow": "Vie étudiante",
     "summary_eyebrow": "Sommaire",
@@ -107,13 +110,14 @@
       "creative": "Pôle Création",
       "member": "Membre",
       "creative_comm": "Pôle Créa & Com"
-    }
+    },
+    "on_network": "{{name}} sur {{network}}"
   },
   "experiences": {
     "capgemini_cdi": {
       "title": "Consultant Strategy & Transformation, Capgemini Invent",
       "description": "Poste en CDI au sein de frog, l'entité design et innovation de Capgemini Invent, dans la continuité de mon stage. Accompagnement des transformations data et IA des grands comptes : cadrage des besoins, conception de cas d'usage et déploiement de solutions à l'échelle.",
-      "period": "À partir de septembre 2026",
+      "period": "Depuis septembre 2026",
       "short": "Capgemini Invent"
     },
     "capgemini": {
@@ -161,8 +165,8 @@
       "short": "Benevolence Gallery",
       "kind": "Boutique en ligne",
       "period": "Depuis janvier 2026",
-      "card": "Ma boutique de tirages d’art : les images rapportées de mes voyages, éditées en série limitée sur toile, aluminium, acrylique ou papier. De la sélection des images à la boutique en ligne, tout est fait maison.",
-      "description": "Boutique en ligne de tirages d’art tirés de mes voyages, en édition limitée sur toile, aluminium, acrylique ou papier. Sélection et préparation des images, identité de la marque, mise en place de la boutique et suivi des commandes."
+      "card": "Ma boutique de tirages d’art : les images rapportées de mes voyages, imprimées à la commande sur toile, aluminium, acrylique ou papier. De la sélection des images à la boutique en ligne, tout est fait maison.",
+      "description": "Boutique en ligne de tirages d’art tirés de mes voyages, imprimés à la commande sur toile, aluminium, acrylique ou papier. Sélection et préparation des images, identité de la marque, mise en place de la boutique et suivi des commandes."
     },
     "seed4soft": {
       "title": "Seed4Soft, refonte du site d’un collectif de business angels",
@@ -209,7 +213,7 @@
   "meta": {
     "home": {
       "title": "Benjamin Balayre · Consultant Strategy & Transformation",
-      "description": "Consultant Strategy & Transformation chez Capgemini Invent sur les sujets data, BI et IA. Photographe et vidéaste avec Benevolence Studio : parcours, projets et portfolio."
+      "description": "Consultant Strategy & Transformation chez Capgemini Invent, sur la data, la BI et l’IA. Son parcours, ses projets, son CV, et Benevolence, son studio photo."
     },
     "associativeCareer": {
       "title": "Parcours associatif · Benjamin Balayre",
@@ -217,11 +221,11 @@
     },
     "benevolence": {
       "title": "Benevolence · Benjamin Balayre, photographe",
-      "description": "Benevolence est le nom de photographe de Benjamin Balayre : Benevolence Studio pour le mariage et l’entreprise, Benevolence Gallery pour les tirages d’art de ses voyages."
+      "description": "Benevolence, le nom de photographe de Benjamin Balayre : un studio pour les mariages et les entreprises, une galerie pour les tirages d’art de ses voyages."
     },
     "projets": {
       "title": "Projets · Benjamin Balayre",
-      "description": "Les projets menés en indépendant par Benjamin Balayre : ReLive, recherche par selfie dans les galeries photo ; la boutique Benevolence Gallery ; la refonte du site de Seed4Soft."
+      "description": "Les projets de Benjamin Balayre : ReLive, la recherche de photos par selfie, la boutique Benevolence Gallery et la refonte du site de Seed4Soft."
     },
     "mentions-legales": {
       "title": "Mentions légales · Benjamin Balayre",
@@ -281,7 +285,7 @@
     "relive_note": "Après un mariage, les invités retrouvent leurs photos dans ReLive, l’application de recherche par selfie que j’ai conçue.",
     "relive_link": "Voir le projet",
     "gallery_title": "Benevolence Gallery",
-    "gallery_lead": "Les images que je rapporte de mes voyages, en Islande, en Norvège, au Japon ou aux États-Unis, éditées en série limitée.",
+    "gallery_lead": "Les images que je rapporte de mes voyages, en Islande, en Norvège, au Japon ou aux États-Unis, imprimées à la commande.",
     "voyages": {
       "iceland": {
         "place": "Islande",

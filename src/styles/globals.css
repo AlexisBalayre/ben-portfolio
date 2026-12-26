@@ -71,6 +71,23 @@
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
+/*
+ * Les bleus et les surfaces, répétés du thème DaisyUI ci-dessus, aux mêmes
+ * valeurs. Connus de Tailwind à la compilation, ils lui permettent d'écrire une
+ * couleur transparente en dur (`#14213da6`) avant sa version `color-mix()` : un
+ * navigateur de 2022, qui ne connaît pas `color-mix()`, garde les bons gris au
+ * lieu d'une couleur pleine. Changer une valeur se fait aux deux endroits.
+ */
+@theme {
+  --color-primary: #1f3d7a;
+  --color-secondary: #14213d;
+  --color-accent: #3d5fa8;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f5f8;
+  --color-base-300: #e2e6ec;
+  --color-base-content: #14213d;
+}
+
 @theme {
   --tracking-eyebrow: 0.22em;
 
@@ -299,7 +316,31 @@
 
 @layer components {
   .animate-fade-in-down {
-    animation: fadeIn 0.7s ease-out both;
+    animation: fadeIn 0.3s ease-out both;
+  }
+}
+
+/* ─── Dépliant ───────────────────────────────────────────── */
+
+/*
+ * L'ouverture d'un `details` se déroule là où le navigateur sait animer vers
+ * une hauteur automatique. Ailleurs, il s'ouvre d'un coup : rien à prévoir.
+ */
+@supports (interpolate-size: allow-keywords) {
+  @layer components {
+    .disclosure {
+      interpolate-size: allow-keywords;
+    }
+
+    .disclosure::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+
+    .disclosure[open]::details-content {
+      height: auto;
+    }
   }
 }
 

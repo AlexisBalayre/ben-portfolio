@@ -35,7 +35,6 @@ const rolesOf = (id: string): AssoRole[] =>
 const ASSOS: (AssoChapterProps & { logo: StaticImageData; roleKey: string })[] = [
   {
     id: 'iseplive',
-    index: '01',
     tone: 'paper' as Tone,
     logo: isepliveLogo,
     titleKey: 'associative.iseplive.title',
@@ -46,20 +45,20 @@ const ASSOS: (AssoChapterProps & { logo: StaticImageData; roleKey: string })[] =
       {
         titleKey: 'associative.iseplive.presentation_title',
         descKey: 'associative.iseplive.presentation_desc',
-        media: [{ src: isepliveLogo, alt: 'ISEP Live', shape: 'logo' }],
+        media: [{ src: isepliveLogo, shape: 'logo' }],
       },
       {
         titleKey: 'associative.iseplive.iseplife_title',
         descKey: 'associative.iseplive.iseplife_desc',
-        media: [{ src: iseplifeLogo, alt: 'ISEP Life', shape: 'logo' }],
+        media: [{ src: iseplifeLogo, shape: 'logo' }],
       },
       {
         titleKey: 'associative.iseplive.path_title',
         descKey: 'associative.iseplive.path_desc',
         roles: rolesOf('iseplive'),
         media: [
-          { src: iseplivePhoto, alt: 'ISEP Live en reportage', shape: 'wide' },
-          { src: iseplivePhoto2, alt: 'ISEP Live en reportage', shape: 'wide' },
+          { src: iseplivePhoto, altKey: 'associative.iseplive.photo_team_alt', shape: 'wide' },
+          { src: iseplivePhoto2, altKey: 'associative.iseplive.photo_report_alt', shape: 'wide' },
         ],
       },
     ],
@@ -70,7 +69,6 @@ const ASSOS: (AssoChapterProps & { logo: StaticImageData; roleKey: string })[] =
   },
   {
     id: 'vizion',
-    index: '02',
     tone: 'mist' as Tone,
     logo: vizionLogo,
     titleKey: 'associative.vizion.title',
@@ -81,14 +79,14 @@ const ASSOS: (AssoChapterProps & { logo: StaticImageData; roleKey: string })[] =
       {
         titleKey: 'associative.vizion.presentation_title',
         descKey: 'associative.vizion.presentation_desc',
-        media: [{ src: vizionLogo, alt: 'Vizion BDE', shape: 'logo' }],
+        media: [{ src: vizionLogo, shape: 'logo' }],
       },
       {
         titleKey: 'associative.vizion.path_title',
         descKey: 'associative.vizion.path_desc',
         roles: rolesOf('vizion'),
         media: [
-          { src: vizionIllustration, alt: 'Événement Vizion BDE', shape: 'portrait' },
+          { src: vizionIllustration, altKey: 'associative.vizion.photo_alt', shape: 'portrait' },
         ],
       },
     ],
@@ -96,7 +94,6 @@ const ASSOS: (AssoChapterProps & { logo: StaticImageData; roleKey: string })[] =
   },
   {
     id: 'isepdrone',
-    index: '03',
     tone: 'paper' as Tone,
     logo: isepdroneLogo,
     titleKey: 'associative.isepdrone.title',
@@ -107,13 +104,13 @@ const ASSOS: (AssoChapterProps & { logo: StaticImageData; roleKey: string })[] =
       {
         titleKey: 'associative.isepdrone.presentation_title',
         descKey: 'associative.isepdrone.presentation_desc',
-        media: [{ src: isepdroneLogo, alt: 'ISEP Drone', shape: 'logo' }],
+        media: [{ src: isepdroneLogo, shape: 'logo' }],
       },
       {
         titleKey: 'associative.isepdrone.path_title',
         descKey: 'associative.isepdrone.path_desc',
         roles: rolesOf('isepdrone'),
-        media: [{ src: droneIllustration, alt: 'Vol FPV', shape: 'wide' }],
+        media: [{ src: droneIllustration, altKey: 'associative.isepdrone.photo_alt', shape: 'wide' }],
       },
     ],
     links: [{ href: 'https://www.instagram.com/isep_drone', kind: 'instagram' }],
