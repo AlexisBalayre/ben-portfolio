@@ -60,7 +60,7 @@ Toutes les pages existent en anglais sous `/en`. Le contact passe par un lien ma
 - **React** : 19
 - **Langage** : TypeScript (strict)
 - **CSS** : Tailwind CSS 4 + DaisyUI 5 (thème custom `mytheme`), par le greffon PostCSS `@tailwindcss/postcss`. Plus de `tailwind.config.ts` : les dossiers lus, le thème et la palette se déclarent en tête de `src/styles/globals.css`. Voir **Direction artistique** plus bas
-- **i18n** : next-i18next + react-i18next (FR par défaut, EN secondaire)
+- **i18n** : next-i18next 16, react-i18next 18 et i18next 27 (FR par défaut, EN secondaire), trois paquets qui se montent ensemble. Depuis next-i18next 16, le Pages Router s'importe depuis `next-i18next/pages` et `next-i18next/pages/serverSideTranslations` : la racine du paquet sert l'App Router
 - **Animations** : Framer Motion pour le titre des pages intérieures, le menu et le fondu d'entrée ; du CSS pour le reste
 - **Icons** : Heroicons, et les logos de `public/assets/svg/`
 - **Navigateurs suivis** : `browserslist` dans `package.json`, à partir de Chrome et Edge 99, Firefox 97 et Safari 15.4. En dessous, les couches CSS (`@layer`) n'existent pas et la feuille de Tailwind 4 ne s'applique pas : descendre plus bas ne servirait à rien. `globals.css` répète les bleus et les surfaces dans `@theme` pour que ces navigateurs, sans `color-mix()`, gardent les gris transparents
@@ -154,7 +154,8 @@ Deux alias sont définis dans `tsconfig.json` :
 
 - Toutes les clés de traduction sont dans `public/locales/{fr,en}/common.json`
 - Chaque page utilise `getStaticProps` avec `serverSideTranslations(locale, ['common'])`
-- Hook : `const { t } = useTranslation('common')`
+- Hook : `const { t } = useTranslation('common')`, importé de `next-i18next/pages`
+- Une traduction vide compte comme absente depuis i18next 27 : la page affiche le français, sinon le nom de la clé. Pour ne rien afficher, ne pas appeler `t()`, plutôt que de laisser une valeur vide
 - Locale par défaut : **fr**
 - Les URLs sans préfixe sont en français (`/associativeCareer`), en anglais : `/en/associativeCareer`
 
@@ -374,7 +375,7 @@ La nav du header est gérée dans `src/components/Header.tsx` via `menuLinks` (t
 
 **Le titre des pages intérieures ne doit être écrit qu'une fois.** `PageHero` l'anime mot à mot, avec de **vrais espaces** entre les mots. Ne pas revenir à des marges CSS et à une doublure `sr-only` : les moteurs qui n'exécutent pas de JavaScript, dont la plupart des robots d'IA, lisaient alors le titre en double et collé (« ParcoursAssociatif »).
 
-**Le premier écran ne s'anime pas à l'arrivée.** Le fondu de `_app.tsx` ne joue qu'après un premier changement de page (`hasNavigated`) : sans cela, framer-motion sert la page à `opacity:0` et elle reste blanche jusqu'à la fin du JavaScript (audit UX du 05/12/2026).
+**Le premier écran ne s'anime pas à l'arrivée.** Le fondu de `_app.tsx` ne joue qu'après un premier changement de page (`hasNavigated`) : sans cela, framer-motion sert la page à `opacity:0` (écrit `opacity:0.001` depuis sa version 15, tout aussi invisible) et elle reste blanche jusqu'à la fin du JavaScript (audit UX du 05/12/2026).
 
 **Pas d'animation de sortie entre deux pages, et pas de `scroll={false}` sur les liens de page.** Un `AnimatePresence` en `mode="wait"` gardait l'ancienne page à l'écran pendant que Next cherchait l'ancre ou la position à rétablir : un lien vers `/projets#relive` arrivait en haut, et le retour arrière aussi. La nouvelle page se monte maintenant tout de suite, Next trouve l'ancre et le navigateur rétablit la position. L'option `experimental.scrollRestoration` a été essayée et écartée : elle casse le retour après un clic sur « Contact ». Le sélecteur de langue garde `scroll={false}`, pour rester au même endroit de la page.
 

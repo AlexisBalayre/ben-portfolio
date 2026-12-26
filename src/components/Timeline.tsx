@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import Image from 'next/image';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { ChevronDownIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 
 interface ExchangeEntry {

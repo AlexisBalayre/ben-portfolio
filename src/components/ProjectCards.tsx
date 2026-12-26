@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 import type { JourneyItem } from '~~/src/data/journey';

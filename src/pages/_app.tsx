@@ -9,7 +9,7 @@ import { MotionConfig, motion } from 'framer-motion';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 
-import { appWithTranslation } from 'next-i18next';
+import { appWithTranslation } from 'next-i18next/pages';
 
 // Police auto-hébergée : fichier variable (wght 200-800), sous-ensemble latin.
 // Évite tout appel à Google Fonts, au build comme chez le visiteur.

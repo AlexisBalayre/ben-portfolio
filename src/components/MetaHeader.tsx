@@ -1,6 +1,6 @@
 import React from "react";
 import Head from "next/head";
-import { useTranslation } from "next-i18next";
+import { useTranslation } from "next-i18next/pages";
 import { useRouter } from "next/router";
 import { sideProjects } from "~~/src/data/journey";
 

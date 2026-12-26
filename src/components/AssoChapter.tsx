@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import Image, { type StaticImageData } from 'next/image';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 import { InstagramLogo } from '~~/public/assets/svg/InstagramLogo';
 import { YouTubeLogo } from '~~/public/assets/svg/YouTubeLogo';

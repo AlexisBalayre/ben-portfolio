@@ -3,8 +3,8 @@ import { useRouter } from 'next/router';
 import Image from 'next/image';
 import Link from 'next/link';
 import { NextPage } from 'next/types';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
 import { ArrowDownTrayIcon, ArrowRightIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 import portrait from '~~/public/assets/images/pp.jpg';
