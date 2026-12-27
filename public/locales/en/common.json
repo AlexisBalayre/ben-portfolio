@@ -46,7 +46,7 @@
       "associative": "Student life",
       "projects": "My projects"
     },
-    "projects_title": "What I build on the side",
+    "projects_title": "Projects",
     "projects_lead": "Alongside my path as a consultant, I have taken three projects all the way to launch: a web product, a fine art print shop and a website rebuild. Photo and video are a trade of their own: they have their page, Benevolence.",
     "projects_more": "See the projects in detail",
     "quick_prestation": "Benevolence Studio, photo and video",
@@ -255,7 +255,7 @@
     }
   },
   "journey": {
-    "title": "The whole journey at a glance",
+    "title": "Background",
     "subtitle": "Education and professional experience on a single time scale. My exchange semesters and internships sit inside my ISEP programme, not after it.",
     "track_formation": "Education",
     "track_experience": "Experience",

@@ -46,7 +46,7 @@
       "associative": "Vie associative",
       "projects": "Mes projets"
     },
-    "projects_title": "Ce que je construis à côté",
+    "projects_title": "Projets",
     "projects_lead": "En parallèle de mon parcours de consultant, j’ai mené trois projets jusqu’à leur mise en ligne : un produit web, une boutique de tirages d’art et la refonte d’un site. La photo et la vidéo, elles, sont un métier : elles ont leur page, Benevolence.",
     "projects_more": "Voir les projets en détail",
     "quick_prestation": "Benevolence Studio, photo et vidéo",
@@ -237,7 +237,7 @@
     }
   },
   "journey": {
-    "title": "Parcours en un coup d’œil",
+    "title": "Parcours",
     "subtitle": "Formation et expérience professionnelle sur la même échelle de temps. Mes semestres d’échange et mes stages se lisent à l’intérieur de mon cursus ISEP, et non à sa suite.",
     "track_formation": "Formation",
     "track_experience": "Expérience pro",
